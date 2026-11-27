@@ -1,0 +1,94 @@
+import type { PortableTextBlock } from "@portabletext/react";
+
+export type ProjectCategory =
+  | "long-form"
+  | "short-form"
+  | "motion-graphics"
+  | "thumbnails";
+
+export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  "long-form": "Long-form editing",
+  "short-form": "Short-form edits",
+  "motion-graphics": "Motion graphics",
+  thumbnails: "Thumbnails",
+};
+
+export interface SanityImageAsset {
+  _type?: "image";
+  asset?: {
+    _ref?: string;
+    _id?: string;
+    url?: string;
+    metadata?: {
+      lqip?: string;
+      dimensions?: {
+        width: number;
+        height: number;
+        aspectRatio: number;
+      };
+    };
+  };
+  hotspot?: {
+    x: number;
+    y: number;
+    height: number;
+    width: number;
+  };
+  crop?: {
+    top: number;
+    bottom: number;
+    left: number;
+    right: number;
+  };
+  alt?: string;
+}
+
+export interface VideoSource {
+  provider?: "youtube" | "vimeo" | "directUrl";
+  url?: string;
+  aspectRatio?: "16:9" | "9:16" | "1:1";
+  duration?: string;
+}
+
+export interface ProjectResult {
+  metric: string;
+  label: string;
+}
+
+export interface ProjectSummary {
+  _id: string;
+  title: string;
+  slug: string;
+  category: ProjectCategory;
+  summary: string;
+  coverImage?: SanityImageAsset | null;
+  heroStill?: SanityImageAsset | null;
+  videoDuration?: string | null;
+  publishedAt?: string | null;
+}
+
+export interface ProjectDetail extends ProjectSummary {
+  videoSource?: VideoSource | null;
+  brief?: PortableTextBlock[] | null;
+  workPerformed?: PortableTextBlock[] | null;
+  deliverables?: string[] | null;
+  clientName?: string | null;
+  results?: ProjectResult[] | null;
+}
+
+export interface ServiceLinkedProject {
+  title: string;
+  slug: string;
+  category: ProjectCategory;
+}
+
+export interface ServiceProjectLinks {
+  longFormProject?: ServiceLinkedProject | null;
+  shortFormProject?: ServiceLinkedProject | null;
+  motionThumbnailsProject?: ServiceLinkedProject | null;
+}
+
+export interface HomePageData {
+  featuredProjects: ProjectSummary[];
+  serviceLinks: ServiceProjectLinks | null;
+}

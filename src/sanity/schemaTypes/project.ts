@@ -1,0 +1,182 @@
+import { defineField, defineType } from "sanity";
+
+export const projectSchema = defineType({
+  name: "project",
+  title: "Project",
+  type: "document",
+  fields: [
+    defineField({
+      name: "title",
+      title: "Project Title",
+      type: "string",
+      validation: (rule) => rule.required().max(90),
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      options: {
+        source: "title",
+        maxLength: 96,
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "category",
+      title: "Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "Long-form editing", value: "long-form" },
+          { title: "Short-form edits", value: "short-form" },
+          { title: "Motion graphics", value: "motion-graphics" },
+          { title: "Thumbnails", value: "thumbnails" },
+        ],
+        layout: "radio",
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "coverImage",
+      title: "Cover Image (16:9)",
+      type: "image",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative text",
+          type: "string",
+          validation: (rule) => rule.required(),
+        }),
+      ],
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "heroStill",
+      title: "Hero Still Override (Optional)",
+      type: "image",
+      description: "Optional widescreen frame used specifically in the homepage Light Cut hero.",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative text",
+          type: "string",
+          validation: (rule) => rule.required(),
+        }),
+      ],
+    }),
+    defineField({
+      name: "videoSource",
+      title: "Video Source",
+      type: "object",
+      fields: [
+        defineField({
+          name: "provider",
+          title: "Provider",
+          type: "string",
+          options: {
+            list: [
+              { title: "YouTube", value: "youtube" },
+              { title: "Vimeo", value: "vimeo" },
+              { title: "Direct MP4 / WebM URL", value: "directUrl" },
+            ],
+          },
+          initialValue: "youtube",
+        }),
+        defineField({
+          name: "url",
+          title: "Video URL",
+          type: "url",
+        }),
+        defineField({
+          name: "aspectRatio",
+          title: "Aspect Ratio",
+          type: "string",
+          options: {
+            list: [
+              { title: "16:9 Widescreen", value: "16:9" },
+              { title: "9:16 Vertical (Reels / Shorts)", value: "9:16" },
+              { title: "1:1 Square", value: "1:1" },
+            ],
+          },
+          initialValue: "16:9",
+        }),
+        defineField({
+          name: "duration",
+          title: "Duration (e.g. 12:40)",
+          type: "string",
+        }),
+      ],
+    }),
+    defineField({
+      name: "summary",
+      title: "Short Summary",
+      type: "text",
+      rows: 2,
+      validation: (rule) => rule.required().max(180),
+    }),
+    defineField({
+      name: "brief",
+      title: "The Brief",
+      type: "array",
+      of: [{ type: "block" }],
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "workPerformed",
+      title: "What We Worked On",
+      type: "array",
+      of: [{ type: "block" }],
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "deliverables",
+      title: "Deliverables",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "clientPermissionGranted",
+      title: "Client Name & Results Cleared for Public Display",
+      type: "boolean",
+      initialValue: false,
+      description:
+        "Leave unchecked unless the client has explicitly cleared public attribution. Un-cleared fields are omitted from public queries.",
+    }),
+    defineField({
+      name: "clientName",
+      title: "Client Name (Cleared Only)",
+      type: "string",
+      hidden: ({ document }) => !document?.clientPermissionGranted,
+    }),
+    defineField({
+      name: "results",
+      title: "Verified Results (Cleared Only)",
+      type: "array",
+      hidden: ({ document }) => !document?.clientPermissionGranted,
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({ name: "metric", title: "Metric", type: "string", validation: (r) => r.required() }),
+            defineField({ name: "label", title: "Label", type: "string", validation: (r) => r.required() }),
+          ],
+        },
+      ],
+    }),
+    defineField({
+      name: "publishedAt",
+      title: "Published At",
+      type: "datetime",
+      initialValue: () => new Date().toISOString(),
+    }),
+  ],
+  preview: {
+    select: {
+      title: "title",
+      subtitle: "category",
+      media: "coverImage",
+    },
+  },
+});
