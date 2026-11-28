@@ -76,8 +76,8 @@ export default async function HomePage() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-10 sm:gap-y-12 md:grid-cols-2">
-              {featuredProjects.map((project) => (
-                <ProjectCard key={project._id} project={project} />
+              {featuredProjects.map((project, idx) => (
+                <ProjectCard key={project._id} project={project} priority={idx === 0} />
               ))}
             </div>
           </div>

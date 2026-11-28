@@ -6,9 +6,10 @@ import { CATEGORY_LABELS, type ProjectSummary } from "@/sanity/lib/types";
 
 interface ProjectCardProps {
   project: ProjectSummary;
+  priority?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   const cardSource = project.cardImage ?? project.coverImage;
   const imageUrl = buildResponsiveImageUrl(cardSource, 1280, 720);
   const altText = cardSource?.alt || project.coverImage?.alt || `${project.title} frame`;
@@ -24,7 +25,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
             src={imageUrl}
             alt={altText}
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
+            priority={priority}
+            fetchPriority={priority ? "high" : undefined}
+            sizes="(max-width: 768px) 92vw, 50vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
