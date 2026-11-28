@@ -16,54 +16,20 @@ interface LightCutHeroProps {
   projects: ProjectSummary[];
 }
 
-interface StepSpec {
-  id: string;
-  className: string;
-  delay: number;
-}
+/**
+ * Continuous 3-step monolithic silhouette coordinates (viewBox 0 0 1000 600).
+ * Zero overlapping slab seams: left and right are single continuous polygons
+ * descending inward to form an architectural V-shaped valley below the copy.
+ */
+const LEFT_MONOLITH_FILL =
+  "M 0 210 H 135 V 345 H 270 V 470 H 410 V 600 H 0 Z";
+const LEFT_MONOLITH_EDGE =
+  "M 0 210 H 135 V 345 H 270 V 470 H 410 V 600";
 
-// Symmetrical dark stepped blocks descending inward to form a V-shaped opening
-const LEFT_STEPS: StepSpec[] = [
-  {
-    id: "left-outer",
-    className:
-      "left-0 bottom-0 w-[16%] h-[46%] sm:w-[14%] sm:h-[58%] lg:w-[13.5%] lg:h-[66%]",
-    delay: 0.15,
-  },
-  {
-    id: "left-mid",
-    className:
-      "left-[14.5%] bottom-0 w-[16%] h-[30%] sm:left-[13%] sm:w-[14%] sm:h-[39%] lg:left-[12.5%] lg:w-[13.5%] lg:h-[45%]",
-    delay: 0.45,
-  },
-  {
-    id: "left-inner",
-    className:
-      "left-[29%] bottom-0 w-[16%] h-[15%] sm:left-[26%] sm:w-[15%] sm:h-[21%] lg:left-[25%] lg:w-[14.5%] lg:h-[24%]",
-    delay: 0.75,
-  },
-];
-
-const RIGHT_STEPS: StepSpec[] = [
-  {
-    id: "right-outer",
-    className:
-      "right-0 bottom-0 w-[16%] h-[46%] sm:w-[14%] sm:h-[58%] lg:w-[13.5%] lg:h-[66%]",
-    delay: 0.15,
-  },
-  {
-    id: "right-mid",
-    className:
-      "right-[14.5%] bottom-0 w-[16%] h-[30%] sm:right-[13%] sm:w-[14%] sm:h-[39%] lg:right-[12.5%] lg:w-[13.5%] lg:h-[45%]",
-    delay: 0.45,
-  },
-  {
-    id: "right-inner",
-    className:
-      "right-[29%] bottom-0 w-[16%] h-[15%] sm:right-[26%] sm:w-[15%] sm:h-[21%] lg:right-[25%] lg:w-[14.5%] lg:h-[24%]",
-    delay: 0.75,
-  },
-];
+const RIGHT_MONOLITH_FILL =
+  "M 1000 210 H 865 V 345 H 730 V 470 H 590 V 600 H 1000 Z";
+const RIGHT_MONOLITH_EDGE =
+  "M 1000 210 H 865 V 345 H 730 V 470 H 590 V 600";
 
 export function LightCutHero({ projects }: LightCutHeroProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -85,191 +51,219 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Slight fine-pointer response for edge highlight shift on desktop
+  // Subtle fine-pointer response after the initial sweep settles
   const rawX = useMotionValue(0);
-  const smoothX = useSpring(rawX, { stiffness: 100, damping: 24, mass: 0.7 });
-  const edgeShiftLeft = useTransform(smoothX, [-1, 1], [-12, 12]);
-  const edgeShiftRight = useTransform(smoothX, [-1, 1], [12, -12]);
+  const rawY = useMotionValue(0);
+  const smoothX = useSpring(rawX, { stiffness: 90, damping: 24, mass: 0.8 });
+  const smoothY = useSpring(rawY, { stiffness: 90, damping: 24, mass: 0.8 });
+  const glintShiftX = useTransform(smoothX, [-1, 1], [-14, 14]);
+  const glintShiftY = useTransform(smoothY, [-1, 1], [-6, 6]);
 
   const handlePointerMove = useCallback(
     (event: PointerEvent<HTMLElement>) => {
       if (!hasFinePointer || prefersReducedMotion) return;
       const rect = event.currentTarget.getBoundingClientRect();
-      if (!rect.width) return;
+      if (!rect.width || !rect.height) return;
       const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
       rawX.set(Math.max(-1, Math.min(1, nx)));
+      rawY.set(Math.max(-1, Math.min(1, ny)));
     },
-    [hasFinePointer, prefersReducedMotion, rawX]
+    [hasFinePointer, prefersReducedMotion, rawX, rawY]
   );
 
   const handlePointerLeave = useCallback(() => {
     rawX.set(0);
-  }, [rawX]);
+    rawY.set(0);
+  }, [rawX, rawY]);
 
-  const enableMotion = mounted && !prefersReducedMotion;
+  const animateMotion = mounted && !prefersReducedMotion;
 
   return (
     <section
       aria-label="Story Zenic"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative isolate flex min-h-[600px] items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#030406] sm:min-h-[660px] lg:min-h-[700px]"
+      className="relative isolate flex min-h-[580px] items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#030406] sm:min-h-[650px] lg:min-h-[700px]"
     >
-      {/* Subtle pitch-black depth gradient keeping the central text area open */}
+      {/* Open pitch-black atmospheric canvas */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(58% 52% at 50% 40%, #0c0e14 0%, #040507 66%, #020304 100%)",
+            "radial-gradient(56% 50% at 50% 38%, #0c0e14 0%, #040507 65%, #020304 100%)",
         }}
       />
 
-      {/* Symmetrical Lower-Left Stepped Architectural Blocks (descending inward) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-        {LEFT_STEPS.map((step) => (
-          <div
-            key={step.id}
-            className={`absolute overflow-hidden border-t border-r border-white/[0.14] ${step.className}`}
-            style={{
-              background:
-                "linear-gradient(180deg, #171b23 0%, #0d1016 38%, #06080b 100%)",
-              boxShadow:
-                "inset 0 1px 0 rgb(var(--brand-yellow-rgb) / 0.24), 12px 0 36px rgba(0, 0, 0, 0.72)",
-            }}
-          >
-            {/* Resting concentrated edge accent along the top step rim */}
-            <motion.span
-              style={
-                enableMotion && hasFinePointer ? { x: edgeShiftLeft } : undefined
-              }
-              className="absolute inset-x-0 top-0 block h-[1.5px]"
-            >
-              <span
-                className="block h-full w-full"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgb(var(--brand-yellow-rgb) / 0.62) 72%, rgba(255,255,255,0.8) 100%)",
-                }}
-              />
-            </motion.span>
+      {/* Two continuous stepped monolith silhouettes — zero overlapping slab seams */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+      >
+        <svg
+          viewBox="0 0 1000 600"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            {/* Sculpted near-black monolithic face gradient (clear contrast at rest) */}
+            <linearGradient id="sz-monolith-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#181C24" />
+              <stop offset="32%" stopColor="#0E1117" />
+              <stop offset="100%" stopColor="#050609" />
+            </linearGradient>
 
-            {/* Staggered Framer Motion edge shimmer traveling inward along the step */}
-            {enableMotion && (
-              <motion.span
-                initial={{ x: "-115%", opacity: 0 }}
-                animate={{ x: "115%", opacity: [0, 1, 0.9, 0] }}
+            {/* Restrained resting perimeter highlight: cool white + sparse #FFF33E */}
+            <linearGradient id="sz-edge-left" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
+              <stop offset="46%" stopColor="rgba(255,243,62,0.52)" />
+              <stop offset="78%" stopColor="rgba(255,255,255,0.34)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.06)" />
+            </linearGradient>
+            <linearGradient id="sz-edge-right" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
+              <stop offset="46%" stopColor="rgba(255,243,62,0.52)" />
+              <stop offset="78%" stopColor="rgba(255,255,255,0.34)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.06)" />
+            </linearGradient>
+
+            {/* Focused outer-to-inner sweep gradient (#FFF33E + cool white core) */}
+            <linearGradient id="sz-sweep-left" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="rgba(255,243,62,0.18)" />
+              <stop offset="52%" stopColor="#FFF33E" />
+              <stop offset="86%" stopColor="#F5F8FF" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.15)" />
+            </linearGradient>
+            <linearGradient id="sz-sweep-right" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(255,243,62,0.18)" />
+              <stop offset="52%" stopColor="#FFF33E" />
+              <stop offset="86%" stopColor="#F5F8FF" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.15)" />
+            </linearGradient>
+
+            {/* Subtle concentrated edge glow filter */}
+            <filter id="sz-edge-glow" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Left continuous stepped monolith */}
+          <path d={LEFT_MONOLITH_FILL} fill="url(#sz-monolith-fill)" />
+          <path
+            d={LEFT_MONOLITH_EDGE}
+            fill="none"
+            stroke="url(#sz-edge-left)"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+
+          {/* Right continuous stepped monolith */}
+          <path d={RIGHT_MONOLITH_FILL} fill="url(#sz-monolith-fill)" />
+          <path
+            d={RIGHT_MONOLITH_EDGE}
+            fill="none"
+            stroke="url(#sz-edge-right)"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+
+          {/* Single coordinated outer-to-inner Framer Motion sweep (settles within ~3.2s) */}
+          {animateMotion && (
+            <g filter="url(#sz-edge-glow)">
+              <motion.path
+                d={LEFT_MONOLITH_EDGE}
+                fill="none"
+                stroke="url(#sz-sweep-left)"
+                strokeWidth="2.2"
+                vectorEffect="non-scaling-stroke"
+                strokeLinecap="round"
+                initial={{ pathLength: 0.22, pathOffset: 0, opacity: 0 }}
+                animate={{
+                  pathLength: [0.22, 0.34, 0.14],
+                  pathOffset: [0, 0.68, 0.86],
+                  opacity: [0, 1, 0.95, 0],
+                }}
                 transition={{
-                  duration: 2.2,
-                  delay: step.delay,
-                  repeat: Infinity,
-                  repeatDelay: 3.4,
+                  duration: 2.8,
+                  delay: 0.25,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="absolute top-0 left-0 block h-[2px] w-[70%]"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent 0%, rgb(var(--brand-yellow-rgb) / 0.95) 55%, rgba(255,255,255,0.95) 85%, transparent 100%)",
-                  boxShadow: "0 0 12px 1px rgb(var(--brand-yellow-rgb) / 0.55)",
-                }}
               />
-            )}
-
-            {/* Defined inner vertical edge highlight */}
-            <span
-              className="absolute inset-y-0 right-0 block w-px"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgb(var(--brand-yellow-rgb) / 0.52) 0%, rgba(255,255,255,0.14) 38%, transparent 100%)",
-              }}
-            />
-          </div>
-        ))}
-
-        {/* Symmetrical Lower-Right Stepped Architectural Blocks (mirror image) */}
-        {RIGHT_STEPS.map((step) => (
-          <div
-            key={step.id}
-            className={`absolute overflow-hidden border-t border-l border-white/[0.14] ${step.className}`}
-            style={{
-              background:
-                "linear-gradient(180deg, #171b23 0%, #0d1016 38%, #06080b 100%)",
-              boxShadow:
-                "inset 0 1px 0 rgb(var(--brand-yellow-rgb) / 0.24), -12px 0 36px rgba(0, 0, 0, 0.72)",
-            }}
-          >
-            {/* Resting concentrated edge accent along the top step rim */}
-            <motion.span
-              style={
-                enableMotion && hasFinePointer ? { x: edgeShiftRight } : undefined
-              }
-              className="absolute inset-x-0 top-0 block h-[1.5px]"
-            >
-              <span
-                className="block h-full w-full"
-                style={{
-                  background:
-                    "linear-gradient(270deg, rgba(255,255,255,0.12) 0%, rgb(var(--brand-yellow-rgb) / 0.62) 72%, rgba(255,255,255,0.8) 100%)",
+              <motion.path
+                d={RIGHT_MONOLITH_EDGE}
+                fill="none"
+                stroke="url(#sz-sweep-right)"
+                strokeWidth="2.2"
+                vectorEffect="non-scaling-stroke"
+                strokeLinecap="round"
+                initial={{ pathLength: 0.22, pathOffset: 0, opacity: 0 }}
+                animate={{
+                  pathLength: [0.22, 0.34, 0.14],
+                  pathOffset: [0, 0.68, 0.86],
+                  opacity: [0, 1, 0.95, 0],
                 }}
-              />
-            </motion.span>
-
-            {/* Staggered Framer Motion edge shimmer traveling inward along the step */}
-            {enableMotion && (
-              <motion.span
-                initial={{ x: "115%", opacity: 0 }}
-                animate={{ x: "-115%", opacity: [0, 1, 0.9, 0] }}
                 transition={{
-                  duration: 2.2,
-                  delay: step.delay,
-                  repeat: Infinity,
-                  repeatDelay: 3.4,
+                  duration: 2.8,
+                  delay: 0.25,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="absolute top-0 right-0 block h-[2px] w-[70%]"
-                style={{
-                  background:
-                    "linear-gradient(270deg, transparent 0%, rgb(var(--brand-yellow-rgb) / 0.95) 55%, rgba(255,255,255,0.95) 85%, transparent 100%)",
-                  boxShadow: "0 0 12px 1px rgb(var(--brand-yellow-rgb) / 0.55)",
-                }}
               />
-            )}
+            </g>
+          )}
+        </svg>
 
-            {/* Defined inner vertical edge highlight */}
-            <span
-              className="absolute inset-y-0 left-0 block w-px"
+        {/* Subtle desktop fine-pointer specular response concentrated along step shoulders */}
+        {animateMotion && hasFinePointer && (
+          <motion.div
+            style={{ x: glintShiftX, y: glintShiftY }}
+            className="pointer-events-none absolute inset-0"
+          >
+            <div
+              className="absolute bottom-[34%] left-[12%] h-px w-[16%] opacity-55"
               style={{
                 background:
-                  "linear-gradient(180deg, rgb(var(--brand-yellow-rgb) / 0.52) 0%, rgba(255,255,255,0.14) 38%, transparent 100%)",
+                  "linear-gradient(90deg, transparent, rgb(var(--brand-yellow-rgb) / 0.85), rgba(255,255,255,0.85), transparent)",
               }}
             />
-          </div>
-        ))}
+            <div
+              className="absolute right-[12%] bottom-[34%] h-px w-[16%] opacity-55"
+              style={{
+                background:
+                  "linear-gradient(270deg, transparent, rgb(var(--brand-yellow-rgb) / 0.85), rgba(255,255,255,0.85), transparent)",
+              }}
+            />
+          </motion.div>
+        )}
       </div>
 
       {/* Centered Focal Copy & Single White Pill CTA — readable from first paint */}
-      <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pt-10 pb-36 text-center sm:px-8 sm:pt-14 sm:pb-44 lg:pt-16 lg:pb-48">
+      <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-col items-center px-4 pt-8 pb-32 text-center sm:px-8 sm:pt-12 sm:pb-44 lg:pt-14 lg:pb-48">
         <motion.h1
-          initial={enableMotion ? { y: 10 } : false}
-          animate={{ y: 0 }}
+          initial={false}
+          animate={animateMotion ? { y: [12, 0] } : { y: 0 }}
           transition={
-            enableMotion
-              ? { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+            animateMotion
+              ? { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
               : { duration: 0 }
           }
-          className="font-display text-balance text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[4rem]"
+          className="font-display text-balance text-[2rem] leading-[1.06] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[4rem]"
         >
           Video editing and motion design.
         </motion.h1>
 
-        <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-[#A7B0BE] sm:mt-5 sm:text-lg">
+        <p className="mt-4 max-w-xl text-balance text-[0.95rem] leading-relaxed text-[#A7B0BE] sm:mt-5 sm:text-lg">
           For creators and brands, from long-form edits to short-form cuts.
         </p>
 
-        <div className="mt-8 sm:mt-9">
+        <div className="mt-7 sm:mt-9">
           <Link
             href={ctaHref}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_28px_rgba(255,255,255,0.14)] transition-colors hover:bg-white"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white"
           >
             <span>{ctaLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
