@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  /* Pitch-black canvas & matte-graphite architectural surfaces matching the signature hero */
+  --bg-canvas: #030406;
+  --bg-surface: #090b0f;
+  --bg-elevated: #0f1218;
+  --bg-logo-plate: #151515;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Editorial foreground hierarchy */
+  --text-primary: #f5f6f8;
+  --text-secondary: #a8b1bf;
+  --text-muted: #788190;
+
+  /* Official brand yellow sampled from flat interior of Story Zenic logo (#FFF33E) */
+  --brand-yellow: #fff33e;
+  --brand-yellow-rgb: 255 243 62;
+  --brand-yellow-hover: color-mix(in srgb, var(--brand-yellow) 86%, white);
+  --brand-yellow-soft: rgb(var(--brand-yellow-rgb) / 0.14);
+  --brand-yellow-glow: rgb(var(--brand-yellow-rgb) / 0.28);
+  --brand-ink: #040507;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-accent: var(--brand-yellow);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle sculpted matte-graphite panel matching the hero monoliths */
+.sz-panel {
+  background: linear-gradient(180deg, #10131a 0%, #090b0f 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* High-visibility keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--brand-yellow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
