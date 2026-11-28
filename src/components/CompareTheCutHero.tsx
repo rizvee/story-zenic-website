@@ -7,8 +7,9 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ExternalLink, Play, RotateCw } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Play, RotateCw } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
 
@@ -225,7 +226,7 @@ export function CompareTheCutHero() {
                 >
                   <video
                     src={cut.videoUrl}
-                    poster={cut.posterUrl}
+                    poster={cut.posterUrlDirect}
                     controls
                     autoPlay
                     playsInline
@@ -244,12 +245,12 @@ export function CompareTheCutHero() {
                   className="relative h-full w-full"
                 >
                   <Image
-                    src={cut.posterUrl}
+                    src={cut.posterUrlDirect}
                     alt={cut.posterAlt}
                     fill
+                    unoptimized
                     priority
                     fetchPriority="high"
-                    sizes="(max-width: 768px) 92vw, 896px"
                     className="object-cover"
                   />
                   {/* Scrim only along bottom edge so the glowing cinema lens stays crisp */}
@@ -263,14 +264,18 @@ export function CompareTheCutHero() {
                     </span>
                   </div>
                   <div className="absolute right-3 bottom-3 left-3 z-10 flex items-end justify-between gap-3 text-left">
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-xs font-semibold text-[#F5F6F8] sm:text-sm">
-                        {SHOWCASE_CONCEPT.title}
+                    <Link
+                      href={`/portfolio/${SHOWCASE_CONCEPT.slug}`}
+                      className="group min-w-0"
+                    >
+                      <p className="inline-flex max-w-full items-center gap-1 truncate font-display text-xs font-semibold text-[#F5F6F8] transition-colors group-hover:text-[var(--brand-yellow)] sm:text-sm">
+                        <span className="truncate">{SHOWCASE_CONCEPT.title}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--brand-yellow)]" aria-hidden="true" />
                       </p>
                       <p className="hidden truncate text-xs text-[#A8B1BF] sm:block">
                         {cut.formatNotes}
                       </p>
-                    </div>
+                    </Link>
                     <button
                       type="button"
                       onClick={handlePlay}

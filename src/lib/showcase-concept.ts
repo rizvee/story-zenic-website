@@ -1,3 +1,5 @@
+import type { ProjectDetail, ProjectSummary } from "@/sanity/lib/types";
+
 export interface ShowcaseCutVariant {
   id: "editorial" | "social";
   label: string;
@@ -6,18 +8,26 @@ export interface ShowcaseCutVariant {
   duration: string;
   resolution: string;
   posterUrl: string;
+  posterUrlDirect: string;
   posterAlt: string;
   videoUrl: string;
   editingDecision: string;
   formatNotes: string;
 }
 
+const EDITORIAL_POSTER_BASE =
+  "https://cdn.sanity.io/images/qr19d67t/review/73b87a27e1dc890e41483f8d9b0fa860e0051a52-1280x720.jpg";
+const SOCIAL_POSTER_BASE =
+  "https://cdn.sanity.io/images/qr19d67t/review/47d2d077cce3b4e6ef2a0dae2828080eafa1374c-720x1280.jpg";
+
 /**
- * Branch-local flagship Studio Concept for the homepage comparison routes.
+ * Branch-local flagship Studio Concept for the release candidate.
  * Assets are self-produced original renders hosted on Sanity CDN without
  * modifying any documents or ordering in the shared Sanity review dataset.
+ * Once a cleared client flagship is authored in Sanity, Sanity records take precedence.
  */
 export const SHOWCASE_CONCEPT = {
+  slug: "nocturne-optics",
   title: "Nocturne Optics — Cinema Lens Study",
   classification: "Studio Concept",
   editorial: {
@@ -27,8 +37,8 @@ export const SHOWCASE_CONCEPT = {
     aspectRatio: "16:9" as const,
     duration: "00:12",
     resolution: "1280×720",
-    posterUrl:
-      "https://cdn.sanity.io/images/qr19d67t/review/73b87a27e1dc890e41483f8d9b0fa860e0051a52-1280x720.jpg",
+    posterUrl: EDITORIAL_POSTER_BASE,
+    posterUrlDirect: `${EDITORIAL_POSTER_BASE}?w=960&h=540&fit=crop&auto=format&q=80`,
     posterAlt:
       "Nocturne Optics Studio Concept — matte-graphite anamorphic cinema lens on a dark basalt plinth with warm-yellow rim catchlight",
     videoUrl:
@@ -44,8 +54,8 @@ export const SHOWCASE_CONCEPT = {
     aspectRatio: "9:16" as const,
     duration: "00:08",
     resolution: "720×1280",
-    posterUrl:
-      "https://cdn.sanity.io/images/qr19d67t/review/47d2d077cce3b4e6ef2a0dae2828080eafa1374c-720x1280.jpg",
+    posterUrl: SOCIAL_POSTER_BASE,
+    posterUrlDirect: `${SOCIAL_POSTER_BASE}?w=480&h=854&fit=crop&auto=format&q=80`,
     posterAlt:
       "Nocturne Optics 9:16 Social Cut — tight vertical crop of knurled cinema lens focus rings with safe-zone kinetic caption",
     videoUrl:
@@ -55,8 +65,101 @@ export const SHOWCASE_CONCEPT = {
     formatNotes: "Vertical 9:16 · 6 rapid beat cuts · mobile safe-zone titles",
   },
 } satisfies {
+  slug: string;
   title: string;
   classification: string;
   editorial: ShowcaseCutVariant;
   social: ShowcaseCutVariant;
+};
+
+const NOCTURNE_COVER_ASSET = {
+  _type: "image" as const,
+  asset: {
+    _id: "image-73b87a27e1dc890e41483f8d9b0fa860e0051a52-1280x720-jpg",
+    url: EDITORIAL_POSTER_BASE,
+    metadata: {
+      dimensions: { width: 1280, height: 720, aspectRatio: 16 / 9 },
+    },
+  },
+  alt: SHOWCASE_CONCEPT.editorial.posterAlt,
+  caption:
+    "Original Studio Concept produced by Story Zenic from 3 generated dark-studio cinema stills, cut into both 16:9 Editorial (12s) and 9:16 Social (8s) deliverables.",
+};
+
+export const NOCTURNE_OPTICS_SUMMARY: ProjectSummary = {
+  _id: "branch-local-nocturne-optics",
+  title: SHOWCASE_CONCEPT.title,
+  slug: SHOWCASE_CONCEPT.slug,
+  category: "long-form",
+  editorialLabel: SHOWCASE_CONCEPT.classification,
+  summary:
+    "One original dark-studio cinema lens sequence cut two ways — a deliberate 16:9 shot-order reveal and a flipped 9:16 high-tempo social cut.",
+  coverImage: NOCTURNE_COVER_ASSET,
+  cardImage: NOCTURNE_COVER_ASSET,
+  videoDuration: SHOWCASE_CONCEPT.editorial.duration,
+  publishedAt: "2026-11-28T10:30:00Z",
+};
+
+export const NOCTURNE_OPTICS_DETAIL: ProjectDetail = {
+  ...NOCTURNE_OPTICS_SUMMARY,
+  videoSource: {
+    provider: "directUrl",
+    url: SHOWCASE_CONCEPT.editorial.videoUrl,
+    aspectRatio: "16:9",
+    duration: SHOWCASE_CONCEPT.editorial.duration,
+  },
+  brief: [
+    {
+      _type: "block",
+      _key: "nocturne-brief-1",
+      style: "normal",
+      markDefs: [],
+      children: [
+        {
+          _type: "span",
+          _key: "nocturne-brief-1a",
+          marks: [],
+          text: "Demonstrate how editorial judgment transforms the exact same source material across widescreen and vertical platforms. Starting from three original dark-studio cinema lens stills, Story Zenic cut two structurally distinct edits without adding filler footage or relying on loud gimmicks.",
+        },
+      ],
+    },
+  ],
+  workPerformed: [
+    {
+      _type: "block",
+      _key: "nocturne-work-1",
+      style: "normal",
+      markDefs: [],
+      children: [
+        {
+          _type: "span",
+          _key: "nocturne-work-1a",
+          marks: [],
+          text: "Cut the 16:9 Editorial version (00:12) as a deliberate three-beat reveal — silhouette, macro focus gears, then full plinth hero — paired with slow push-in pacing and restrained chapter lower-thirds.",
+        },
+      ],
+    },
+    {
+      _type: "block",
+      _key: "nocturne-work-2",
+      style: "normal",
+      markDefs: [],
+      children: [
+        {
+          _type: "span",
+          _key: "nocturne-work-2a",
+          marks: [],
+          text: "Re-cut the 9:16 Social version (00:08) by inverting the shot order to hook with the hero reveal in frame 1, tightening cuts to 1.1-second beats, re-centering vertical crops on the optics, and placing kinetic captions strictly inside mobile safe zones.",
+        },
+      ],
+    },
+  ],
+  deliverables: [
+    "16:9 Editorial Master (1280×720, 00:12, silent H.264)",
+    "9:16 Social Cut (720×1280, 00:08, silent H.264)",
+    "Distinct 16:9 & 9:16 phone-legible poster frames",
+    "Origin: Self-produced Studio Concept (generated stills + original edits)",
+  ],
+  clientName: null,
+  results: null,
 };

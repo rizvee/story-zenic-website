@@ -76,11 +76,21 @@ export function CompareFeaturedShowcase({
                   <ProjectCard project={flagship} />
                 </div>
 
-                {/* Vertical & motion concepts at varied editorial scales */}
+                {/* Supporting Studio Concepts at varied editorial scales */}
                 {supporting.map((project, idx) => (
                   <div
                     key={project._id}
-                    className={idx === 0 ? "md:col-span-5" : "md:col-span-7"}
+                    className={
+                      supporting.length === 3
+                        ? idx === 0
+                          ? "md:col-span-6"
+                          : idx === 1
+                            ? "md:col-span-6"
+                            : "md:col-span-12"
+                        : idx === 0
+                          ? "md:col-span-5"
+                          : "md:col-span-7"
+                    }
                   >
                     <ProjectCard project={project} />
                   </div>

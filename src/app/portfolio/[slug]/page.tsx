@@ -3,9 +3,11 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FormatComparisonPlayer } from "@/components/FormatComparisonPlayer";
 import { ProjectCard } from "@/components/ProjectCard";
 import { VideoPlayerFacade } from "@/components/VideoPlayerFacade";
 import { buildRouteMetadata } from "@/lib/seo";
+import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
 import { getProjectBySlug, getRelatedProjects } from "@/sanity/lib/data";
 import { buildResponsiveImageUrl } from "@/sanity/lib/image";
 import { CATEGORY_LABELS } from "@/sanity/lib/types";
@@ -96,14 +98,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
       </header>
 
-      {/* Poster-first on-demand video stage with optional caption */}
+      {/* Poster-first on-demand video stage (two-format comparison for Nocturne Optics) */}
       <figure className="mt-10">
-        <VideoPlayerFacade
-          title={project.title}
-          posterUrl={posterUrl}
-          posterAlt={posterAlt}
-          videoSource={project.videoSource}
-        />
+        {project.slug === SHOWCASE_CONCEPT.slug ? (
+          <FormatComparisonPlayer />
+        ) : (
+          <VideoPlayerFacade
+            title={project.title}
+            posterUrl={posterUrl}
+            posterAlt={posterAlt}
+            videoSource={project.videoSource}
+          />
+        )}
         {mediaCaption && (
           <figcaption className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
             {mediaCaption}

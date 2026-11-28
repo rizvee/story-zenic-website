@@ -188,7 +188,7 @@ export function CompareTwoCutsHero() {
                 <video
                   key={`v-${mode}-${attempt}`}
                   src={activeCut.videoUrl}
-                  poster={activeCut.posterUrl}
+                  poster={activeCut.posterUrlDirect}
                   controls
                   autoPlay
                   playsInline
@@ -199,23 +199,14 @@ export function CompareTwoCutsHero() {
               ) : (
                 <div className="relative h-full w-full">
                   <Image
-                    src={activeCut.posterUrl}
+                    src={activeCut.posterUrlDirect}
                     alt={activeCut.posterAlt}
                     fill
+                    unoptimized
                     priority={mode === "editorial"}
                     fetchPriority={mode === "editorial" ? "high" : undefined}
-                    sizes={
-                      isVertical
-                        ? "(max-width: 768px) 160px, 240px"
-                        : "(max-width: 768px) 92vw, 760px"
-                    }
                     className="object-cover"
                   />
-                  <div className="absolute top-2.5 left-2.5 z-10">
-                    <span className="rounded-full border border-white/15 bg-[#040507]/85 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] text-[var(--text-primary)] uppercase backdrop-blur-sm">
-                      {SHOWCASE_CONCEPT.classification}
-                    </span>
-                  </div>
                   <div className="absolute right-2.5 bottom-2.5 z-10">
                     <span className="rounded bg-[#040507]/85 px-2 py-0.5 text-[11px] font-medium text-[var(--brand-yellow)]">
                       {activeCut.shortLabel}
@@ -227,11 +218,11 @@ export function CompareTwoCutsHero() {
           </AnimatePresence>
         </div>
 
-        {/* Editing decision bar — updates visibly when toggling Editorial vs Social */}
+        {/* Editing decision bar — Studio Concept label sits cleanly outside the narrow portrait frame */}
         <div className="mt-4 max-w-2xl rounded-lg border border-white/10 bg-[#0A0D13]/90 px-4 py-3 text-left sm:mt-5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
             <span className="text-[var(--brand-yellow)]">
-              {activeCut.label} Cut · {activeCut.aspectRatio}
+              {SHOWCASE_CONCEPT.classification} · {activeCut.label} ({activeCut.aspectRatio})
             </span>
             <span className="text-[var(--text-muted)]">{activeCut.formatNotes}</span>
           </div>
