@@ -68,15 +68,18 @@ const RIGHT_STEPS: StepSpec[] = [
 export function LightCutHero({ projects }: LightCutHeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const [hasFinePointer, setHasFinePointer] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const hasClearedProjects = projects.length > 0;
   const ctaHref = hasClearedProjects ? "/portfolio" : "/services";
   const ctaLabel = hasClearedProjects ? "Explore selected work" : "Explore services";
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setHasFinePointer(mq.matches);
+    const update = () => {
+      setMounted(true);
+      setHasFinePointer(mq.matches);
+    };
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
@@ -103,7 +106,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
     rawX.set(0);
   }, [rawX]);
 
-  const enableMotion = !prefersReducedMotion;
+  const enableMotion = mounted && !prefersReducedMotion;
 
   return (
     <section
