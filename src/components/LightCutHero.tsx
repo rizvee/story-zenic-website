@@ -406,7 +406,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
                       <button
                         type="button"
                         onClick={replaySweep}
-                        aria-label="Replay light cut animation"
+                        aria-label="Replay cut animation"
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-white/15 bg-[#090b0e]/85 px-3 py-2 text-xs font-medium text-[var(--text-secondary)] backdrop-blur-sm transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
                       >
                         <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
