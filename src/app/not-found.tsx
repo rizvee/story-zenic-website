@@ -15,7 +15,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/portfolio"
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[#ffcf26]"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
         >
           View selected work
         </Link>

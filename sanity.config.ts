@@ -5,8 +5,8 @@ import { apiVersion, dataset, projectId } from "./src/sanity/env";
 import { schema } from "./src/sanity/schemaTypes";
 
 export default defineConfig({
-  name: "storygenic-studio",
-  title: "Storygenic Studio",
+  name: "story-zenic-studio",
+  title: "Story Zenic Studio",
   basePath: "/studio",
   projectId: projectId || "qr19d67t",
   dataset,

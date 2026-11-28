@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export { viewport } from "next-sanity/studio";
 
 export const metadata: Metadata = {
-  title: "Storygenic Studio",
+  title: "Story Zenic Studio",
   robots: {
     index: false,
     follow: false,

@@ -71,7 +71,7 @@ export default function ProcessPage() {
       <div className="mt-12">
         <Link
           href="/contact"
-          className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[#ffcf26]"
+          className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
         >
           Send a brief
         </Link>

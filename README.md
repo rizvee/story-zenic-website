@@ -1,6 +1,6 @@
-# Storygenic Website
+# Story Zenic Website
 
-Portfolio website for **Storygenic** — video editing and motion design for creators and brands.
+Portfolio website for **Story Zenic** — video editing and motion design for creators and brands.
 
 ## Stack
 

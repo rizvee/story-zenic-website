@@ -156,7 +156,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
         <Link
           href="/contact"
-          className="mt-4 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[#ffcf26] sm:mt-0"
+          className="mt-4 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)] sm:mt-0"
         >
           Start a project
         </Link>

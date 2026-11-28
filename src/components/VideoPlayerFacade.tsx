@@ -106,7 +106,7 @@ export function VideoPlayerFacade({
                 type="button"
                 onClick={() => setIsPlaying(true)}
                 aria-label={`Play video for ${title}`}
-                className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-[var(--brand-yellow)] px-6 py-3.5 text-sm font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03] hover:bg-[#ffcf26]"
+                className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-[var(--brand-yellow)] px-6 py-3.5 text-sm font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03] hover:bg-[var(--brand-yellow-hover)]"
               >
                 <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                 <span>

@@ -150,7 +150,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
 
   return (
     <section
-      aria-label="Storygenic showcase"
+      aria-label="Story Zenic showcase"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onClick={handleCanvasClick}
@@ -158,13 +158,13 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
         frameCount > 1 ? "cursor-pointer" : ""
       }`}
     >
-      {/* Layer 0: Near-black graphite base + subtle ambient gradient */}
+      {/* Layer 0: Near-black graphite base + subtle ambient gradient driven by --brand-yellow-rgb */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(80% 60% at 78% 18%, rgba(245, 197, 24, 0.14) 0%, rgba(18, 21, 26, 0.45) 48%, rgba(11, 13, 16, 1) 100%)",
+            "radial-gradient(80% 60% at 78% 18%, rgb(var(--brand-yellow-rgb) / 0.14) 0%, rgba(18, 21, 26, 0.45) 48%, rgba(11, 13, 16, 1) 100%)",
         }}
       />
 
@@ -216,14 +216,14 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
             className="absolute inset-0 opacity-60"
             style={{
               backgroundImage:
-                "linear-gradient(122deg, transparent 22%, rgba(245, 197, 24, 0.09) 46%, rgba(245, 197, 24, 0.22) 50%, rgba(245, 197, 24, 0.06) 56%, transparent 74%)",
+                "linear-gradient(122deg, transparent 22%, rgb(var(--brand-yellow-rgb) / 0.09) 46%, rgb(var(--brand-yellow-rgb) / 0.22) 50%, rgb(var(--brand-yellow-rgb) / 0.06) 56%, transparent 74%)",
             }}
           />
           <div
             className="absolute -right-24 top-1/4 h-72 w-72 rounded-full opacity-25 md:h-[28rem] md:w-[28rem]"
             style={{
               background:
-                "radial-gradient(circle, rgba(245, 197, 24, 0.42) 0%, rgba(245, 197, 24, 0.08) 45%, transparent 72%)",
+                "radial-gradient(circle, rgb(var(--brand-yellow-rgb) / 0.42) 0%, rgb(var(--brand-yellow-rgb) / 0.08) 45%, transparent 72%)",
             }}
           />
         </div>
@@ -243,7 +243,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
             className="h-full w-full"
             style={{
               background:
-                "linear-gradient(90deg, transparent 0%, rgba(245, 197, 24, 0.08) 28%, rgba(245, 197, 24, 0.34) 50%, rgba(255, 224, 102, 0.14) 64%, transparent 100%)",
+                "linear-gradient(90deg, transparent 0%, rgb(var(--brand-yellow-rgb) / 0.08) 28%, rgb(var(--brand-yellow-rgb) / 0.34) 50%, rgb(var(--brand-yellow-rgb) / 0.16) 64%, transparent 100%)",
             }}
           />
         </motion.div>
@@ -256,7 +256,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
             className="h-full w-full"
             style={{
               background:
-                "radial-gradient(60% 60% at 65% 55%, rgba(245, 197, 24, 0.24) 0%, rgba(245, 197, 24, 0.06) 52%, transparent 78%)",
+                "radial-gradient(60% 60% at 65% 55%, rgb(var(--brand-yellow-rgb) / 0.24) 0%, rgb(var(--brand-yellow-rgb) / 0.06) 52%, transparent 78%)",
             }}
           />
         </motion.div>
@@ -275,7 +275,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
       <div className="relative z-30 mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-between px-4 py-14 sm:px-6 sm:py-20 md:min-h-[82svh] lg:px-8 lg:py-24">
         <div className="my-auto max-w-3xl">
           <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
-            Storygenic
+            Story Zenic
           </p>
 
           {/* Visible immediately on first paint — never gated on JS */}
@@ -290,7 +290,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/portfolio"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[#ffcf26]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
             >
               View selected work
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

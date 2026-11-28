@@ -5,6 +5,7 @@
   --bg-canvas: #0b0d10;
   --bg-surface: #12151a;
   --bg-elevated: #171b22;
+  --bg-logo-plate: #151515;
   --border-subtle: #232833;
   --border-strong: #323947;
 
@@ -13,10 +14,12 @@
   --text-secondary: #b4bcc8;
   --text-muted: #828b99;
 
-  /* Provisional brand yellow token (single source of truth until official logo hex is sampled) */
-  --brand-yellow: #f5c518;
-  --brand-yellow-soft: rgba(245, 197, 24, 0.16);
-  --brand-yellow-glow: rgba(245, 197, 24, 0.28);
+  /* Official brand yellow sampled from flat interior of Story Zenic logo (#FFF33E) */
+  --brand-yellow: #fff33e;
+  --brand-yellow-rgb: 255 243 62;
+  --brand-yellow-hover: color-mix(in srgb, var(--brand-yellow) 86%, white);
+  --brand-yellow-soft: rgb(var(--brand-yellow-rgb) / 0.16);
+  --brand-yellow-glow: rgb(var(--brand-yellow-rgb) / 0.28);
   --brand-ink: #0b0d10;
 }
 

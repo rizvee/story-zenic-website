@@ -34,7 +34,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[#ffcf26]"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[var(--brand-yellow-hover)]"
               >
                 View selected work
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -98,7 +98,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="/services"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[#ffcf26]"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[var(--brand-yellow-hover)]"
             >
               Explore services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -125,7 +125,7 @@ export default async function HomePage() {
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[#ffcf26]"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
               >
                 Send a brief
               </Link>

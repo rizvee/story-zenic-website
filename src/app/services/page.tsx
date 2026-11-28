@@ -68,7 +68,7 @@ export default async function ServicesPage() {
               <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
                 <Link
                   href={`/portfolio/${service.linkedProject.slug}`}
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[#ffcf26]"
+                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[var(--brand-yellow-hover)]"
                 >
                   View related project: {service.linkedProject.title}
                   <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -82,7 +82,7 @@ export default async function ServicesPage() {
       <div className="mt-12">
         <Link
           href="/contact"
-          className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[#ffcf26]"
+          className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
         >
           Discuss your project
         </Link>

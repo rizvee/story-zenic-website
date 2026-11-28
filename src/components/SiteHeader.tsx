@@ -1,9 +1,11 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BRAND_LOGO_URL, BRAND_NAME } from "@/lib/brand";
 
 const NAV_ITEMS = [
   { href: "/portfolio", label: "Portfolio" },
@@ -35,9 +37,21 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="font-display inline-flex items-center py-2 text-base font-semibold tracking-[0.16em] text-[var(--text-primary)] uppercase transition-colors hover:text-[var(--brand-yellow)]"
+          className="group inline-flex items-center gap-2.5 py-1.5"
         >
-          Storygenic
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-white/10 bg-[var(--bg-logo-plate)]">
+            <Image
+              src={BRAND_LOGO_URL}
+              alt={BRAND_NAME}
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 object-contain"
+            />
+          </span>
+          <span className="font-display text-sm font-semibold tracking-[0.14em] text-[var(--text-primary)] uppercase transition-colors group-hover:text-[var(--brand-yellow)] sm:text-base">
+            {BRAND_NAME}
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
