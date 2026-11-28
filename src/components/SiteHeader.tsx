@@ -1,11 +1,16 @@
 "use client";
 
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, MessageSquare, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BRAND_LOGO_URL, BRAND_NAME, CALL_NOW_HREF } from "@/lib/brand";
+import {
+  BRAND_LOGO_URL,
+  BRAND_NAME,
+  HEADER_CTA_HREF,
+  HEADER_CTA_LABEL,
+} from "@/lib/brand";
 
 const NAV_ITEMS = [
   { href: "/portfolio", label: "Portfolio" },
@@ -36,7 +41,7 @@ export function SiteHeader() {
     return null;
   }
 
-  const isTel = CALL_NOW_HREF.startsWith("tel:");
+  const isTel = HEADER_CTA_HREF.startsWith("tel:");
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#040507]/92 backdrop-blur-md">
@@ -87,23 +92,23 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Right: Compact pill-shaped Call now (320px-safe) + mobile menu toggle */}
+        {/* Right: Compact pill-shaped action (320px-safe) + mobile menu toggle */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:justify-self-end">
           {isTel ? (
             <a
-              href={CALL_NOW_HREF}
+              href={HEADER_CTA_HREF}
               className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-2 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)] sm:px-4 sm:text-xs"
             >
               <Phone className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
-              <span>Call now</span>
+              <span>{HEADER_CTA_LABEL}</span>
             </a>
           ) : (
             <Link
-              href={CALL_NOW_HREF}
+              href={HEADER_CTA_HREF}
               className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-2 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)] sm:px-4 sm:text-xs"
             >
-              <Phone className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
-              <span>Call now</span>
+              <MessageSquare className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
+              <span>{HEADER_CTA_LABEL}</span>
             </Link>
           )}
 

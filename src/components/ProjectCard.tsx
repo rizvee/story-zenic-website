@@ -9,14 +9,15 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const imageUrl = buildResponsiveImageUrl(project.coverImage, 1280, 720);
-  const altText = project.coverImage?.alt || `${project.title} frame`;
+  const cardSource = project.cardImage ?? project.coverImage;
+  const imageUrl = buildResponsiveImageUrl(cardSource, 1280, 720);
+  const altText = cardSource?.alt || project.coverImage?.alt || `${project.title} frame`;
 
   return (
     <article className="group flex flex-col">
       <Link
         href={`/portfolio/${project.slug}`}
-        className="relative block aspect-video w-full overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors group-hover:border-[var(--border-strong)]"
+        className="relative block aspect-video w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors group-hover:border-[var(--border-strong)]"
       >
         {imageUrl ? (
           <Image
@@ -45,10 +46,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="mt-4 flex flex-1 flex-col justify-between">
         <div>
-          <p className="text-xs font-medium tracking-[0.16em] text-[var(--brand-yellow)] uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--brand-yellow)] uppercase">
             {CATEGORY_LABELS[project.category] ?? project.category}
           </p>
-          <h3 className="font-display mt-1.5 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-2xl">
+          <h3 className="font-display mt-1.5 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-2xl">
             <Link
               href={`/portfolio/${project.slug}`}
               className="transition-colors hover:text-[var(--brand-yellow)]"
@@ -56,15 +57,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
               {project.title}
             </Link>
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.summary}
           </p>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-3.5">
           <Link
             href={`/portfolio/${project.slug}`}
-            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--brand-yellow)]"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--brand-yellow)]"
           >
             View project
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

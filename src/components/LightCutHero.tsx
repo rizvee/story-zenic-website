@@ -50,36 +50,37 @@ const D_RIGHT_WALLS = [
 const D_RIGHT_RIM = "M 1440 230 H 1244 V 375 H 1054 V 515 H 856 V 700";
 
 /**
- * Mobile sculpted 3D monolith geometry (viewBox 0 0 390 600).
- * Keeps headline and white pill CTA in open pitch-black space above the stepped V.
+ * Mobile sculpted 3D monolith geometry (viewBox 0 0 390 480).
+ * Keeps headline, white pill CTA, and sculpted stepped V together inside
+ * 360-390px mobile browser viewports with zero oversized black gap.
  */
 const M_LEFT_FACE =
-  "M 0 355 H 56 V 440 H 112 V 518 H 168 V 600 H 0 Z";
+  "M 0 245 H 58 V 322 H 116 V 398 H 170 V 480 H 0 Z";
 const M_LEFT_BEVELS = [
-  "M 0 355 H 56 L 51 364 H 0 Z",
-  "M 56 440 H 112 L 107 449 H 51 Z",
-  "M 112 518 H 168 L 163 527 H 107 Z",
+  "M 0 245 H 58 L 53 254 H 0 Z",
+  "M 58 322 H 116 L 111 331 H 53 Z",
+  "M 116 398 H 170 L 165 407 H 111 Z",
 ];
 const M_LEFT_WALLS = [
-  "M 56 355 L 51 364 V 449 L 56 440 Z",
-  "M 112 440 L 107 449 V 527 L 112 518 Z",
-  "M 168 518 L 163 527 V 600 H 168 Z",
+  "M 58 245 L 53 254 V 331 L 58 322 Z",
+  "M 116 322 L 111 331 V 407 L 116 398 Z",
+  "M 170 398 L 165 407 V 480 H 170 Z",
 ];
-const M_LEFT_RIM = "M 0 355 H 56 V 440 H 112 V 518 H 168 V 600";
+const M_LEFT_RIM = "M 0 245 H 58 V 322 H 116 V 398 H 170 V 480";
 
 const M_RIGHT_FACE =
-  "M 390 355 H 334 V 440 H 278 V 518 H 222 V 600 H 390 Z";
+  "M 390 245 H 332 V 322 H 274 V 398 H 220 V 480 H 390 Z";
 const M_RIGHT_BEVELS = [
-  "M 390 355 H 334 L 339 364 H 390 Z",
-  "M 334 440 H 278 L 283 449 H 339 Z",
-  "M 278 518 H 222 L 227 527 H 283 Z",
+  "M 390 245 H 332 L 337 254 H 390 Z",
+  "M 332 322 H 274 L 279 331 H 337 Z",
+  "M 274 398 H 220 L 225 407 H 279 Z",
 ];
 const M_RIGHT_WALLS = [
-  "M 334 355 L 339 364 V 449 L 334 440 Z",
-  "M 278 440 L 283 449 V 527 L 278 518 Z",
-  "M 222 518 L 227 527 V 600 H 222 Z",
+  "M 332 245 L 337 254 V 331 L 332 322 Z",
+  "M 274 322 L 279 331 V 407 L 274 398 Z",
+  "M 220 398 L 225 407 V 480 H 220 Z",
 ];
-const M_RIGHT_RIM = "M 390 355 H 334 V 440 H 278 V 518 H 222 V 600";
+const M_RIGHT_RIM = "M 390 245 H 332 V 322 H 274 V 398 H 220 V 480";
 
 export function LightCutHero({ projects }: LightCutHeroProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -90,7 +91,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
   const stageRectRef = useRef<DOMRect | null>(null);
 
   const hasPublishedWork = projects.length > 0;
-  const ctaHref = hasPublishedWork ? "/portfolio" : "/services";
+  const ctaHref = hasPublishedWork ? "#selected-work" : "/services";
   const ctaLabel = hasPublishedWork ? "Explore selected work" : "Explore services";
 
   useEffect(() => {
@@ -179,7 +180,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
       onPointerDown={handleArtworkPointerDown}
       onPointerUp={handleArtworkPointerUp}
       onPointerCancel={handleArtworkPointerUp}
-      className="relative isolate flex min-h-[600px] items-start justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#020305] sm:min-h-[660px] md:items-center lg:min-h-[700px]"
+      className="relative isolate flex min-h-[460px] items-start justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#020305] sm:min-h-[540px] md:min-h-[660px] md:items-center lg:min-h-[700px]"
     >
       {/* Pure pitch-black center — zero glow behind the headline */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[#020305]" />
@@ -330,7 +331,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
 
         {/* MOBILE MONOLITHS (< md) */}
         <svg
-          viewBox="0 0 390 600"
+          viewBox="0 0 390 480"
           preserveAspectRatio="none"
           className="h-full w-full md:hidden"
         >
@@ -466,7 +467,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
       </div>
 
       {/* Centered Editorial Copy & Single White Pill CTA — crisp from first paint */}
-      <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-col items-center px-4 pt-12 pb-52 text-center sm:px-8 sm:pt-16 sm:pb-56 md:pt-12 md:pb-44 lg:pt-14 lg:pb-48">
+      <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-col items-center px-4 pt-8 pb-36 text-center sm:px-8 sm:pt-12 sm:pb-44 md:pt-12 md:pb-44 lg:pt-14 lg:pb-48">
         <motion.h1
           initial={false}
           animate={animateMotion ? { y: [10, 0] } : { y: 0 }}
@@ -475,23 +476,33 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
               ? { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
               : { duration: 0 }
           }
-          className="font-display text-balance text-[2.1rem] leading-[1.04] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[4.15rem]"
+          className="font-display text-balance text-[2rem] leading-[1.04] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[4.15rem]"
         >
           Video editing and motion design.
         </motion.h1>
 
-        <p className="mt-4 max-w-lg text-balance text-[0.95rem] leading-relaxed text-[#A8B1BF] sm:mt-5 sm:text-lg">
+        <p className="mt-3.5 max-w-lg text-balance text-[0.95rem] leading-relaxed text-[#A8B1BF] sm:mt-5 sm:text-lg">
           For creators and brands, from long-form edits to short-form cuts.
         </p>
 
-        <div className="mt-7 sm:mt-9">
-          <Link
-            href={ctaHref}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white"
-          >
-            <span>{ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+        <div className="mt-6 sm:mt-8">
+          {hasPublishedWork ? (
+            <a
+              href={ctaHref}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white"
+            >
+              <span>{ctaLabel}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          ) : (
+            <Link
+              href={ctaHref}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white"
+            >
+              <span>{ctaLabel}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </section>

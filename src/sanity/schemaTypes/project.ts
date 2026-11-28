@@ -50,8 +50,10 @@ export const projectSchema = defineType({
     }),
     defineField({
       name: "coverImage",
-      title: "Cover Image (16:9)",
+      title: "Detail Poster / Cover Image",
       type: "image",
+      description:
+        "Primary cover image matching the project's video aspect ratio (16:9 widescreen or 9:16 vertical).",
       options: { hotspot: true },
       fields: [
         defineField({
@@ -67,6 +69,22 @@ export const projectSchema = defineType({
         }),
       ],
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "cardImage",
+      title: "Card Thumbnail Override (16:9, Optional)",
+      type: "image",
+      description:
+        "Optional art-directed 16:9 landscape cover for portfolio cards — especially useful for 9:16 vertical projects so the subject stays clear on mobile thumbnails. Falls back to Cover Image if unset.",
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative text",
+          type: "string",
+          validation: (rule) => rule.required(),
+        }),
+      ],
     }),
     defineField({
       name: "heroStill",

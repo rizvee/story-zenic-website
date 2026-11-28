@@ -20,6 +20,7 @@ const PROJECT_SUMMARY_PROJECTION = `{
   editorialLabel,
   summary,
   "coverImage": coverImage ${IMAGE_PROJECTION},
+  "cardImage": cardImage ${IMAGE_PROJECTION},
   "heroStill": heroStill ${IMAGE_PROJECTION},
   "videoDuration": videoSource.duration,
   publishedAt

@@ -1,12 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRouteMetadata({
   title: "Process",
   description:
     "From brief to final cut. We agree on the scope and references, share a first cut, work through feedback and deliver the agreed formats.",
-};
+  path: "/process",
+});
 
 const STEPS = [
   {

@@ -1,10 +1,19 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LightCutHero } from "@/components/LightCutHero";
 import { ProjectCard } from "@/components/ProjectCard";
+import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
+import { buildRouteMetadata } from "@/lib/seo";
 import { getHomePageData } from "@/sanity/lib/data";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildRouteMetadata({
+  title: `${BRAND_NAME} — Video Editing & Motion Design`,
+  description: `${BRAND_TAGLINE} Watch selected work, see what goes into each project, and start a conversation.`,
+  path: "/",
+});
 
 export default async function HomePage() {
   const { featuredProjects, serviceLinks } = await getHomePageData();
@@ -40,11 +49,12 @@ export default async function HomePage() {
       {/* Selected work — omitted cleanly when no published featured projects exist */}
       {featuredProjects.length > 0 && (
         <section
+          id="selected-work"
           aria-labelledby="selected-work-heading"
-          className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+          className="scroll-mt-16 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
         >
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+            <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
               <div>
                 <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
                   Portfolio
@@ -60,12 +70,12 @@ export default async function HomePage() {
                 href="/portfolio"
                 className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--brand-yellow)]"
               >
-                Explore selected work
+                View full portfolio
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-10 sm:gap-y-12 md:grid-cols-2">
               {featuredProjects.map((project) => (
                 <ProjectCard key={project._id} project={project} />
               ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Play } from "lucide-react";
+import { ExternalLink, Play, RotateCw } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import type { VideoSource } from "@/sanity/lib/types";
@@ -53,6 +53,9 @@ export function VideoPlayerFacade({
   videoSource,
 }: VideoPlayerFacadeProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   const resolved = resolveEmbedUrl(videoSource);
   const isVertical = videoSource?.aspectRatio === "9:16";
   const isSquare = videoSource?.aspectRatio === "1:1";
@@ -63,25 +66,70 @@ export function VideoPlayerFacade({
       ? "mx-auto aspect-square max-w-xl"
       : "aspect-video w-full";
 
+  const visiblePlayLabel = `Watch edit${videoSource?.duration ? ` (${videoSource.duration})` : ""}`;
+
+  const handleRetry = () => {
+    setHasError(false);
+    setAttempt((n) => n + 1);
+    setIsPlaying(true);
+  };
+
   return (
     <div
       className={`relative overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] ${frameClass}`}
     >
-      {isPlaying && resolved.type === "iframe" ? (
+      {isPlaying && hasError ? (
+        <div
+          role="alert"
+          className="flex h-full w-full flex-col items-center justify-center gap-4 bg-[#07090D] p-6 text-center"
+        >
+          <p className="font-display text-base font-semibold text-[var(--text-primary)]">
+            Unable to load video playback
+          </p>
+          <p className="max-w-xs text-xs leading-relaxed text-[var(--text-secondary)]">
+            Check your connection and retry inline playback, or open the media file directly.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--brand-yellow)] px-5 py-2.5 text-xs font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
+            >
+              <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+              Retry playback
+            </button>
+            {videoSource?.url && (
+              <a
+                href={videoSource.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
+              >
+                Open video source
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+      ) : isPlaying && resolved.type === "iframe" ? (
         <iframe
+          key={`iframe-${attempt}`}
           src={resolved.src}
           title={`Video player for ${title}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
+          onError={() => setHasError(true)}
           className="h-full w-full border-0"
         />
       ) : isPlaying && resolved.type === "video" ? (
         <video
+          key={`video-${attempt}`}
           src={resolved.src}
           poster={posterUrl ?? undefined}
           controls
           autoPlay
           playsInline
+          onError={() => setHasError(true)}
           aria-label={`Video player for ${title}`}
           className="h-full w-full bg-black object-contain"
         />
@@ -93,7 +141,7 @@ export function VideoPlayerFacade({
               alt={posterAlt}
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 1152px"
+              sizes={isVertical ? "(max-width: 768px) 92vw, 384px" : "(max-width: 768px) 100vw, 1152px"}
               className="object-cover"
             />
           ) : (
@@ -104,14 +152,15 @@ export function VideoPlayerFacade({
             <div className="absolute inset-0 flex items-center justify-center bg-[var(--bg-canvas)]/35">
               <button
                 type="button"
-                onClick={() => setIsPlaying(true)}
-                aria-label={`Play video for ${title}`}
+                onClick={() => {
+                  setHasError(false);
+                  setIsPlaying(true);
+                }}
+                aria-label={`${visiblePlayLabel} — ${title}`}
                 className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-[var(--brand-yellow)] px-6 py-3.5 text-sm font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03] hover:bg-[var(--brand-yellow-hover)]"
               >
                 <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                <span>
-                  Watch edit{videoSource?.duration ? ` (${videoSource.duration})` : ""}
-                </span>
+                <span>{visiblePlayLabel}</span>
               </button>
             </div>
           )}

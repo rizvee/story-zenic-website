@@ -64,6 +64,7 @@ export interface ProjectSummary {
   editorialLabel?: string | null;
   summary: string;
   coverImage?: SanityImageAsset | null;
+  cardImage?: SanityImageAsset | null;
   heroStill?: SanityImageAsset | null;
   videoDuration?: string | null;
   publishedAt?: string | null;

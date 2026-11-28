@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/ProjectCard";
 import { VideoPlayerFacade } from "@/components/VideoPlayerFacade";
+import { buildRouteMetadata } from "@/lib/seo";
 import { getProjectBySlug, getRelatedProjects } from "@/sanity/lib/data";
 import { buildResponsiveImageUrl } from "@/sanity/lib/image";
 import { CATEGORY_LABELS } from "@/sanity/lib/types";
@@ -22,10 +23,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) {
     return { title: "Project not found" };
   }
-  return {
+  const ogSource = project.cardImage ?? project.coverImage;
+  const ogImageUrl = buildResponsiveImageUrl(ogSource, 1200, 630);
+  return buildRouteMetadata({
     title: project.title,
     description: project.summary,
-  };
+    path: `/portfolio/${project.slug}`,
+    imageUrl: ogImageUrl,
+    imageAlt: ogSource?.alt || `${project.title} — Story Zenic`,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {

@@ -1,15 +1,17 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildRouteMetadata } from "@/lib/seo";
 import { getServiceLinks } from "@/sanity/lib/data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRouteMetadata({
   title: "Services",
   description:
     "Video editing, motion graphics and thumbnails. Long-form editing for YouTube, podcasts and documentaries, plus short-form edits for Reels and Shorts.",
-};
+  path: "/services",
+});
 
 export default async function ServicesPage() {
   const links = await getServiceLinks();
