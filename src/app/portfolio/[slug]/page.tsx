@@ -154,7 +154,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
 
       {/* Start a project CTA */}
-      <section className="mt-14 border-t border-[var(--border-subtle)] pt-10 sm:flex sm:items-end sm:justify-between">
+      <section className="sz-panel mt-14 rounded-xl p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
         <div>
           <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
             Planning a similar edit?
@@ -165,7 +165,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
         <Link
           href="/contact"
-          className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)] sm:mt-0"
+          className="mt-5 inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#040507] transition-colors hover:bg-white sm:mt-0"
         >
           Start a project
         </Link>

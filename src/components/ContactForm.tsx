@@ -110,7 +110,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8"
+      className="sz-panel space-y-6 rounded-xl p-6 sm:p-8"
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
@@ -269,7 +269,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)] disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#F5F6F8] px-7 py-3 text-sm font-semibold text-[#040507] transition-colors hover:bg-white disabled:opacity-60 sm:w-auto"
         >
           {status === "submitting" ? "Validating..." : "Send project inquiry"}
         </button>

@@ -9,7 +9,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, RotateCw } from "lucide-react";
 import Link from "next/link";
-import { type PointerEvent, useCallback, useEffect, useState } from "react";
+import { type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectSummary } from "@/sanity/lib/types";
 
 interface LightCutHeroProps {
@@ -88,25 +88,39 @@ const M_RIGHT_RIM = "M 390 355 H 334 V 440 H 278 V 518 H 222 V 600";
 export function LightCutHero({ projects }: LightCutHeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const [hasFinePointer, setHasFinePointer] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [sequenceKey, setSequenceKey] = useState(0);
+  const stageRectRef = useRef<DOMRect | null>(null);
 
   const hasClearedProjects = projects.length > 0;
   const ctaHref = hasClearedProjects ? "/portfolio" : "/services";
   const ctaLabel = hasClearedProjects ? "Explore selected work" : "Explore services";
 
   useEffect(() => {
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const pointerMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const desktopMq = window.matchMedia("(min-width: 768px)");
     const update = () => {
       setMounted(true);
-      setHasFinePointer(mq.matches);
+      setHasFinePointer(pointerMq.matches);
+      setIsDesktopViewport(desktopMq.matches);
+      stageRectRef.current = null;
+    };
+    const clearCachedRect = () => {
+      stageRectRef.current = null;
     };
     update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    pointerMq.addEventListener("change", update);
+    desktopMq.addEventListener("change", update);
+    window.addEventListener("resize", clearCachedRect, { passive: true });
+    return () => {
+      pointerMq.removeEventListener("change", update);
+      desktopMq.removeEventListener("change", update);
+      window.removeEventListener("resize", clearCachedRect);
+    };
   }, []);
 
-  // Desktop fine-pointer light response — scoped strictly to the architectural stage
+  // Desktop fine-pointer light response — cached stage bounds avoid per-event layout reads
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const smoothX = useSpring(rawX, { stiffness: 95, damping: 24, mass: 0.75 });
@@ -118,6 +132,14 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
   const leakShiftY = useTransform(smoothY, [-1, 1], [-10, 10]);
   const bounceShiftX = useTransform(smoothX, [-1, 1], [-22, 22]);
 
+  const handleStagePointerEnter = useCallback(
+    (event: PointerEvent<HTMLElement>) => {
+      if (!hasFinePointer || prefersReducedMotion) return;
+      stageRectRef.current = event.currentTarget.getBoundingClientRect();
+    },
+    [hasFinePointer, prefersReducedMotion]
+  );
+
   const handleStagePointerMove = useCallback(
     (event: PointerEvent<HTMLElement>) => {
       if (!hasFinePointer || prefersReducedMotion) return;
@@ -128,7 +150,9 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
         rawY.set(0);
         return;
       }
-      const rect = event.currentTarget.getBoundingClientRect();
+      const rect =
+        stageRectRef.current ??
+        (stageRectRef.current = event.currentTarget.getBoundingClientRect());
       if (!rect.width || !rect.height) return;
       const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
@@ -141,6 +165,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
   const handleStagePointerLeave = useCallback(() => {
     rawX.set(0);
     rawY.set(0);
+    stageRectRef.current = null;
   }, [rawX, rawY]);
 
   const handleReplay = useCallback(() => {
@@ -153,6 +178,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
   return (
     <section
       aria-label="Story Zenic"
+      onPointerEnter={handleStagePointerEnter}
       onPointerMove={handleStagePointerMove}
       onPointerLeave={handleStagePointerLeave}
       className="relative isolate flex min-h-[600px] items-start justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#020305] sm:min-h-[660px] md:items-center lg:min-h-[700px]"
@@ -273,8 +299,8 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
             vectorEffect="non-scaling-stroke"
           />
 
-          {/* Coordinated inward rim sweep (single play + settles cleanly) */}
-          {animateMotion && (
+          {/* Coordinated inward rim sweep — runs only on active desktop breakpoint */}
+          {animateMotion && isDesktopViewport && (
             <g key={`d-rim-${sequenceKey}`}>
               <motion.path
                 d={D_LEFT_RIM}
@@ -386,7 +412,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
             vectorEffect="non-scaling-stroke"
           />
 
-          {animateMotion && (
+          {animateMotion && !isDesktopViewport && (
             <g key={`m-rim-${sequenceKey}`}>
               <motion.path
                 d={M_LEFT_RIM}

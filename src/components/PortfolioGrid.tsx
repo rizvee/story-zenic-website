@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import {
   CATEGORY_LABELS,
@@ -27,10 +29,25 @@ export function PortfolioGrid({ projects }: { projects: ProjectSummary[] }) {
 
   if (projects.length === 0) {
     return (
-      <div className="border-t border-[var(--border-subtle)] pt-10">
+      <div className="sz-panel rounded-xl p-7 sm:p-10">
         <p className="max-w-lg text-base leading-relaxed text-[var(--text-secondary)]">
-          Published projects will appear here once cleared edits are added in Studio.
+          Cleared projects will appear here as they are published in Studio. In the meantime, explore our services or share your brief directly.
         </p>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <Link
+            href="/services"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F6F8] px-5 py-2.5 text-sm font-semibold text-[#040507] transition-colors hover:bg-white"
+          >
+            Explore services
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--text-secondary)] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[var(--brand-yellow)] hover:decoration-[var(--brand-yellow)]"
+          >
+            Start a project
+          </Link>
+        </div>
       </div>
     );
   }
@@ -53,7 +70,7 @@ export function PortfolioGrid({ projects }: { projects: ProjectSummary[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(option.value)}
-                className={`min-h-11 rounded-md border px-4 py-2 text-sm font-medium transition-colors ${
+                className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                   active
                     ? "border-[var(--brand-yellow)] bg-[var(--brand-yellow-soft)] text-[var(--brand-yellow)]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"

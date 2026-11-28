@@ -11,21 +11,21 @@ export default async function HomePage() {
 
   const disciplines = [
     {
-      index: "01",
+      formats: "YouTube · Podcasts · Documentaries",
       title: "Long-form Editing",
       summary:
         "YouTube videos, podcasts and documentaries shaped around narrative arc, pacing, clean audio and visual continuity.",
       linkedProject: serviceLinks?.longFormProject ?? null,
     },
     {
-      index: "02",
+      formats: "Reels · Shorts",
       title: "Short-form Editing",
       summary:
         "Reels and Shorts built for vertical framing with immediate hooks, tight rhythm and clear on-screen motion.",
       linkedProject: serviceLinks?.shortFormProject ?? null,
     },
     {
-      index: "03",
+      formats: "Titles · Motion Systems · Thumbnails",
       title: "Motion Graphics & Thumbnails",
       summary:
         "Custom motion elements, title systems and thumbnails crafted to match the tone of the edit.",
@@ -58,9 +58,9 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[var(--brand-yellow-hover)]"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--brand-yellow)]"
               >
-                View selected work
+                Explore selected work
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -74,7 +74,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Editorial disciplines split — architectural hairline rows instead of generic boxed cards */}
+      {/* Editorial services band — seamless matte-graphite transition from hero */}
       <section
         aria-labelledby="services-overview-heading"
         className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]"
@@ -82,12 +82,15 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
-                Services
-              </p>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-6 bg-[var(--brand-yellow)]" aria-hidden="true" />
+                <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
+                  Services
+                </p>
+              </div>
               <h2
                 id="services-overview-heading"
-                className="font-display mt-3 text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl"
+                className="font-display mt-4 text-balance text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl"
               >
                 Video editing, motion graphics and thumbnails
               </h2>
@@ -97,7 +100,7 @@ export default async function HomePage() {
               <div className="mt-7">
                 <Link
                   href="/services"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[var(--brand-yellow)] transition-colors hover:text-[var(--brand-yellow-hover)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/18 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
                 >
                   Explore services
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -107,29 +110,25 @@ export default async function HomePage() {
 
             <div className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] lg:col-span-7 lg:border-t-0">
               {disciplines.map((item) => (
-                <div key={item.index} className="py-6 first:pt-0 lg:py-7">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-display text-xs font-semibold tracking-[0.18em] text-[var(--brand-yellow)]">
-                      {item.index}
-                    </span>
-                    <div className="flex-1">
-                      <h3 className="font-display text-lg font-semibold text-[var(--text-primary)] sm:text-xl">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                        {item.summary}
-                      </p>
-                      {item.linkedProject && (
-                        <Link
-                          href={`/portfolio/${item.linkedProject.slug}`}
-                          className="mt-3 inline-flex items-center gap-1 text-xs font-semibold tracking-[0.06em] text-[var(--brand-yellow)] uppercase transition-colors hover:text-[var(--brand-yellow-hover)]"
-                        >
-                          See {item.linkedProject.title}
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
+                <div key={item.title} className="py-6 first:pt-0 lg:py-7">
+                  <p className="text-[11px] font-medium tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                    {item.formats}
+                  </p>
+                  <h3 className="font-display mt-1.5 text-lg font-semibold tracking-[-0.015em] text-[var(--text-primary)] sm:text-xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.summary}
+                  </p>
+                  {item.linkedProject && (
+                    <Link
+                      href={`/portfolio/${item.linkedProject.slug}`}
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold tracking-[0.06em] text-[var(--brand-yellow)] uppercase transition-colors hover:text-[var(--brand-yellow-hover)]"
+                    >
+                      See {item.linkedProject.title}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>
@@ -140,34 +139,40 @@ export default async function HomePage() {
       {/* Process & direct path to Contact */}
       <section aria-labelledby="process-overview-heading" className="bg-[var(--bg-canvas)]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="grid grid-cols-1 items-end gap-8 border-t border-[var(--border-subtle)] pt-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
-                Process
-              </p>
-              <h2
-                id="process-overview-heading"
-                className="font-display mt-3 text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl"
-              >
-                From brief to final cut
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                We agree on the scope and references, share a first cut, work through feedback and deliver the agreed formats.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
-              >
-                Send a brief
-              </Link>
-              <Link
-                href="/process"
-                className="inline-flex min-h-12 items-center justify-center rounded-md border border-[var(--border-strong)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
-              >
-                See the process
-              </Link>
+          <div className="sz-panel rounded-xl p-7 sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-6 bg-[var(--brand-yellow)]" aria-hidden="true" />
+                  <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
+                    Process
+                  </p>
+                </div>
+                <h2
+                  id="process-overview-heading"
+                  className="font-display mt-4 text-balance text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl"
+                >
+                  From brief to final cut
+                </h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                  We agree on the scope and references, share a first cut, work through feedback and deliver the agreed formats.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#040507] transition-colors hover:bg-white"
+                >
+                  Send a brief
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/process"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/18 px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
+                >
+                  See the process
+                </Link>
+              </div>
             </div>
           </div>
         </div>

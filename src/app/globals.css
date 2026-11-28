@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  /* Deep post-production studio graphite */
-  --bg-canvas: #090b0e;
-  --bg-surface: #101318;
-  --bg-elevated: #161a22;
+  /* Pitch-black canvas & matte-graphite architectural surfaces matching the signature hero */
+  --bg-canvas: #030406;
+  --bg-surface: #090b0f;
+  --bg-elevated: #0f1218;
   --bg-logo-plate: #151515;
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
   /* Editorial foreground hierarchy */
   --text-primary: #f5f6f8;
-  --text-secondary: #b4bcc8;
-  --text-muted: #7f8896;
+  --text-secondary: #a8b1bf;
+  --text-muted: #788190;
 
   /* Official brand yellow sampled from flat interior of Story Zenic logo (#FFF33E) */
   --brand-yellow: #fff33e;
@@ -20,7 +20,7 @@
   --brand-yellow-hover: color-mix(in srgb, var(--brand-yellow) 86%, white);
   --brand-yellow-soft: rgb(var(--brand-yellow-rgb) / 0.14);
   --brand-yellow-glow: rgb(var(--brand-yellow-rgb) / 0.28);
-  --brand-ink: #090b0e;
+  --brand-ink: #040507;
 }
 
 @theme inline {
@@ -52,6 +52,13 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Subtle sculpted matte-graphite panel matching the hero monoliths */
+.sz-panel {
+  background: linear-gradient(180deg, #10131a 0%, #090b0f 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 /* High-visibility keyboard focus ring */
