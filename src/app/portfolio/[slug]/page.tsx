@@ -7,9 +7,9 @@ import { FormatComparisonPlayer } from "@/components/FormatComparisonPlayer";
 import { ProjectCard } from "@/components/ProjectCard";
 import { VideoPlayerFacade } from "@/components/VideoPlayerFacade";
 import { buildRouteMetadata } from "@/lib/seo";
-import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
 import { getProjectBySlug, getRelatedProjects } from "@/sanity/lib/data";
 import { buildResponsiveImageUrl } from "@/sanity/lib/image";
+import { hasTwoFormatCuts } from "@/sanity/lib/resolve-flagship";
 import { CATEGORY_LABELS } from "@/sanity/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -98,10 +98,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
       </header>
 
-      {/* Poster-first on-demand video stage (two-format comparison for Nocturne Optics) */}
+      {/* Poster-first on-demand video stage (two-format player only when project defines alternateCut) */}
       <figure className="mt-10">
-        {project.slug === SHOWCASE_CONCEPT.slug ? (
-          <FormatComparisonPlayer />
+        {hasTwoFormatCuts(project) ? (
+          <FormatComparisonPlayer project={project} />
         ) : (
           <VideoPlayerFacade
             title={project.title}

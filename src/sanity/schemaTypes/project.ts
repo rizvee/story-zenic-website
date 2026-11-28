@@ -150,6 +150,62 @@ export const projectSchema = defineType({
       ],
     }),
     defineField({
+      name: "alternateCut",
+      title: "Alternate Format Cut (Optional)",
+      type: "object",
+      description:
+        "Optional second cut (e.g. 9:16 Social version of the same scene) to enable the two-format comparison player on the case study page.",
+      fields: [
+        defineField({
+          name: "provider",
+          title: "Provider",
+          type: "string",
+          options: {
+            list: [
+              { title: "YouTube", value: "youtube" },
+              { title: "Vimeo", value: "vimeo" },
+              { title: "Direct MP4 / WebM URL", value: "directUrl" },
+            ],
+          },
+          initialValue: "directUrl",
+        }),
+        defineField({ name: "url", title: "Video URL", type: "url" }),
+        defineField({
+          name: "aspectRatio",
+          title: "Aspect Ratio",
+          type: "string",
+          options: {
+            list: [
+              { title: "9:16 Vertical (Reels / Shorts)", value: "9:16" },
+              { title: "16:9 Widescreen", value: "16:9" },
+              { title: "1:1 Square", value: "1:1" },
+            ],
+          },
+          initialValue: "9:16",
+        }),
+        defineField({ name: "duration", title: "Duration", type: "string" }),
+      ],
+    }),
+    defineField({
+      name: "alternateCutPoster",
+      title: "Alternate Cut Poster (Optional)",
+      type: "image",
+      options: { hotspot: true },
+      fields: [
+        defineField({ name: "alt", title: "Alternative text", type: "string" }),
+      ],
+    }),
+    defineField({
+      name: "primaryCutNotes",
+      title: "Primary Cut Notes (Optional)",
+      type: "string",
+    }),
+    defineField({
+      name: "alternateCutNotes",
+      title: "Alternate Cut Notes (Optional)",
+      type: "string",
+    }),
+    defineField({
       name: "summary",
       title: "Short Summary",
       type: "text",

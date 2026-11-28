@@ -86,6 +86,18 @@ const NOCTURNE_COVER_ASSET = {
     "Original Studio Concept produced by Story Zenic from 3 generated dark-studio cinema stills, cut into both 16:9 Editorial (12s) and 9:16 Social (8s) deliverables.",
 };
 
+const NOCTURNE_SOCIAL_POSTER_ASSET = {
+  _type: "image" as const,
+  asset: {
+    _id: "image-47d2d077cce3b4e6ef2a0dae2828080eafa1374c-720x1280-jpg",
+    url: SOCIAL_POSTER_BASE,
+    metadata: {
+      dimensions: { width: 720, height: 1280, aspectRatio: 9 / 16 },
+    },
+  },
+  alt: SHOWCASE_CONCEPT.social.posterAlt,
+};
+
 export const NOCTURNE_OPTICS_SUMMARY: ProjectSummary = {
   _id: "branch-local-nocturne-optics",
   title: SHOWCASE_CONCEPT.title,
@@ -97,6 +109,13 @@ export const NOCTURNE_OPTICS_SUMMARY: ProjectSummary = {
   coverImage: NOCTURNE_COVER_ASSET,
   cardImage: NOCTURNE_COVER_ASSET,
   videoDuration: SHOWCASE_CONCEPT.editorial.duration,
+  videoSource: {
+    provider: "directUrl",
+    url: SHOWCASE_CONCEPT.editorial.videoUrl,
+    aspectRatio: "16:9",
+    duration: SHOWCASE_CONCEPT.editorial.duration,
+  },
+  primaryCutNotes: SHOWCASE_CONCEPT.editorial.formatNotes,
   publishedAt: "2026-11-28T10:30:00Z",
 };
 
@@ -108,6 +127,19 @@ export const NOCTURNE_OPTICS_DETAIL: ProjectDetail = {
     aspectRatio: "16:9",
     duration: SHOWCASE_CONCEPT.editorial.duration,
   },
+  alternateCut: {
+    provider: "directUrl",
+    url: SHOWCASE_CONCEPT.social.videoUrl,
+    aspectRatio: "9:16",
+    duration: SHOWCASE_CONCEPT.social.duration,
+  },
+  alternateCutPoster: NOCTURNE_SOCIAL_POSTER_ASSET,
+  primaryCutLabel: SHOWCASE_CONCEPT.editorial.label,
+  primaryCutNotes: SHOWCASE_CONCEPT.editorial.formatNotes,
+  primaryCutDecision: SHOWCASE_CONCEPT.editorial.editingDecision,
+  alternateCutLabel: SHOWCASE_CONCEPT.social.label,
+  alternateCutNotes: SHOWCASE_CONCEPT.social.formatNotes,
+  alternateCutDecision: SHOWCASE_CONCEPT.social.editingDecision,
   brief: [
     {
       _type: "block",

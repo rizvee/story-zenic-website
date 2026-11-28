@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
 import { CompareFeaturedShowcase } from "@/components/CompareFeaturedShowcase";
 import { CompareTheCutHero } from "@/components/CompareTheCutHero";
-import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
+import { BRAND_NAME, BRAND_OG_IMAGE_URL, BRAND_TAGLINE } from "@/lib/brand";
 import { buildRouteMetadata } from "@/lib/seo";
-import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
 import { getHomePageData } from "@/sanity/lib/data";
+import { buildResponsiveImageUrl } from "@/sanity/lib/image";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = buildRouteMetadata({
-  title: `${BRAND_NAME} — Video Editing & Motion Design`,
-  description: `${BRAND_TAGLINE} Watch selected work, see what goes into each project, and start a conversation.`,
-  path: "/",
-  imageUrl: SHOWCASE_CONCEPT.editorial.posterUrl,
-  imageAlt: SHOWCASE_CONCEPT.editorial.posterAlt,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const { flagshipProject } = await getHomePageData();
+  const ogSource =
+    flagshipProject?.heroStill ??
+    flagshipProject?.cardImage ??
+    flagshipProject?.coverImage;
+  const ogUrl =
+    buildResponsiveImageUrl(ogSource, 1200, 630, 82) ?? BRAND_OG_IMAGE_URL;
+
+  return buildRouteMetadata({
+    title: `${BRAND_NAME} — Video Editing & Motion Design`,
+    description: `${BRAND_TAGLINE} Watch selected work, see what goes into each project, and start a conversation.`,
+    path: "/",
+    imageUrl: ogUrl,
+    imageAlt: ogSource?.alt || `${BRAND_NAME} — ${BRAND_TAGLINE}`,
+  });
+}
 
 export default async function HomePage() {
-  const { featuredProjects, serviceLinks } = await getHomePageData();
+  const { flagshipProject, featuredProjects, serviceLinks } =
+    await getHomePageData();
 
   return (
     <main>
-      <CompareTheCutHero />
+      <CompareTheCutHero project={flagshipProject} />
       <CompareFeaturedShowcase
         featuredProjects={featuredProjects}
         serviceLinks={serviceLinks}

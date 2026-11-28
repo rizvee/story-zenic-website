@@ -1,21 +1,56 @@
 "use client";
 
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Play, RotateCw } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, ArrowUpRight, ExternalLink, Play, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
-import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
+import { buildSanityResponsivePoster } from "@/sanity/lib/image";
+import type { ProjectSummary } from "@/sanity/lib/types";
 
 const emptySubscribe = () => () => {};
+const HERO_POSTER_WIDTHS = [480, 640, 780, 960, 1280];
 
-export function CompareTheCutHero() {
+interface CompareTheCutHeroProps {
+  project: ProjectSummary | null;
+}
+
+function resolvePlayableVideo(project: ProjectSummary | null): {
+  type: "video" | "iframe" | "none";
+  src: string;
+} {
+  const url = project?.videoSource?.url?.trim();
+  if (!url) return { type: "none", src: "" };
+  if (
+    project?.videoSource?.provider === "directUrl" ||
+    /\.(mp4|webm|mov)(\?.*)?$/i.test(url)
+  ) {
+    return { type: "video", src: url };
+  }
+  const yt = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  if (yt?.[1]) {
+    return {
+      type: "iframe",
+      src: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`,
+    };
+  }
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm?.[1]) {
+    return {
+      type: "iframe",
+      src: `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1`,
+    };
+  }
+  return { type: "none", src: "" };
+}
+
+export function CompareTheCutHero({ project }: CompareTheCutHeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -37,9 +72,20 @@ export function CompareTheCutHero() {
   const frameScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
   const frameY = useTransform(scrollYProgress, [0, 1], [0, -14]);
 
-  const cut = SHOWCASE_CONCEPT.editorial;
+  const posterSource = project?.heroStill ?? project?.cardImage ?? project?.coverImage;
+  const responsivePoster = buildSanityResponsivePoster(
+    posterSource,
+    HERO_POSTER_WIDTHS,
+    16 / 9,
+    78
+  );
+  const posterAlt =
+    posterSource?.alt || (project ? `${project.title} — Story Zenic` : "Story Zenic");
+  const playable = resolvePlayableVideo(project);
+  const duration = project?.videoSource?.duration ?? project?.videoDuration ?? null;
 
   const handlePlay = () => {
+    if (playable.type === "none") return;
     setHasError(false);
     setIsPlaying(true);
   };
@@ -53,7 +99,7 @@ export function CompareTheCutHero() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Story Zenic — The Cut"
+      aria-label="Story Zenic"
       className="relative isolate overflow-hidden border-b border-[var(--border-subtle)] bg-[#020305]"
     >
       {/* Sculpted matte-graphite stepped V framing the cinema stage edge */}
@@ -141,7 +187,7 @@ export function CompareTheCutHero() {
         </svg>
       </div>
 
-      {/* Centered editorial header + dominant white CTA + substantial cinematic frame */}
+      {/* Centered editorial header + single dominant white CTA + flagship cinema frame */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 pt-6 pb-10 text-center sm:px-6 sm:pt-10 sm:pb-14 lg:px-8 lg:pt-12 lg:pb-16">
         <h1 className="font-display text-balance text-[1.95rem] leading-[1.04] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[3.75rem]">
           Video editing and motion design.
@@ -151,44 +197,58 @@ export function CompareTheCutHero() {
           For creators and brands, from long-form edits to short-form cuts.
         </p>
 
-        {/* Single dominant white CTA — plays the flagship cut inline */}
+        {/* Single dominant white CTA */}
         <div className="mt-4 sm:mt-6">
-          <button
-            type="button"
-            onClick={handlePlay}
-            aria-label={`Watch the cut (${cut.duration}) — ${SHOWCASE_CONCEPT.title}`}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-2.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white sm:min-h-12 sm:px-7 sm:py-3"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-            <span>Watch the cut</span>
-            <span className="text-xs font-medium text-[#050608]/70">{cut.duration}</span>
-          </button>
+          {project && playable.type !== "none" ? (
+            <button
+              type="button"
+              onClick={handlePlay}
+              aria-label={`Watch the cut${duration ? ` (${duration})` : ""} — ${project.title}`}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-2.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white sm:min-h-12 sm:px-7 sm:py-3"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              <span>Watch the cut</span>
+              {duration && (
+                <span className="text-xs font-medium text-[#050608]/70">{duration}</span>
+              )}
+            </button>
+          ) : project ? (
+            <Link
+              href={`/portfolio/${project.slug}`}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-2.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white sm:min-h-12 sm:px-7 sm:py-3"
+            >
+              <span>Explore selected work</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link
+              href="/services"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-2.5 text-sm font-semibold text-[#050608] shadow-[0_0_24px_rgba(255,255,255,0.14)] transition-colors hover:bg-white sm:min-h-12 sm:px-7 sm:py-3"
+            >
+              <span>Explore services</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
-        {/* Substantial cinematic 16:9 frame visible inside 390x700 and 1440x900 first folds */}
-        <motion.div
-          style={animateMotion ? { scale: frameScale, y: frameY } : undefined}
-          className="mt-5 w-full max-w-4xl sm:mt-7"
-        >
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/15 bg-[#06080C] shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
-            {/* Subtle stepped corner crop accents */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 z-20 h-3 w-10 border-t-2 border-l-2 border-[var(--brand-yellow)]/75"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 z-20 h-3 w-10 border-r-2 border-b-2 border-[var(--brand-yellow)]/75"
-            />
+        {/* Flagship cinematic 16:9 frame — omitted cleanly when no flagship project exists */}
+        {project && responsivePoster && (
+          <motion.div
+            style={animateMotion ? { scale: frameScale, y: frameY } : undefined}
+            className="mt-5 w-full max-w-4xl sm:mt-7"
+          >
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/15 bg-[#06080C] shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 z-20 h-3 w-10 border-t-2 border-l-2 border-[var(--brand-yellow)]/75"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 bottom-0 z-20 h-3 w-10 border-r-2 border-b-2 border-[var(--brand-yellow)]/75"
+              />
 
-            <AnimatePresence mode="wait" initial={false}>
               {isPlaying && hasError ? (
-                <motion.div
-                  key="error"
-                  initial={animateMotion ? { opacity: 0 } : false}
-                  animate={{ opacity: 1 }}
-                  exit={animateMotion ? { opacity: 0 } : undefined}
-                  transition={{ duration: 0.2 }}
+                <div
                   role="alert"
                   className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#07090D] p-6 text-center"
                 >
@@ -204,93 +264,100 @@ export function CompareTheCutHero() {
                       <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                       Retry playback
                     </button>
-                    <a
-                      href={cut.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[var(--text-primary)]"
-                    >
-                      Open video source
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                    {project.videoSource?.url && (
+                      <a
+                        href={project.videoSource.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[var(--text-primary)]"
+                      >
+                        Open video source
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
-                </motion.div>
-              ) : isPlaying ? (
-                <motion.div
-                  key={`player-${attempt}`}
-                  initial={animateMotion ? { opacity: 0 } : false}
-                  animate={{ opacity: 1 }}
-                  exit={animateMotion ? { opacity: 0 } : undefined}
-                  transition={{ duration: 0.25 }}
-                  className="h-full w-full bg-black"
-                >
-                  <video
-                    src={cut.videoUrl}
-                    poster={cut.posterUrlDirect}
-                    controls
-                    autoPlay
-                    playsInline
-                    onError={() => setHasError(true)}
-                    aria-label={`Video player for ${SHOWCASE_CONCEPT.title}`}
-                    className="h-full w-full bg-black object-contain"
-                  />
-                </motion.div>
+                </div>
+              ) : isPlaying && playable.type === "iframe" ? (
+                <iframe
+                  key={`hero-iframe-${attempt}`}
+                  src={playable.src}
+                  title={`Video player for ${project.title}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  onError={() => setHasError(true)}
+                  className="h-full w-full border-0"
+                />
+              ) : isPlaying && playable.type === "video" ? (
+                <video
+                  key={`hero-video-${attempt}`}
+                  src={playable.src}
+                  poster={responsivePoster.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  onError={() => setHasError(true)}
+                  aria-label={`Video player for ${project.title}`}
+                  className="h-full w-full bg-black object-contain"
+                />
               ) : (
-                <motion.div
-                  key="poster"
-                  initial={false}
-                  animate={{ opacity: 1 }}
-                  exit={animateMotion ? { opacity: 0 } : undefined}
-                  transition={{ duration: 0.2 }}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src={cut.posterUrlDirect}
-                    alt={cut.posterAlt}
-                    fill
-                    unoptimized
-                    priority
+                <div className="relative h-full w-full">
+                  {/* True responsive Sanity CDN srcset — zero /_next/image cold-cache delay */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={responsivePoster.src}
+                    srcSet={responsivePoster.srcSet}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 88vw, 896px"
+                    alt={posterAlt}
+                    width={1280}
+                    height={720}
                     fetchPriority="high"
-                    className="object-cover"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover"
                   />
-                  {/* Scrim only along bottom edge so the glowing cinema lens stays crisp */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#020305]/85 via-[#020305]/35 to-transparent"
                   />
-                  <div className="absolute top-3 left-3 z-10 flex items-center gap-2">
-                    <span className="rounded-full border border-white/15 bg-[#040507]/85 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--text-primary)] uppercase backdrop-blur-sm sm:text-[11px]">
-                      {SHOWCASE_CONCEPT.classification}
-                    </span>
-                  </div>
+                  {project.editorialLabel && (
+                    <div className="absolute top-3 left-3 z-10 flex items-center gap-2">
+                      <span className="rounded-full border border-white/15 bg-[#040507]/85 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--text-primary)] uppercase backdrop-blur-sm sm:text-[11px]">
+                        {project.editorialLabel}
+                      </span>
+                    </div>
+                  )}
                   <div className="absolute right-3 bottom-3 left-3 z-10 flex items-end justify-between gap-3 text-left">
                     <Link
-                      href={`/portfolio/${SHOWCASE_CONCEPT.slug}`}
+                      href={`/portfolio/${project.slug}`}
                       className="group min-w-0"
                     >
                       <p className="inline-flex max-w-full items-center gap-1 truncate font-display text-xs font-semibold text-[#F5F6F8] transition-colors group-hover:text-[var(--brand-yellow)] sm:text-sm">
-                        <span className="truncate">{SHOWCASE_CONCEPT.title}</span>
+                        <span className="truncate">{project.title}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--brand-yellow)]" aria-hidden="true" />
                       </p>
-                      <p className="hidden truncate text-xs text-[#A8B1BF] sm:block">
-                        {cut.formatNotes}
-                      </p>
+                      {project.primaryCutNotes && (
+                        <p className="hidden truncate text-xs text-[#A8B1BF] sm:block">
+                          {project.primaryCutNotes}
+                        </p>
+                      )}
                     </Link>
-                    <button
-                      type="button"
-                      onClick={handlePlay}
-                      aria-label={`Watch edit (${cut.duration}) — ${SHOWCASE_CONCEPT.title}`}
-                      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--brand-yellow)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03]"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                      <span>Watch edit</span>
-                    </button>
+                    {playable.type !== "none" && (
+                      <button
+                        type="button"
+                        onClick={handlePlay}
+                        aria-label={`Watch edit${duration ? ` (${duration})` : ""} — ${project.title}`}
+                        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--brand-yellow)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03]"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                        <span>Watch edit</span>
+                      </button>
+                    )}
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
+            </div>
+          </motion.div>
+        )}
       </div>
     </section>
   );

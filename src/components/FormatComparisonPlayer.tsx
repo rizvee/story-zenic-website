@@ -2,34 +2,101 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, Play, RotateCw } from "lucide-react";
-import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
+import { buildSanityResponsivePoster } from "@/sanity/lib/image";
+import type { ProjectDetail, VideoSource } from "@/sanity/lib/types";
 
-type CutMode = "editorial" | "social";
+type CutMode = "primary" | "alternate";
 const emptySubscribe = () => () => {};
 
+interface FormatComparisonPlayerProps {
+  project: ProjectDetail;
+}
+
+function resolvePlayable(videoSource?: VideoSource | null): {
+  type: "video" | "iframe" | "none";
+  src: string;
+} {
+  const url = videoSource?.url?.trim();
+  if (!url) return { type: "none", src: "" };
+  if (
+    videoSource?.provider === "directUrl" ||
+    /\.(mp4|webm|mov)(\?.*)?$/i.test(url)
+  ) {
+    return { type: "video", src: url };
+  }
+  const yt = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  if (yt?.[1]) {
+    return {
+      type: "iframe",
+      src: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`,
+    };
+  }
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm?.[1]) {
+    return {
+      type: "iframe",
+      src: `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1`,
+    };
+  }
+  return { type: "none", src: "" };
+}
+
 /**
- * Interactive two-format comparison stage used inside /portfolio/nocturne-optics.
- * Lets reviewers switch between the 16:9 Editorial cut and 9:16 Social cut
- * without layout jump, with real click-to-play and zero early video fetches.
+ * Prop-driven two-format comparison stage for any project with both
+ * videoSource and alternateCut. Zero hardcoded slugs or static clip URLs.
  */
-export function FormatComparisonPlayer() {
+export function FormatComparisonPlayer({ project }: FormatComparisonPlayerProps) {
   const prefersReducedMotion = useReducedMotion();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
-  const [mode, setMode] = useState<CutMode>("editorial");
+  const [mode, setMode] = useState<CutMode>("primary");
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   const animateMotion = mounted && !prefersReducedMotion;
-  const activeCut =
-    mode === "editorial" ? SHOWCASE_CONCEPT.editorial : SHOWCASE_CONCEPT.social;
-  const isVertical = activeCut.aspectRatio === "9:16";
+
+  const primaryCut = {
+    key: "primary" as const,
+    label: project.primaryCutLabel || "Editorial",
+    video: project.videoSource,
+    aspectRatio: project.videoSource?.aspectRatio || "16:9",
+    duration: project.videoSource?.duration || project.videoDuration || null,
+    posterAsset: project.coverImage,
+    notes: project.primaryCutNotes || null,
+    decision: project.primaryCutDecision || null,
+  };
+
+  const alternateCut = {
+    key: "alternate" as const,
+    label: project.alternateCutLabel || "Social",
+    video: project.alternateCut,
+    aspectRatio: project.alternateCut?.aspectRatio || "9:16",
+    duration: project.alternateCut?.duration || null,
+    posterAsset: project.alternateCutPoster ?? project.coverImage,
+    notes: project.alternateCutNotes || null,
+    decision: project.alternateCutDecision || null,
+  };
+
+  const active = mode === "primary" ? primaryCut : alternateCut;
+  const isVertical = active.aspectRatio === "9:16";
+  const isSquare = active.aspectRatio === "1:1";
+  const aspectNumber = isVertical ? 9 / 16 : isSquare ? 1 : 16 / 9;
+  const widths = isVertical ? [320, 480, 640] : [480, 720, 960, 1280];
+  const responsivePoster = buildSanityResponsivePoster(
+    active.posterAsset,
+    widths,
+    aspectNumber,
+    80
+  );
+  const posterAlt = active.posterAsset?.alt || `${project.title} (${active.label})`;
+  const playable = resolvePlayable(active.video);
 
   const handleSelectMode = (nextMode: CutMode) => {
     if (nextMode === mode) return;
@@ -39,6 +106,7 @@ export function FormatComparisonPlayer() {
   };
 
   const handlePlay = () => {
+    if (playable.type === "none") return;
     setHasError(false);
     setIsPlaying(true);
   };
@@ -51,24 +119,23 @@ export function FormatComparisonPlayer() {
 
   return (
     <div className="space-y-4">
-      {/* Controls bar outside the frame so portrait stage stays completely unobstructed */}
+      {/* Controls bar outside the frame so portrait stage stays unobstructed */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Compare edit formats"
           className="inline-flex items-center rounded-full border border-white/15 bg-[#0B0E14] p-1"
         >
-          {(["editorial", "social"] as const).map((key) => {
-            const item = SHOWCASE_CONCEPT[key];
-            const selected = mode === key;
+          {[primaryCut, alternateCut].map((item) => {
+            const selected = mode === item.key;
             return (
               <button
-                key={key}
+                key={item.key}
                 type="button"
                 role="tab"
                 aria-selected={selected}
                 aria-controls="case-study-format-stage"
-                onClick={() => handleSelectMode(key)}
+                onClick={() => handleSelectMode(item.key)}
                 className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                   selected
                     ? "bg-[var(--brand-yellow)] text-[var(--brand-ink)]"
@@ -89,11 +156,13 @@ export function FormatComparisonPlayer() {
         </div>
 
         <p className="text-xs font-medium text-[var(--text-muted)]">
-          {SHOWCASE_CONCEPT.classification} · {activeCut.resolution} · {activeCut.duration}
+          {[project.editorialLabel, active.aspectRatio, active.duration]
+            .filter(Boolean)
+            .join(" · ")}
         </p>
       </div>
 
-      {/* Fixed-height responsive stage container — zero layout jump between 16:9 and 9:16 */}
+      {/* Fixed-height responsive stage container — zero layout jump between formats */}
       <div
         id="case-study-format-stage"
         role="tabpanel"
@@ -107,7 +176,11 @@ export function FormatComparisonPlayer() {
             exit={animateMotion ? { opacity: 0, scale: 0.985 } : undefined}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className={`relative h-full overflow-hidden rounded-lg border border-white/15 bg-black ${
-              isVertical ? "aspect-[9/16]" : "aspect-video max-w-full"
+              isVertical
+                ? "aspect-[9/16]"
+                : isSquare
+                  ? "aspect-square"
+                  : "aspect-video max-w-full"
             }`}
           >
             {isPlaying && hasError ? (
@@ -126,68 +199,97 @@ export function FormatComparisonPlayer() {
                   <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                   Retry playback
                 </button>
-                <a
-                  href={activeCut.videoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] underline"
-                >
-                  Open video source
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                {active.video?.url && (
+                  <a
+                    href={active.video.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] underline"
+                  >
+                    Open video source
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
               </div>
-            ) : isPlaying ? (
+            ) : isPlaying && playable.type === "iframe" ? (
+              <iframe
+                key={`cs-iframe-${mode}-${attempt}`}
+                src={playable.src}
+                title={`Video player for ${project.title} (${active.label})`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                onError={() => setHasError(true)}
+                className="h-full w-full border-0"
+              />
+            ) : isPlaying && playable.type === "video" ? (
               <video
                 key={`cs-video-${mode}-${attempt}`}
-                src={activeCut.videoUrl}
-                poster={activeCut.posterUrlDirect}
+                src={playable.src}
+                poster={responsivePoster?.src}
                 controls
                 autoPlay
                 playsInline
                 onError={() => setHasError(true)}
-                aria-label={`Video player for ${SHOWCASE_CONCEPT.title} (${activeCut.label} cut)`}
+                aria-label={`Video player for ${project.title} (${active.label})`}
                 className="h-full w-full bg-black object-contain"
               />
             ) : (
               <div className="relative h-full w-full">
-                <Image
-                  src={activeCut.posterUrlDirect}
-                  alt={activeCut.posterAlt}
-                  fill
-                  unoptimized
-                  priority={mode === "editorial"}
-                  fetchPriority={mode === "editorial" ? "high" : undefined}
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-[#020305]/30">
-                  <button
-                    type="button"
-                    onClick={handlePlay}
-                    aria-label={`Watch edit (${activeCut.duration}) — ${activeCut.label} cut`}
-                    className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--brand-yellow)] px-5 py-3 text-xs font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03] sm:min-h-14 sm:px-6 sm:text-sm"
-                  >
-                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                    <span>Watch edit ({activeCut.duration})</span>
-                  </button>
-                </div>
+                {responsivePoster && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={responsivePoster.src}
+                    srcSet={responsivePoster.srcSet}
+                    sizes={
+                      isVertical
+                        ? "(max-width: 768px) 180px, 300px"
+                        : "(max-width: 768px) 92vw, 960px"
+                    }
+                    alt={posterAlt}
+                    fetchPriority={mode === "primary" ? "high" : undefined}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                )}
+                {playable.type !== "none" && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#020305]/30">
+                    <button
+                      type="button"
+                      onClick={handlePlay}
+                      aria-label={`Watch edit${active.duration ? ` (${active.duration})` : ""} — ${active.label} cut`}
+                      className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--brand-yellow)] px-5 py-3 text-xs font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03] sm:min-h-14 sm:px-6 sm:text-sm"
+                    >
+                      <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      <span>
+                        Watch edit{active.duration ? ` (${active.duration})` : ""}
+                      </span>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* Format editing decision callout */}
-      <div className="sz-panel rounded-xl p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase">
-          <span className="text-[var(--brand-yellow)]">
-            {activeCut.label} Cut · {activeCut.aspectRatio}
-          </span>
-          <span className="text-[var(--text-muted)]">{activeCut.formatNotes}</span>
+      {(active.notes || active.decision) && (
+        <div className="sz-panel rounded-xl p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase">
+            <span className="text-[var(--brand-yellow)]">
+              {active.label} Cut · {active.aspectRatio}
+            </span>
+            {active.notes && (
+              <span className="text-[var(--text-muted)]">{active.notes}</span>
+            )}
+          </div>
+          {active.decision && (
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {active.decision}
+            </p>
+          )}
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-          {activeCut.editingDecision}
-        </p>
-      </div>
+      )}
     </div>
   );
 }

@@ -67,11 +67,21 @@ export interface ProjectSummary {
   cardImage?: SanityImageAsset | null;
   heroStill?: SanityImageAsset | null;
   videoDuration?: string | null;
+  videoSource?: VideoSource | null;
+  primaryCutNotes?: string | null;
   publishedAt?: string | null;
 }
 
 export interface ProjectDetail extends ProjectSummary {
   videoSource?: VideoSource | null;
+  alternateCut?: VideoSource | null;
+  alternateCutPoster?: SanityImageAsset | null;
+  primaryCutLabel?: string | null;
+  primaryCutNotes?: string | null;
+  primaryCutDecision?: string | null;
+  alternateCutLabel?: string | null;
+  alternateCutNotes?: string | null;
+  alternateCutDecision?: string | null;
   brief?: PortableTextBlock[] | null;
   workPerformed?: PortableTextBlock[] | null;
   deliverables?: string[] | null;
@@ -92,6 +102,7 @@ export interface ServiceProjectLinks {
 }
 
 export interface HomePageData {
+  flagshipProject: ProjectSummary | null;
   featuredProjects: ProjectSummary[];
   serviceLinks: ServiceProjectLinks | null;
 }
