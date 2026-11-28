@@ -39,6 +39,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const related = await getRelatedProjects(slug);
   const posterUrl = buildResponsiveImageUrl(project.coverImage, 1600, 900);
   const posterAlt = project.coverImage?.alt || `${project.title} frame`;
+  const mediaCaption = project.coverImage?.caption;
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -51,9 +52,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </Link>
 
       <header className="mt-6 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.18em] text-[var(--brand-yellow)] uppercase">
-          {CATEGORY_LABELS[project.category] ?? project.category}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold tracking-[0.18em] uppercase">
+          <span className="text-[var(--brand-yellow)]">
+            {CATEGORY_LABELS[project.category] ?? project.category}
+          </span>
+          {project.videoSource?.duration && (
+            <span className="text-[var(--text-muted)]">{project.videoSource.duration}</span>
+          )}
+        </div>
         <h1 className="font-display mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl">
           {project.title}
         </h1>
@@ -61,7 +67,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {project.summary}
         </p>
 
-        {/* Client name rendered only when cleared & projected by GROQ */}
+        {/* Client credit rendered only when cleared & projected by GROQ */}
         {project.clientName && (
           <p className="mt-4 text-sm text-[var(--text-muted)]">
             Client:{" "}
@@ -72,25 +78,30 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
       </header>
 
-      {/* Poster-first on-demand video stage */}
-      <section aria-label="Finished edit" className="mt-10">
+      {/* Poster-first on-demand video stage with optional caption */}
+      <figure className="mt-10">
         <VideoPlayerFacade
           title={project.title}
           posterUrl={posterUrl}
           posterAlt={posterAlt}
           videoSource={project.videoSource}
         />
-      </section>
+        {mediaCaption && (
+          <figcaption className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+            {mediaCaption}
+          </figcaption>
+        )}
+      </figure>
 
-      {/* Cleared results — omitted unless approved and present */}
+      {/* Cleared verified outcomes — omitted unless approved and present */}
       {project.results && project.results.length > 0 && (
-        <section aria-label="Results" className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <section
+          aria-label="Verified outcomes"
+          className="mt-10 grid grid-cols-1 gap-6 border-y border-[var(--border-subtle)] py-8 sm:grid-cols-3"
+        >
           {project.results.map((item, idx) => (
-            <div
-              key={`${item.label}-${idx}`}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
-            >
-              <p className="font-display text-2xl font-semibold text-[var(--brand-yellow)]">
+            <div key={`${item.label}-${idx}`}>
+              <p className="font-display text-2xl font-semibold text-[var(--brand-yellow)] sm:text-3xl">
                 {item.metric}
               </p>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">{item.label}</p>
@@ -99,9 +110,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Case study body */}
-      <section className="mt-12 grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-10 md:grid-cols-2">
-        <div>
+      {/* Editorial case study breakdown */}
+      <section className="mt-12 grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-10 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-6">
           <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
             The brief
           </h2>
@@ -114,9 +125,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
         </div>
 
-        <div>
+        <div className="md:col-span-6">
           <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-            What we worked on
+            What Story Zenic worked on
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {project.workPerformed && project.workPerformed.length > 0 ? (
@@ -125,17 +136,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {project.deliverables && project.deliverables.length > 0 && (
-            <div className="mt-6">
+            <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
               <h3 className="text-xs font-semibold tracking-[0.16em] text-[var(--text-muted)] uppercase">
                 Deliverables
               </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <ul className="mt-3 space-y-1.5 text-sm text-[var(--text-primary)]">
                 {project.deliverables.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"
-                  >
-                    {item}
+                  <li key={item} className="flex items-center gap-2.5">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-yellow)]" aria-hidden="true" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -145,33 +154,33 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
 
       {/* Start a project CTA */}
-      <section className="mt-14 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
+      <section className="mt-14 border-t border-[var(--border-subtle)] pt-10 sm:flex sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+          <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
             Planning a similar edit?
           </h2>
-          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-            Share your scope, references, and target formats.
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Share your scope, references and target formats.
           </p>
         </div>
         <Link
           href="/contact"
-          className="mt-4 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)] sm:mt-0"
+          className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)] sm:mt-0"
         >
           Start a project
         </Link>
       </section>
 
-      {/* Related projects */}
+      {/* Related work */}
       {related.length > 0 && (
-        <section aria-labelledby="related-work-heading" className="mt-16">
+        <section aria-labelledby="related-work-heading" className="mt-16 border-t border-[var(--border-subtle)] pt-12">
           <h2
             id="related-work-heading"
             className="font-display text-2xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
           >
             More selected work
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
             {related.map((item) => (
               <ProjectCard key={item._id} project={item} />
             ))}

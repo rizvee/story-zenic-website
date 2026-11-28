@@ -48,6 +48,11 @@ export const projectSchema = defineType({
           type: "string",
           validation: (rule) => rule.required(),
         }),
+        defineField({
+          name: "caption",
+          title: "Caption (optional)",
+          type: "string",
+        }),
       ],
       validation: (rule) => rule.required(),
     }),
@@ -63,6 +68,11 @@ export const projectSchema = defineType({
           title: "Alternative text",
           type: "string",
           validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: "caption",
+          title: "Caption (optional)",
+          type: "string",
         }),
       ],
     }),

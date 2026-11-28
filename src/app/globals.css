@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Dark graphite surfaces */
-  --bg-canvas: #0b0d10;
-  --bg-surface: #12151a;
-  --bg-elevated: #171b22;
+  /* Deep post-production studio graphite */
+  --bg-canvas: #090b0e;
+  --bg-surface: #101318;
+  --bg-elevated: #161a22;
   --bg-logo-plate: #151515;
-  --border-subtle: #232833;
-  --border-strong: #323947;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
 
-  /* Foreground hierarchy */
-  --text-primary: #f4f5f7;
+  /* Editorial foreground hierarchy */
+  --text-primary: #f5f6f8;
   --text-secondary: #b4bcc8;
-  --text-muted: #828b99;
+  --text-muted: #7f8896;
 
   /* Official brand yellow sampled from flat interior of Story Zenic logo (#FFF33E) */
   --brand-yellow: #fff33e;
   --brand-yellow-rgb: 255 243 62;
   --brand-yellow-hover: color-mix(in srgb, var(--brand-yellow) 86%, white);
-  --brand-yellow-soft: rgb(var(--brand-yellow-rgb) / 0.16);
+  --brand-yellow-soft: rgb(var(--brand-yellow-rgb) / 0.14);
   --brand-yellow-glow: rgb(var(--brand-yellow-rgb) / 0.28);
-  --brand-ink: #0b0d10;
+  --brand-ink: #090b0e;
 }
 
 @theme inline {

@@ -15,7 +15,7 @@ export default async function PortfolioPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-      <header className="max-w-2xl">
+      <header className="max-w-2xl pb-8">
         <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
           Portfolio
         </p>
@@ -27,7 +27,7 @@ export default async function PortfolioPage() {
         </p>
       </header>
 
-      <section aria-label="Published projects" className="mt-10">
+      <section aria-label="Published projects">
         <PortfolioGrid projects={projects} />
       </section>
     </main>

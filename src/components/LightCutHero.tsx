@@ -28,8 +28,7 @@ interface HeroFrame {
   title: string;
   slug: string;
   categoryLabel: string;
-  desktopSrc: string;
-  mobileSrc: string;
+  src: string;
   alt: string;
   objectPosition: string;
 }
@@ -43,14 +42,14 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hasFinePointer, setHasFinePointer] = useState(false);
 
+  // Single responsive media source per frame so phones never preload a second desktop crop
   const frames = useMemo<HeroFrame[]>(() => {
     return projects
       .map((project) => {
         const source = project.heroStill?.asset ? project.heroStill : project.coverImage;
         if (!source?.asset) return null;
-        const desktopSrc = buildResponsiveImageUrl(source, 1920, 1080);
-        const mobileSrc = buildResponsiveImageUrl(source, 900, 1125);
-        if (!desktopSrc || !mobileSrc) return null;
+        const src = buildResponsiveImageUrl(source, 1600, 900);
+        if (!src) return null;
 
         const fx = source.hotspot ? Math.round(source.hotspot.x * 100) : 50;
         const fy = source.hotspot ? Math.round(source.hotspot.y * 100) : 50;
@@ -60,8 +59,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
           title: project.title,
           slug: project.slug,
           categoryLabel: CATEGORY_LABELS[project.category] ?? project.category,
-          desktopSrc,
-          mobileSrc,
+          src,
           alt: source.alt || `${project.title} frame`,
           objectPosition: `${fx}% ${fy}%`,
         };
@@ -82,16 +80,16 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Fine-pointer spring motion values (zero React re-renders on pointer move)
+  // Fine-pointer spring motion values (composited transform only, zero React re-renders)
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const smoothX = useSpring(rawX, { stiffness: 115, damping: 24, mass: 0.65 });
-  const smoothY = useSpring(rawY, { stiffness: 115, damping: 24, mass: 0.65 });
+  const smoothX = useSpring(rawX, { stiffness: 110, damping: 26, mass: 0.7 });
+  const smoothY = useSpring(rawY, { stiffness: 110, damping: 26, mass: 0.7 });
 
-  const beamX = useTransform(smoothX, [-1, 1], [-44, 44]);
-  const beamY = useTransform(smoothY, [-1, 1], [-20, 20]);
-  const beamRotate = useTransform(smoothX, [-1, 1], [-22, -14]);
-  const leakX = useTransform(smoothX, [-1, 1], [24, -24]);
+  const beamX = useTransform(smoothX, [-1, 1], [-48, 48]);
+  const beamY = useTransform(smoothY, [-1, 1], [-22, 22]);
+  const beamRotate = useTransform(smoothX, [-1, 1], [-21, -15]);
+  const leakX = useTransform(smoothX, [-1, 1], [28, -28]);
 
   const handlePointerMove = useCallback(
     (event: PointerEvent<HTMLElement>) => {
@@ -121,7 +119,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
     setActiveIndex((prev) => (prev - 1 + frameCount) % frameCount);
   }, [frameCount]);
 
-  // Mobile/touch tap on open hero canvas cycles frames when 2+ frames exist
+  // Tap on open hero canvas cycles frames when 2+ frames exist
   const handleCanvasClick = useCallback(
     (event: MouseEvent<HTMLElement>) => {
       if (frameCount <= 1) return;
@@ -146,7 +144,7 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
     [frameCount, goNext, goPrev]
   );
 
-  const enableInteractiveMotion = !prefersReducedMotion;
+  const enableMotion = !prefersReducedMotion;
 
   return (
     <section
@@ -158,136 +156,125 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
         frameCount > 1 ? "cursor-pointer" : ""
       }`}
     >
-      {/* Layer 0: Near-black graphite base + subtle ambient gradient driven by --brand-yellow-rgb */}
+      {/* Layer 0: Deep studio graphite base + soft upper-right light falloff */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(80% 60% at 78% 18%, rgb(var(--brand-yellow-rgb) / 0.14) 0%, rgba(18, 21, 26, 0.45) 48%, rgba(11, 13, 16, 1) 100%)",
+            "radial-gradient(78% 62% at 82% 16%, rgb(var(--brand-yellow-rgb) / 0.13) 0%, rgba(16, 19, 24, 0.5) 48%, rgba(9, 11, 14, 1) 100%)",
         }}
       />
 
-      {/* Layer 1: Authentic project still(s) OR static abstract light composition when no stills exist */}
+      {/* Layer 1: Single responsive approved project frame OR static abstract Light Cut composition */}
       {currentFrame ? (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
           <AnimatePresence mode="sync" initial={false}>
             <motion.div
               key={currentFrame.id}
-              initial={enableInteractiveMotion ? { opacity: 0, scale: 1.03 } : { opacity: 1 }}
+              initial={enableMotion ? { opacity: 0, scale: 1.025 } : { opacity: 1 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={enableInteractiveMotion ? { opacity: 0 } : { opacity: 0 }}
+              exit={{ opacity: 0 }}
               transition={
-                enableInteractiveMotion
-                  ? { duration: 0.48, ease: [0.22, 1, 0.36, 1] }
+                enableMotion
+                  ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
                   : { duration: 0 }
               }
               className="absolute inset-0"
             >
-              {/* Mobile crop (< md) */}
               <Image
-                src={currentFrame.mobileSrc}
+                src={currentFrame.src}
                 alt={currentFrame.alt}
                 fill
                 priority={safeIndex === 0}
                 fetchPriority={safeIndex === 0 ? "high" : "auto"}
                 sizes="100vw"
                 style={{ objectPosition: currentFrame.objectPosition }}
-                className="object-cover opacity-65 md:hidden"
-              />
-              {/* Desktop crop (>= md) */}
-              <Image
-                src={currentFrame.desktopSrc}
-                alt={currentFrame.alt}
-                fill
-                priority={safeIndex === 0}
-                fetchPriority={safeIndex === 0 ? "high" : "auto"}
-                sizes="100vw"
-                style={{ objectPosition: currentFrame.objectPosition }}
-                className="hidden object-cover opacity-65 md:block"
+                className="object-cover opacity-70"
               />
             </motion.div>
           </AnimatePresence>
         </div>
       ) : (
-        /* Static abstract film-light geometry when no cleared project stills are published */
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+          {/* Architectural diagonal light plane */}
           <div
-            className="absolute inset-0 opacity-60"
+            className="absolute inset-0 opacity-75"
             style={{
               backgroundImage:
-                "linear-gradient(122deg, transparent 22%, rgb(var(--brand-yellow-rgb) / 0.09) 46%, rgb(var(--brand-yellow-rgb) / 0.22) 50%, rgb(var(--brand-yellow-rgb) / 0.06) 56%, transparent 74%)",
+                "linear-gradient(118deg, transparent 26%, rgb(var(--brand-yellow-rgb) / 0.06) 46%, rgb(var(--brand-yellow-rgb) / 0.2) 51%, rgb(var(--brand-yellow-rgb) / 0.05) 57%, transparent 72%)",
             }}
           />
+          {/* Subtle anamorphic horizon hairline */}
           <div
-            className="absolute -right-24 top-1/4 h-72 w-72 rounded-full opacity-25 md:h-[28rem] md:w-[28rem]"
+            className="absolute inset-x-0 top-[44%] h-px opacity-35"
             style={{
               background:
-                "radial-gradient(circle, rgb(var(--brand-yellow-rgb) / 0.42) 0%, rgb(var(--brand-yellow-rgb) / 0.08) 45%, transparent 72%)",
+                "linear-gradient(90deg, transparent 8%, rgb(var(--brand-yellow-rgb) / 0.55) 62%, transparent 94%)",
             }}
           />
         </div>
       )}
 
-      {/* Layer 2: Directional yellow sunray + anamorphic film light leak (GPU-composited only) */}
+      {/* Layer 2: Directional yellow sunray + controlled film light leak (composited transform only) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
         <motion.div
           style={
-            enableInteractiveMotion && hasFinePointer
+            enableMotion && hasFinePointer
               ? { x: beamX, y: beamY, rotate: beamRotate }
               : { rotate: -18 }
           }
-          className="absolute -top-1/3 left-[38%] h-[175%] w-[46%] min-w-[220px] max-w-[520px] origin-center mix-blend-screen md:left-[52%]"
+          className="absolute -top-1/3 left-[42%] h-[180%] w-[44%] min-w-[200px] max-w-[480px] origin-center mix-blend-screen md:left-[54%]"
         >
           <div
             className="h-full w-full"
             style={{
               background:
-                "linear-gradient(90deg, transparent 0%, rgb(var(--brand-yellow-rgb) / 0.08) 28%, rgb(var(--brand-yellow-rgb) / 0.34) 50%, rgb(var(--brand-yellow-rgb) / 0.16) 64%, transparent 100%)",
+                "linear-gradient(90deg, transparent 0%, rgb(var(--brand-yellow-rgb) / 0.07) 28%, rgb(var(--brand-yellow-rgb) / 0.32) 50%, rgb(var(--brand-yellow-rgb) / 0.14) 64%, transparent 100%)",
             }}
           />
         </motion.div>
 
         <motion.div
-          style={enableInteractiveMotion && hasFinePointer ? { x: leakX } : undefined}
-          className="absolute -bottom-24 right-[-10%] h-72 w-[75%] max-w-xl mix-blend-screen md:h-96"
+          style={enableMotion && hasFinePointer ? { x: leakX } : undefined}
+          className="absolute -bottom-24 right-[-8%] h-64 w-[70%] max-w-lg mix-blend-screen md:h-96"
         >
           <div
             className="h-full w-full"
             style={{
               background:
-                "radial-gradient(60% 60% at 65% 55%, rgb(var(--brand-yellow-rgb) / 0.24) 0%, rgb(var(--brand-yellow-rgb) / 0.06) 52%, transparent 78%)",
+                "radial-gradient(60% 60% at 64% 55%, rgb(var(--brand-yellow-rgb) / 0.22) 0%, rgb(var(--brand-yellow-rgb) / 0.05) 52%, transparent 78%)",
             }}
           />
         </motion.div>
       </div>
 
-      {/* Layer 3: Contrast scrim + first-paint visible copy & CTAs */}
+      {/* Layer 3: Contrast scrim guaranteeing crisp headline/CTA legibility over any frame */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[25]"
         style={{
           background:
-            "linear-gradient(180deg, rgba(11,13,16,0.58) 0%, rgba(11,13,16,0.74) 52%, rgba(11,13,16,0.94) 100%)",
+            "linear-gradient(180deg, rgba(9,11,14,0.52) 0%, rgba(9,11,14,0.72) 54%, rgba(9,11,14,0.95) 100%)",
         }}
       />
 
-      <div className="relative z-30 mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-between px-4 py-14 sm:px-6 sm:py-20 md:min-h-[82svh] lg:px-8 lg:py-24">
+      {/* Layer 4: Editorial foreground — composed at 360-390px first, visible from first paint */}
+      <div className="relative z-30 mx-auto flex min-h-[74svh] max-w-6xl flex-col justify-between px-4 py-12 sm:px-6 sm:py-18 md:min-h-[80svh] lg:px-8 lg:py-24">
         <div className="my-auto max-w-3xl">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
+          <p className="text-xs font-semibold tracking-[0.22em] text-[var(--brand-yellow)] uppercase">
             Story Zenic
           </p>
 
-          {/* Visible immediately on first paint — never gated on JS */}
-          <h1 className="font-display mt-4 text-balance text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+          <h1 className="font-display mt-3.5 text-balance text-[2rem] leading-[1.06] font-semibold tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.75rem]">
             Video editing and motion design for creators and brands.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:mt-5 sm:text-lg">
             Watch selected work, see what goes into each project, and send a brief when you are ready to start.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
             <Link
               href="/portfolio"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[var(--brand-yellow)] px-6 py-3 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-yellow-hover)]"
@@ -297,18 +284,18 @@ export function LightCutHero({ projects }: LightCutHeroProps) {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)]/80 px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
+              className="inline-flex min-h-12 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)]/75 px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
             >
               Start a project
             </Link>
           </div>
         </div>
 
-        {/* Bottom bar: frame caption + controls (omitted when 0 or 1 frame) */}
+        {/* Frame caption & switcher — shown only when real frames exist; controls omitted for 0 or 1 frame */}
         {currentFrame && (
-          <div className="mt-10 flex flex-col gap-4 border-t border-[var(--border-subtle)]/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-medium tracking-[0.14em] text-[var(--text-muted)] uppercase">
+              <p className="text-xs font-medium tracking-[0.16em] text-[var(--text-muted)] uppercase">
                 {currentFrame.categoryLabel}
               </p>
               <Link

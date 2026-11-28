@@ -41,6 +41,7 @@ export interface SanityImageAsset {
     right: number;
   };
   alt?: string;
+  caption?: string;
 }
 
 export interface VideoSource {

@@ -27,9 +27,9 @@ export function PortfolioGrid({ projects }: { projects: ProjectSummary[] }) {
 
   if (projects.length === 0) {
     return (
-      <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
-        <p className="text-base text-[var(--text-secondary)]">
-          No published projects are currently listed.
+      <div className="border-t border-[var(--border-subtle)] pt-10">
+        <p className="max-w-lg text-base leading-relaxed text-[var(--text-secondary)]">
+          Published projects will appear here once cleared edits are added in Studio.
         </p>
       </div>
     );
@@ -41,7 +41,7 @@ export function PortfolioGrid({ projects }: { projects: ProjectSummary[] }) {
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="mb-8 flex flex-wrap gap-2"
+          className="mb-10 flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-6"
         >
           {FILTER_OPTIONS.filter(
             (opt) => opt.value === "all" || availableCategories.has(opt.value)
@@ -66,7 +66,7 @@ export function PortfolioGrid({ projects }: { projects: ProjectSummary[] }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
         {filtered.map((project) => (
           <ProjectCard key={project._id} project={project} />
         ))}

@@ -9,25 +9,25 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const imageUrl = buildResponsiveImageUrl(project.coverImage, 1200, 675);
-  const altText = project.coverImage?.alt || `${project.title} preview`;
+  const imageUrl = buildResponsiveImageUrl(project.coverImage, 1280, 720);
+  const altText = project.coverImage?.alt || `${project.title} frame`;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors hover:border-[var(--border-strong)]">
+    <article className="group flex flex-col">
       <Link
         href={`/portfolio/${project.slug}`}
-        className="relative block aspect-video w-full overflow-hidden bg-[var(--bg-elevated)]"
+        className="relative block aspect-video w-full overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors group-hover:border-[var(--border-strong)]"
       >
         {imageUrl ? (
           <Image
             src={imageUrl}
             alt={altText}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[var(--bg-elevated)] text-xs tracking-[0.14em] text-[var(--text-muted)] uppercase">
+          <div className="flex h-full w-full items-center justify-center bg-[var(--bg-elevated)] text-xs tracking-[0.16em] text-[var(--text-muted)] uppercase">
             {CATEGORY_LABELS[project.category] ?? project.category}
           </div>
         )}
@@ -38,12 +38,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="mt-4 flex flex-1 flex-col justify-between">
         <div>
-          <p className="text-xs font-medium tracking-[0.14em] text-[var(--brand-yellow)] uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-[var(--brand-yellow)] uppercase">
             {CATEGORY_LABELS[project.category] ?? project.category}
           </p>
-          <h3 className="font-display mt-2 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+          <h3 className="font-display mt-1.5 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-2xl">
             <Link
               href={`/portfolio/${project.slug}`}
               className="transition-colors hover:text-[var(--brand-yellow)]"
@@ -56,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </p>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[var(--border-subtle)]">
+        <div className="mt-4">
           <Link
             href={`/portfolio/${project.slug}`}
             className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--brand-yellow)]"
