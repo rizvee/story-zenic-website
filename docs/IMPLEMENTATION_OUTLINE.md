@@ -1,6 +1,6 @@
-# Storygenic Website — Public Implementation Outline
+# Story Zenic Website — Public Implementation Outline
 
-This document summarizes the public-safe architecture and delivery plan for the Storygenic portfolio website.
+This document summarizes the public-safe architecture and delivery plan for the Story Zenic portfolio website.
 
 ## 1. Routes
 
