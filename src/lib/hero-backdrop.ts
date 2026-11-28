@@ -21,21 +21,3 @@ export const HERO_BACKDROP = {
 export function buildBackdropPosterUrl(base: string, width: number, height: number): string {
   return `${base}?w=${width}&h=${height}&fit=crop&auto=format&q=78`;
 }
-
-/**
- * Exactly seven workflow tools positioned at the six annotated step faces.
- * Official vendor SVG marks were not supplied in the workspace, so clean
- * monochrome architectural typographic labels are used per brand usage discipline
- * and explicitly described as workflow tools (never client marks or partners).
- */
-export const WORKFLOW_STEP_TOOLS = {
-  leftOuter: [{ name: "Claude", short: "Claude" }],
-  leftMiddle: [
-    { name: "ChatGPT", short: "ChatGPT" },
-    { name: "Gemini", short: "Gemini" },
-  ],
-  leftInner: [{ name: "Grok", short: "Grok" }],
-  rightOuter: [{ name: "Adobe Premiere Pro", short: "Premiere Pro", badge: "Pr" }],
-  rightMiddle: [{ name: "Adobe After Effects", short: "After Effects", badge: "Ae" }],
-  rightInner: [{ name: "Blender", short: "Blender" }],
-} as const;

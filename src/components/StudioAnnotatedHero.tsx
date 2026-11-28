@@ -1,14 +1,18 @@
 "use client";
 
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   buildBackdropPosterUrl,
   HERO_BACKDROP,
-  WORKFLOW_STEP_TOOLS,
 } from "@/lib/hero-backdrop";
+import {
+  getBackgroundPaused,
+  getInitialBackgroundPaused,
+  subscribeToBackgroundMotion,
+} from "@/lib/background-motion-preference";
 import type { ProjectSummary } from "@/sanity/lib/types";
 
 // Deferred player modal: zero player JS or full-edit bytes loaded before deliberate Watch the cut click
@@ -21,6 +25,42 @@ interface StudioAnnotatedHeroProps {
   project: ProjectSummary | null;
 }
 
+const WORKFLOW_MARKS = [
+  { name: "Claude", file: "claude", position: "left-[7%] top-[46%]" },
+  { name: "ChatGPT", file: "chatgpt", position: "left-[18%] top-[65%]" },
+  { name: "Gemini", file: "gemini", position: "left-[22%] top-[65%]" },
+  { name: "Grok", file: "grok", position: "left-[33%] top-[84%]" },
+  { name: "Adobe Premiere Pro", file: "premiere", position: "left-[93%] top-[46%]" },
+  { name: "Adobe After Effects", file: "aftereffects", position: "left-[80%] top-[65%]" },
+  { name: "Blender", file: "blender", position: "left-[67%] top-[84%]" },
+] as const;
+
+const PLATFORM_MARKS = [
+  { name: "Facebook", file: "facebook", position: "left-[5.5%] top-[75%]" },
+  { name: "Instagram", file: "instagram", position: "left-[12%] top-[84%]" },
+  { name: "YouTube", file: "youtube", position: "left-[88%] top-[84%]" },
+  { name: "TikTok", file: "tiktok", position: "left-[94.5%] top-[75%]" },
+] as const;
+
+const HERO_MARKS = [...WORKFLOW_MARKS, ...PLATFORM_MARKS];
+
+function HeroMark({ name, file }: (typeof HERO_MARKS)[number]) {
+  return (
+    // Tiny original vector marks do not need runtime image optimization.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/marks/${file}.svg`}
+      alt={name}
+      title={name}
+      width={32}
+      height={32}
+      decoding="async"
+      draggable={false}
+      className="size-[18px] shrink-0 object-contain opacity-70 invert md:size-7 lg:size-8"
+    />
+  );
+}
+
 export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -28,8 +68,11 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
 
   const [loopSrc, setLoopSrc] = useState<string | null>(null);
   const [videoReady, setVideoReady] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
-  const [isPlayingLoop, setIsPlayingLoop] = useState(false);
+  const userPaused = useSyncExternalStore(
+    subscribeToBackgroundMotion,
+    getBackgroundPaused,
+    getInitialBackgroundPaused
+  );
   const [modalOpen, setModalOpen] = useState(false);
 
   const hasPlayableCut = Boolean(project?.videoSource?.url);
@@ -68,18 +111,11 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
     const syncPlayback = () => {
       if (userPaused || modalOpen || document.hidden || !inView) {
         video.pause();
-        setIsPlayingLoop(false);
         return;
       }
-      const promise = video.play();
-      if (promise) {
-        promise
-          .then(() => setIsPlayingLoop(true))
-          .catch(() => {
-            // Autoplay blocked or constrained device — stay cleanly on composed still
-            setIsPlayingLoop(false);
-          });
-      }
+      void video.play().catch(() => {
+        // Autoplay is optional. The initial poster remains available.
+      });
     };
 
     const observer = new IntersectionObserver(
@@ -101,10 +137,6 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [loopSrc, userPaused, modalOpen]);
-
-  const handleToggleBackground = () => {
-    setUserPaused((prev) => !prev);
-  };
 
   const handleCloseModal = () => {
     setModalOpen(false);
@@ -130,7 +162,6 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
               srcSet={`${buildBackdropPosterUrl(HERO_BACKDROP.desktopPosterBase, 960, 540)} 960w, ${buildBackdropPosterUrl(HERO_BACKDROP.desktopPosterBase, 1280, 720)} 1280w`}
               sizes="100vw"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={buildBackdropPosterUrl(HERO_BACKDROP.mobilePosterBase, 640, 720)}
               srcSet={`${buildBackdropPosterUrl(HERO_BACKDROP.mobilePosterBase, 440, 495)} 440w, ${buildBackdropPosterUrl(HERO_BACKDROP.mobilePosterBase, 640, 720)} 640w`}
@@ -251,56 +282,21 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
             />
           </svg>
 
-          {/* 6 Annotated Step Faces: 7 Etched Monochrome Workflow Tool Labels (no floating cards) */}
-          <div className="absolute inset-0 text-[11px] font-semibold tracking-[0.14em] text-white/55 uppercase">
-            {/* Left outer: Claude */}
-            <div className="absolute top-[46%] left-[2.5%] w-[10.5%] text-center">
-              <span className="font-display text-xs tracking-[0.12em] text-white/70">
-                {WORKFLOW_STEP_TOOLS.leftOuter[0].short}
-              </span>
-            </div>
-            {/* Left middle: ChatGPT & Gemini paired */}
-            <div className="absolute top-[65%] left-[15%] flex w-[11.5%] flex-col items-center gap-1.5 text-center">
-              <span className="font-display text-xs tracking-[0.1em] text-white/70">
-                {WORKFLOW_STEP_TOOLS.leftMiddle[0].short}
-              </span>
-              <span className="h-px w-5 bg-white/15" />
-              <span className="font-display text-xs tracking-[0.1em] text-white/70">
-                {WORKFLOW_STEP_TOOLS.leftMiddle[1].short}
-              </span>
-            </div>
-            {/* Left inner: Grok */}
-            <div className="absolute top-[85%] left-[28.5%] w-[11%] text-center">
-              <span className="font-display text-xs tracking-[0.14em] text-white/70">
-                {WORKFLOW_STEP_TOOLS.leftInner[0].short}
-              </span>
-            </div>
+        </div>
 
-            {/* Right outer: Adobe Premiere Pro */}
-            <div className="absolute top-[46%] right-[2.5%] flex w-[10.5%] flex-col items-center gap-1 text-center">
-              <span className="font-display text-sm font-bold tracking-normal text-white/80">
-                {WORKFLOW_STEP_TOOLS.rightOuter[0].badge}
-              </span>
-              <span className="text-[10px] tracking-[0.12em] text-white/50">
-                {WORKFLOW_STEP_TOOLS.rightOuter[0].short}
-              </span>
-            </div>
-            {/* Right middle: Adobe After Effects */}
-            <div className="absolute top-[65%] right-[15%] flex w-[11.5%] flex-col items-center gap-1 text-center">
-              <span className="font-display text-sm font-bold tracking-normal text-white/80">
-                {WORKFLOW_STEP_TOOLS.rightMiddle[0].badge}
-              </span>
-              <span className="text-[10px] tracking-[0.12em] text-white/50">
-                {WORKFLOW_STEP_TOOLS.rightMiddle[0].short}
-              </span>
-            </div>
-            {/* Right inner: Blender */}
-            <div className="absolute top-[85%] right-[28.5%] w-[11%] text-center">
-              <span className="font-display text-xs tracking-[0.14em] text-white/70">
-                {WORKFLOW_STEP_TOOLS.rightInner[0].short}
-              </span>
-            </div>
-          </div>
+        <div
+          role="group"
+          aria-label="Workflow tools and publishing platforms"
+          className="pointer-events-none absolute inset-0 z-10 hidden md:block"
+        >
+          {HERO_MARKS.map((mark) => (
+            <span
+              key={mark.file}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 ${mark.position}`}
+            >
+              <HeroMark {...mark} />
+            </span>
+          ))}
         </div>
 
         {/* CENTERED HERO COPY & SINGLE DOMINANT WHITE CTA (z-20) */}
@@ -348,80 +344,16 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
           </div>
         </div>
 
-        {/* BOTTOM BAR: Mobile stepped workflow-tools band + Desktop quiet Pause/Play background control */}
-        <div className="relative z-20 mt-auto w-full">
-          {/* Mobile matte-graphite lower step housing the 7 workflow tool marks cleanly away from H1/CTA */}
-          <div
-            aria-label="Workflow tools used across editing, motion and AI ideation"
-            className="border-t border-white/10 bg-[#080A0F]/92 px-4 py-3.5 backdrop-blur-sm md:hidden"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-[10px] font-semibold tracking-[0.16em] text-[var(--brand-yellow)] uppercase">
-                Workflow tools
-              </p>
-              {loopSrc && (
-                <button
-                  type="button"
-                  onClick={handleToggleBackground}
-                  aria-pressed={userPaused}
-                  aria-label={
-                    userPaused ? "Play background motion" : "Pause background motion"
-                  }
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--text-primary)]"
-                >
-                  {userPaused || !isPlayingLoop ? (
-                    <Play className="h-3 w-3" aria-hidden="true" />
-                  ) : (
-                    <Pause className="h-3 w-3" aria-hidden="true" />
-                  )}
-                  <span>{userPaused ? "Play bg" : "Pause bg"}</span>
-                </button>
-              )}
+        <div
+          role="group"
+          aria-label="Workflow tools and publishing platforms"
+          className="relative z-20 mt-auto flex flex-col gap-3 border-t border-white/10 bg-[#080A0F]/90 px-5 py-4 md:hidden"
+        >
+          {[WORKFLOW_MARKS, PLATFORM_MARKS].map((marks) => (
+            <div key={marks[0].file} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              {marks.map((mark) => <HeroMark key={mark.file} {...mark} />)}
             </div>
-            <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-white/70">
-              <span>Claude</span>
-              <span className="text-white/25" aria-hidden="true">·</span>
-              <span>ChatGPT</span>
-              <span className="text-white/25" aria-hidden="true">·</span>
-              <span>Gemini</span>
-              <span className="text-white/25" aria-hidden="true">·</span>
-              <span>Grok</span>
-              <span className="text-white/25" aria-hidden="true">·</span>
-              <span>Premiere Pro</span>
-              <span className="text-white/25" aria-hidden="true">·</span>
-              <span>After Effects</span>
-              <span className="text-white/25" aria-hidden="true">·</span>
-              <span>Blender</span>
-            </p>
-          </div>
-
-          {/* Desktop subtle bottom-center workflow-tools note + bottom-right Pause/Play background control */}
-          <div className="mx-auto hidden max-w-6xl items-center justify-between px-6 pb-5 md:flex lg:px-8">
-            <p
-              aria-label="Workflow tools represented in the Story Zenic production pipeline"
-              className="text-[10px] font-semibold tracking-[0.18em] text-white/40 uppercase"
-            >
-              Workflow tools in pipeline
-            </p>
-            {loopSrc && (
-              <button
-                type="button"
-                onClick={handleToggleBackground}
-                aria-pressed={userPaused}
-                aria-label={
-                  userPaused ? "Play background motion" : "Pause background motion"
-                }
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#040507]/75 px-3.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] backdrop-blur-sm transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--text-primary)]"
-              >
-                {userPaused || !isPlayingLoop ? (
-                  <Play className="h-3 w-3" aria-hidden="true" />
-                ) : (
-                  <Pause className="h-3 w-3" aria-hidden="true" />
-                )}
-                <span>{userPaused ? "Play background" : "Pause background"}</span>
-              </button>
-            )}
-          </div>
+          ))}
         </div>
       </section>
 

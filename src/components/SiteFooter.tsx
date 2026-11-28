@@ -3,10 +3,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
+import {
+  getBackgroundPaused,
+  getInitialBackgroundPaused,
+  subscribeToBackgroundMotion,
+  toggleBackgroundMotion,
+} from "@/lib/background-motion-preference";
 import { BRAND_LOGO_URL, BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
 
 export function SiteFooter() {
   const pathname = usePathname();
+  const reducedBackgroundMotion = useSyncExternalStore(
+    subscribeToBackgroundMotion,
+    getBackgroundPaused,
+    getInitialBackgroundPaused
+  );
   if (pathname?.startsWith("/studio")) {
     return null;
   }
@@ -67,6 +79,16 @@ export function SiteFooter() {
           >
             Facebook
           </a>
+          {pathname === "/" && (
+            <button
+              type="button"
+              aria-pressed={reducedBackgroundMotion}
+              onClick={toggleBackgroundMotion}
+              className="text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text-primary)]"
+            >
+              Reduce background motion
+            </button>
+          )}
         </nav>
       </div>
     </footer>
