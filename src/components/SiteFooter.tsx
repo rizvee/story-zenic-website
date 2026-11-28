@@ -59,6 +59,14 @@ export function SiteFooter() {
           >
             Contact
           </Link>
+          <a
+            href="https://www.facebook.com/storyzenic/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-yellow)]"
+          >
+            Facebook
+          </a>
         </nav>
       </div>
     </footer>

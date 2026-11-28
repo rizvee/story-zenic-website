@@ -31,6 +31,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {CATEGORY_LABELS[project.category] ?? project.category}
           </div>
         )}
+        {project.editorialLabel && (
+          <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-[#040507]/85 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.08em] text-[var(--text-primary)] uppercase backdrop-blur-sm">
+            {project.editorialLabel}
+          </span>
+        )}
         {project.videoDuration && (
           <span className="absolute right-3 bottom-3 rounded bg-[var(--bg-canvas)]/85 px-2 py-0.5 text-xs font-medium text-[var(--text-primary)]">
             {project.videoDuration}

@@ -37,7 +37,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   }
 
   const related = await getRelatedProjects(slug);
-  const posterUrl = buildResponsiveImageUrl(project.coverImage, 1600, 900);
+  const aspectRatio = project.videoSource?.aspectRatio;
+  const posterDims =
+    aspectRatio === "9:16"
+      ? ([900, 1600] as const)
+      : aspectRatio === "1:1"
+        ? ([1080, 1080] as const)
+        : ([1600, 900] as const);
+  const posterUrl = buildResponsiveImageUrl(project.coverImage, posterDims[0], posterDims[1]);
   const posterAlt = project.coverImage?.alt || `${project.title} frame`;
   const mediaCaption = project.coverImage?.caption;
 
@@ -52,10 +59,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </Link>
 
       <header className="mt-6 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold tracking-[0.18em] uppercase">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold tracking-[0.16em] uppercase">
           <span className="text-[var(--brand-yellow)]">
             {CATEGORY_LABELS[project.category] ?? project.category}
           </span>
+          {project.editorialLabel && (
+            <span className="rounded-full border border-white/15 bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-medium tracking-[0.1em] text-[var(--text-primary)]">
+              {project.editorialLabel}
+            </span>
+          )}
           {project.videoSource?.duration && (
             <span className="text-[var(--text-muted)]">{project.videoSource.duration}</span>
           )}

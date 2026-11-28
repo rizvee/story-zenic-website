@@ -37,6 +37,18 @@ export const projectSchema = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "editorialLabel",
+      title: "Editorial Classification (Optional)",
+      type: "string",
+      description:
+        "Use 'Studio Concept' for self-produced studio samples. Leave blank for cleared client work.",
+      options: {
+        list: [
+          { title: "Studio Concept", value: "Studio Concept" },
+        ],
+      },
+    }),
+    defineField({
       name: "coverImage",
       title: "Cover Image (16:9)",
       type: "image",

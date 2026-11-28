@@ -61,6 +61,7 @@ export interface ProjectSummary {
   title: string;
   slug: string;
   category: ProjectCategory;
+  editorialLabel?: string | null;
   summary: string;
   coverImage?: SanityImageAsset | null;
   heroStill?: SanityImageAsset | null;
