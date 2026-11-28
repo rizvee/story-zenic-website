@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
+import { buildRouteMetadata } from "@/lib/seo";
 import { getAllProjects } from "@/sanity/lib/data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRouteMetadata({
   title: "Selected work",
   description:
     "Watch selected video editing and motion design projects, including the brief, what we worked on, and the finished edit.",
-};
+  path: "/portfolio",
+});
 
 export default async function PortfolioPage() {
   const projects = await getAllProjects();

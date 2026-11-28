@@ -83,10 +83,20 @@ export function PortfolioGrid({ projects }: { projects: ProjectSummary[] }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
-        {filtered.map((project) => (
-          <ProjectCard key={project._id} project={project} />
-        ))}
+      <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-12">
+        {filtered.map((project, idx) => {
+          const isLead = selectedCategory === "all" && idx === 0;
+          const spanClass = isLead
+            ? "md:col-span-12"
+            : idx % 2 === 1
+              ? "md:col-span-5"
+              : "md:col-span-7";
+          return (
+            <div key={project._id} className={spanClass}>
+              <ProjectCard project={project} priority={idx === 0} />
+            </div>
+          );
+        })}
       </div>
     </div>
   );

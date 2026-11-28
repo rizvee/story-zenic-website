@@ -1,16 +1,20 @@
+import { ArrowUpRight, MessageSquare } from "lucide-react";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { BRAND_FACEBOOK_URL } from "@/lib/brand";
+import { buildRouteMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRouteMetadata({
   title: "Contact",
   description:
-    "Tell us what you’re working on. Share your project type, brief, and optional reference link, timeline, or budget range.",
-};
+    "Message Story Zenic directly on Facebook or draft and validate your project brief.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         <header className="lg:col-span-5">
           <div className="flex items-center gap-3">
             <span className="h-px w-6 bg-[var(--brand-yellow)]" aria-hidden="true" />
@@ -22,10 +26,30 @@ export default function ContactPage() {
             Tell us what you’re working on
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-            Share your name, work email, project type and a short brief. A reference link, timeline and budget range are optional.
+            Reach Story Zenic directly on Facebook for active project inquiries, or use the brief checker below to prepare your scope.
           </p>
 
-          <dl className="mt-8 space-y-4 border-t border-[var(--border-subtle)] pt-6 text-sm">
+          {/* Direct verified messaging action — positioned above the demo form on mobile */}
+          <div className="sz-panel mt-6 rounded-xl p-5 sm:p-6">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[var(--brand-yellow)] uppercase">
+              Direct inquiry channel
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Message the official Story Zenic Facebook page with your format, runtime and reference links for a direct response.
+            </p>
+            <a
+              href={BRAND_FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#040507] transition-colors hover:bg-white sm:w-auto"
+            >
+              <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              <span>Message on Facebook</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <dl className="mt-7 space-y-4 border-t border-[var(--border-subtle)] pt-6 text-sm">
             <div>
               <dt className="text-xs font-semibold tracking-[0.14em] text-[var(--text-muted)] uppercase">
                 Helpful to include

@@ -112,6 +112,15 @@ export function ContactForm() {
       noValidate
       className="sz-panel space-y-6 rounded-xl p-6 sm:p-8"
     >
+      <div className="rounded-lg border border-[var(--brand-yellow)]/25 bg-[var(--brand-yellow-soft)]/50 px-4 py-3 text-xs leading-relaxed text-[var(--text-primary)]">
+        <p className="font-semibold tracking-[0.06em] text-[var(--brand-yellow)] uppercase">
+          Review preview — validation only
+        </p>
+        <p className="mt-1 text-[var(--text-secondary)]">
+          This brief form checks your inputs only. No email is sent and no submission is stored yet. For a real reply today, message Story Zenic directly on Facebook.
+        </p>
+      </div>
+
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--text-primary)]">
@@ -271,7 +280,7 @@ export function ContactForm() {
           disabled={status === "submitting"}
           className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#F5F6F8] px-7 py-3 text-sm font-semibold text-[#040507] transition-colors hover:bg-white disabled:opacity-60 sm:w-auto"
         >
-          {status === "submitting" ? "Validating..." : "Send project inquiry"}
+          {status === "submitting" ? "Checking brief..." : "Check brief"}
         </button>
       </div>
 

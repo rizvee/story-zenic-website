@@ -20,8 +20,16 @@ const PROJECT_SUMMARY_PROJECTION = `{
   editorialLabel,
   summary,
   "coverImage": coverImage ${IMAGE_PROJECTION},
+  "cardImage": cardImage ${IMAGE_PROJECTION},
   "heroStill": heroStill ${IMAGE_PROJECTION},
   "videoDuration": videoSource.duration,
+  videoSource {
+    provider,
+    url,
+    aspectRatio,
+    duration
+  },
+  primaryCutNotes,
   publishedAt
 }`;
 
@@ -60,6 +68,7 @@ export const PROJECT_BY_SLUG_QUERY = groq`
     editorialLabel,
     summary,
     "coverImage": coverImage ${IMAGE_PROJECTION},
+    "cardImage": cardImage ${IMAGE_PROJECTION},
     "heroStill": heroStill ${IMAGE_PROJECTION},
     videoSource {
       provider,
@@ -67,6 +76,15 @@ export const PROJECT_BY_SLUG_QUERY = groq`
       aspectRatio,
       duration
     },
+    alternateCut {
+      provider,
+      url,
+      aspectRatio,
+      duration
+    },
+    "alternateCutPoster": alternateCutPoster ${IMAGE_PROJECTION},
+    primaryCutNotes,
+    alternateCutNotes,
     brief,
     workPerformed,
     deliverables,

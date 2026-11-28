@@ -3,10 +3,13 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FormatComparisonPlayer } from "@/components/FormatComparisonPlayer";
 import { ProjectCard } from "@/components/ProjectCard";
 import { VideoPlayerFacade } from "@/components/VideoPlayerFacade";
+import { buildRouteMetadata } from "@/lib/seo";
 import { getProjectBySlug, getRelatedProjects } from "@/sanity/lib/data";
 import { buildResponsiveImageUrl } from "@/sanity/lib/image";
+import { hasTwoFormatCuts } from "@/sanity/lib/resolve-flagship";
 import { CATEGORY_LABELS } from "@/sanity/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -22,10 +25,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) {
     return { title: "Project not found" };
   }
-  return {
+  const ogSource = project.cardImage ?? project.coverImage;
+  const ogImageUrl = buildResponsiveImageUrl(ogSource, 1200, 630);
+  return buildRouteMetadata({
     title: project.title,
     description: project.summary,
-  };
+    path: `/portfolio/${project.slug}`,
+    imageUrl: ogImageUrl,
+    imageAlt: ogSource?.alt || `${project.title} — Story Zenic`,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
@@ -90,14 +98,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
       </header>
 
-      {/* Poster-first on-demand video stage with optional caption */}
+      {/* Poster-first on-demand video stage (two-format player only when project defines alternateCut) */}
       <figure className="mt-10">
-        <VideoPlayerFacade
-          title={project.title}
-          posterUrl={posterUrl}
-          posterAlt={posterAlt}
-          videoSource={project.videoSource}
-        />
+        {hasTwoFormatCuts(project) ? (
+          <FormatComparisonPlayer project={project} />
+        ) : (
+          <VideoPlayerFacade
+            title={project.title}
+            posterUrl={posterUrl}
+            posterAlt={posterAlt}
+            videoSource={project.videoSource}
+          />
+        )}
         {mediaCaption && (
           <figcaption className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
             {mediaCaption}
