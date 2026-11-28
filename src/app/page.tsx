@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { CompareFeaturedShowcase } from "@/components/CompareFeaturedShowcase";
-import { CompareTheCutHero } from "@/components/CompareTheCutHero";
+import { StudioAnnotatedHero } from "@/components/StudioAnnotatedHero";
+import { StudioHomeShowcase } from "@/components/StudioHomeShowcase";
 import { BRAND_NAME, BRAND_OG_IMAGE_URL, BRAND_TAGLINE } from "@/lib/brand";
 import { buildRouteMetadata } from "@/lib/seo";
 import { getHomePageData } from "@/sanity/lib/data";
@@ -32,8 +32,9 @@ export default async function HomePage() {
 
   return (
     <main>
-      <CompareTheCutHero project={flagshipProject} />
-      <CompareFeaturedShowcase
+      <StudioAnnotatedHero project={flagshipProject} />
+      <StudioHomeShowcase
+        flagshipProject={flagshipProject}
         featuredProjects={featuredProjects}
         serviceLinks={serviceLinks}
       />

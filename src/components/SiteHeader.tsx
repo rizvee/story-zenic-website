@@ -42,9 +42,16 @@ export function SiteHeader() {
   }
 
   const isTel = HEADER_CTA_HREF.startsWith("tel:");
+  const isHome = pathname === "/";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#040507]/92 backdrop-blur-md">
+    <header
+      className={
+        isHome
+          ? "fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#040507]/45 backdrop-blur-md transition-colors"
+          : "sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#040507]/92 backdrop-blur-md"
+      }
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
         {/* Left: Official Story Zenic logo */}
         <Link
