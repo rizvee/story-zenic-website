@@ -69,7 +69,7 @@ export function HomeTestimonials() {
               <m.article
                 whileHover={{ y: -5 }}
                 transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                className="sz-panel flex h-full flex-col justify-between rounded-xl p-6 transition-colors hover:border-white/22"
+                className="sz-glass-card flex h-full flex-col justify-between rounded-2xl p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

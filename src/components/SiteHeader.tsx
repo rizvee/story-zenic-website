@@ -1,5 +1,6 @@
 "use client";
 
+import { m, useScroll, useSpring } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,6 +25,13 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -36,7 +44,6 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  // Hide site chrome inside embedded Sanity Studio
   if (pathname?.startsWith("/studio")) {
     return null;
   }
@@ -48,17 +55,24 @@ export function SiteHeader() {
     <header
       className={
         isHome
-          ? "fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#040507]/45 backdrop-blur-md transition-colors"
-          : "sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#040507]/92 backdrop-blur-md"
+          ? "fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#040507]/50 backdrop-blur-xl transition-colors"
+          : "sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#040507]/85 backdrop-blur-xl"
       }
     >
+      {/* Subtle #FFF33E scroll-progress hairline */}
+      <m.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-[var(--brand-yellow)]/60 via-[var(--brand-yellow)] to-white/90"
+      />
+
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
         {/* Left: Official Story Zenic logo */}
         <Link
           href="/"
           className="group inline-flex min-w-0 items-center gap-2 py-1.5 sm:gap-2.5 md:justify-self-start"
         >
-          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-white/12 bg-[var(--bg-logo-plate)] sm:h-9 sm:w-9">
+          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-white/15 bg-[var(--bg-logo-plate)] sm:h-9 sm:w-9">
             <Image
               src={BRAND_LOGO_URL}
               alt={BRAND_NAME}
@@ -73,10 +87,10 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* Center: Genuinely centered desktop navigation */}
+        {/* Center: WithGlide-style frosted glass navigation capsule */}
         <nav
           aria-label="Primary"
-          className="hidden items-center justify-center gap-1 md:flex md:justify-self-center"
+          className="sz-glass-nav hidden items-center justify-center gap-1 rounded-full px-2 py-1 md:flex md:justify-self-center"
         >
           {NAV_ITEMS.map((item) => {
             const active =
@@ -87,10 +101,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                   active
-                    ? "text-[var(--brand-yellow)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    ? "bg-white/[0.09] text-[var(--brand-yellow)]"
+                    : "text-[var(--text-secondary)] hover:bg-white/[0.05] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {item.label}
@@ -99,12 +113,12 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Right: Compact pill-shaped action (320px-safe) + mobile menu toggle */}
+        {/* Right: Liquid-glass Get a call pill + mobile menu toggle */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:justify-self-end">
           {isTel ? (
             <a
               href={HEADER_CTA_HREF}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-2 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)] sm:px-4 sm:text-xs"
+              className="sz-glass-pill inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] transition-all hover:border-[var(--brand-yellow)]/60 hover:text-[var(--brand-yellow)] sm:px-4 sm:text-xs"
             >
               <Phone className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
               <span>{HEADER_CTA_LABEL}</span>
@@ -112,7 +126,7 @@ export function SiteHeader() {
           ) : (
             <Link
               href={HEADER_CTA_HREF}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-2 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)] sm:px-4 sm:text-xs"
+              className="sz-glass-pill inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] transition-all hover:border-[var(--brand-yellow)]/60 hover:text-[var(--brand-yellow)] sm:px-4 sm:text-xs"
             >
               <Phone className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
               <span>{HEADER_CTA_LABEL}</span>
@@ -141,7 +155,7 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 md:hidden"
+          className="border-t border-[var(--border-subtle)] bg-[#06070B]/95 px-4 py-3 backdrop-blur-xl md:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
