@@ -428,7 +428,7 @@ export function StudioHomeShowcase({
       <section aria-labelledby="inquiry-closing-heading" className="bg-[var(--bg-surface)]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
           <div className="sz-panel rounded-xl p-6 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
-            <div className="max-w-xl">
+            <div className="min-w-0 max-w-lg">
               <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
                 Start a project
               </p>
@@ -442,20 +442,20 @@ export function StudioHomeShowcase({
                 Message Story Zenic directly on Facebook for active inquiries, or prepare your brief on the Contact page.
               </p>
             </div>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0 lg:shrink-0">
               <a
                 href={BRAND_FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#040507] transition-all hover:bg-white active:scale-[0.98]"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#040507] transition-all hover:bg-white active:scale-[0.98]"
               >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Message on Facebook</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/18 px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/18 px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
               >
                 Contact page
               </Link>
