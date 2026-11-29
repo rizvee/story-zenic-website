@@ -87,13 +87,12 @@ const AI_TOOLS = [
 const CAPABILITY_VISUALS = {
   longForm:
     "https://cdn.sanity.io/images/qr19d67t/review/05d833955250cea43520331cb5f13c55be3dc01b-1280x720.jpg?w=960&h=540&fit=crop&auto=format&q=80",
-  shortForm:
-    "https://cdn.sanity.io/images/qr19d67t/review/f7be9554794401297a872094be6657c919b385a3-720x1280.jpg?w=960&h=540&fit=crop&auto=format&q=80",
+  shortForm: `${SHOWCASE_CONCEPT.social.posterUrl}?w=960&h=540&fit=crop&auto=format&q=80`,
   motion:
     "https://cdn.sanity.io/images/qr19d67t/review/f91d761f6bb453b068ece52b06dd2e168b22a043-1280x720.png?w=960&h=540&fit=crop&auto=format&q=80",
 };
 
-const FALLBACK_REEL_CARDS: ProjectSummary[] = [
+export const FALLBACK_REEL_CARDS: ProjectSummary[] = [
   {
     _id: "concept-long-form-reel",
     title: "Nocturne Optics: 16:9 Editorial Cut",
@@ -128,7 +127,7 @@ const FALLBACK_REEL_CARDS: ProjectSummary[] = [
       alt: "Nocturne Optics 9:16 vertical social frame",
       asset: {
         _id: "concept-sf-img",
-        url: "https://cdn.sanity.io/images/qr19d67t/review/f7be9554794401297a872094be6657c919b385a3-720x1280.jpg",
+        url: SHOWCASE_CONCEPT.social.posterUrl,
         metadata: { dimensions: { width: 720, height: 1280, aspectRatio: 0.5625 } },
       },
     },
@@ -136,7 +135,7 @@ const FALLBACK_REEL_CARDS: ProjectSummary[] = [
       alt: "Nocturne Optics 9:16 vertical social card",
       asset: {
         _id: "concept-sf-card",
-        url: "https://cdn.sanity.io/images/qr19d67t/review/f7be9554794401297a872094be6657c919b385a3-720x1280.jpg",
+        url: SHOWCASE_CONCEPT.social.posterUrl,
         metadata: { dimensions: { width: 720, height: 1280, aspectRatio: 0.5625 } },
       },
     },
