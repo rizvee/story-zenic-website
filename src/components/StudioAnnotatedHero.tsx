@@ -1,109 +1,29 @@
 "use client";
 
-import { ArrowRight, Play } from "lucide-react";
+import { m } from "framer-motion";
+import { ArrowRight, Phone, Play } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import {
-  buildBackdropPosterUrl,
-  HERO_BACKDROP,
-} from "@/lib/hero-backdrop";
 import {
   getBackgroundPaused,
   getInitialBackgroundPaused,
   subscribeToBackgroundMotion,
 } from "@/lib/background-motion-preference";
+import { HEADER_CTA_HREF, HEADER_CTA_LABEL } from "@/lib/brand";
+import { buildBackdropPosterUrl, HERO_BACKDROP } from "@/lib/hero-backdrop";
 import type { ProjectSummary } from "@/sanity/lib/types";
 
 // Deferred player modal: zero player JS or full-edit bytes loaded before deliberate Watch the cut click
 const StudioCutModal = dynamic(
-  () => import("@/components/StudioCutModal").then((m) => m.StudioCutModal),
+  () => import("@/components/StudioCutModal").then((mod) => mod.StudioCutModal),
   { ssr: false }
 );
 
+const STUDIO_EASE = [0.22, 1, 0.36, 1] as const;
+
 interface StudioAnnotatedHeroProps {
   project: ProjectSummary | null;
-}
-
-interface HeroMarkItem {
-  name: string;
-  file: string;
-}
-
-const AI_STEP_1: HeroMarkItem[] = [
-  { name: "Claude", file: "claude" },
-  { name: "ChatGPT", file: "chatgpt" },
-];
-
-const AI_STEP_2: HeroMarkItem[] = [
-  { name: "Gemini", file: "gemini" },
-  { name: "Grok", file: "grok" },
-];
-
-const PLATFORM_DOCK: HeroMarkItem[] = [
-  { name: "YouTube", file: "youtube" },
-  { name: "Instagram", file: "instagram" },
-  { name: "TikTok", file: "tiktok" },
-  { name: "Facebook", file: "facebook" },
-];
-
-const SUITE_STEP_1: HeroMarkItem[] = [
-  { name: "Adobe Premiere Pro", file: "premiere" },
-  { name: "Adobe After Effects", file: "aftereffects" },
-];
-
-const SUITE_STEP_2: HeroMarkItem[] = [
-  { name: "DaVinci Resolve", file: "davinci" },
-  { name: "Final Cut Pro", file: "finalcut" },
-];
-
-const SUITE_STEP_3: HeroMarkItem[] = [
-  { name: "Blender", file: "blender" },
-];
-
-const MOBILE_WORKFLOW_MARKS: HeroMarkItem[] = [
-  ...SUITE_STEP_1,
-  ...SUITE_STEP_2,
-  ...SUITE_STEP_3,
-  ...AI_STEP_1,
-  ...AI_STEP_2,
-];
-
-function HeroMarkTile({ name, file }: HeroMarkItem) {
-  return (
-    <span
-      title={name}
-      className="group inline-flex size-10 items-center justify-center rounded-xl border border-white/[0.11] bg-[#0B0E16]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_28px_rgba(0,0,0,0.55)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFF33E]/45 hover:bg-[#121622] lg:size-11"
-    >
-      {/* Tiny original vector marks do not need runtime image optimization. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`/marks/${file}.svg`}
-        alt={name}
-        width={22}
-        height={22}
-        decoding="async"
-        draggable={false}
-        className="size-[19px] shrink-0 object-contain opacity-80 invert transition-opacity duration-200 group-hover:opacity-100 lg:size-[21px]"
-      />
-    </span>
-  );
-}
-
-function HeroMarkMobile({ name, file }: HeroMarkItem) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/marks/${file}.svg`}
-      alt={name}
-      title={name}
-      width={20}
-      height={20}
-      decoding="async"
-      draggable={false}
-      className="size-[18px] shrink-0 object-contain opacity-75 invert"
-    />
-  );
 }
 
 export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
@@ -193,14 +113,13 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
       <section
         ref={sectionRef}
         aria-label="Story Zenic"
-        className="relative isolate flex min-h-[640px] flex-col justify-between overflow-hidden bg-[#050506] pt-16 sm:min-h-[680px] md:min-h-[760px] lg:min-h-[820px]"
+        className="relative isolate flex min-h-[620px] flex-col justify-between overflow-hidden bg-[#050506] pt-16 sm:min-h-[700px] lg:min-h-[820px]"
       >
-        {/* Full-bleed backdrop behind header and stepped frame */}
+        {/* 100% FULL-BLEED CINEMA BACKDROP (unobstructed edge-to-edge) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#050506]"
         >
-          {/* Poster-first responsive still: server-rendered at first paint */}
           <picture>
             <source
               media="(min-width: 768px)"
@@ -221,7 +140,6 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
             />
           </picture>
 
-          {/* Post-first-paint seamless muted background loop (single active source) */}
           {loopSrc && (
             <video
               ref={videoRef}
@@ -238,225 +156,106 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
             />
           )}
 
-          {/* Subtle dark scrim for text contrast and bottom dissolve */}
+          {/* Balanced dark cinema vignette + smooth bottom dissolve into page canvas */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(5,5,6,0.84) 0%, rgba(5,5,6,0.56) 28%, rgba(5,5,6,0.22) 58%, rgba(5,5,6,0.78) 88%, #050506 100%)",
+                "linear-gradient(180deg, rgba(5,5,6,0.82) 0%, rgba(5,5,6,0.44) 30%, rgba(5,5,6,0.28) 58%, rgba(5,5,6,0.82) 88%, #050506 100%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 68% 46% at 50% 34%, rgba(5,5,6,0.66) 0%, rgba(5,5,6,0.12) 72%, transparent 100%)",
+                "radial-gradient(ellipse 68% 48% at 50% 42%, rgba(5,5,6,0.58) 0%, rgba(5,5,6,0.14) 70%, rgba(5,5,6,0.52) 100%)",
             }}
           />
         </div>
 
-        {/* Desktop stepped graphite geometry with soft bottom fade into page canvas */}
+        {/* SUBTLE CAMERA VIEWFINDER FRAME (corner crop marks + studio readout) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden md:block"
-          style={{
-            maskImage:
-              "linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.55) 84%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.55) 84%, transparent 100%)",
-          }}
+          className="pointer-events-none absolute inset-x-4 top-20 bottom-6 z-10 mx-auto hidden max-w-6xl sm:inset-x-6 md:block lg:inset-x-8"
         >
-          <svg
-            viewBox="0 0 1440 820"
-            preserveAspectRatio="none"
-            className="h-full w-full"
+          {/* Four corner viewfinder L-brackets */}
+          <span className="absolute top-0 left-0 h-5 w-5 border-t border-l border-white/25" />
+          <span className="absolute top-0 right-0 h-5 w-5 border-t border-r border-white/25" />
+          <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-white/20" />
+          <span className="absolute right-0 bottom-0 h-5 w-5 border-r border-b border-white/20" />
+
+          {/* Top-left REC & Frame Rate readout */}
+          <div className="absolute top-2.5 left-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-yellow)] shadow-[0_0_8px_rgba(255,243,62,0.85)]" />
+            <span>REC</span>
+            <span className="text-white/25">·</span>
+            <span>4K 24FPS</span>
+          </div>
+
+          {/* Top-right Color & Aspect readout */}
+          <div className="absolute top-2.5 right-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-white/45 uppercase">
+            <span>16:9 / 9:16</span>
+            <span className="text-white/25">·</span>
+            <span>RAW TO MASTER</span>
+          </div>
+        </div>
+
+        {/* CENTERED HERO COPY & ACTIONS (z-20) */}
+        <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 pt-14 pb-8 text-center sm:px-8 sm:pt-20">
+          <m.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: STUDIO_EASE }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#080A0F]/65 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[var(--brand-yellow)] uppercase backdrop-blur-md"
           >
-            <defs>
-              <linearGradient id="sz-hero-face-l" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1B202C" />
-                <stop offset="45%" stopColor="#11151E" />
-                <stop offset="82%" stopColor="#090B10" />
-                <stop offset="100%" stopColor="#050506" />
-              </linearGradient>
-              <linearGradient id="sz-hero-face-r" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#1B202C" />
-                <stop offset="45%" stopColor="#11151E" />
-                <stop offset="82%" stopColor="#090B10" />
-                <stop offset="100%" stopColor="#050506" />
-              </linearGradient>
-              <linearGradient id="sz-hero-bevel-l" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0%" stopColor="#353D4F" />
-                <stop offset="60%" stopColor="#1C222E" />
-                <stop offset="100%" stopColor="#0F131B" />
-              </linearGradient>
-              <linearGradient id="sz-hero-bevel-r" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#353D4F" />
-                <stop offset="60%" stopColor="#1C222E" />
-                <stop offset="100%" stopColor="#0F131B" />
-              </linearGradient>
-              <linearGradient id="sz-hero-rim-l" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
-                <stop offset="52%" stopColor="rgba(255,255,255,0.30)" />
-                <stop offset="78%" stopColor="rgba(255,243,62,0.58)" />
-                <stop offset="100%" stopColor="rgba(255,243,62,0)" />
-              </linearGradient>
-              <linearGradient id="sz-hero-rim-r" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
-                <stop offset="52%" stopColor="rgba(255,255,255,0.30)" />
-                <stop offset="78%" stopColor="rgba(255,243,62,0.58)" />
-                <stop offset="100%" stopColor="rgba(255,243,62,0)" />
-              </linearGradient>
-              <pattern id="sz-hero-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.035)" strokeWidth="1" />
-              </pattern>
-            </defs>
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-yellow)]" aria-hidden="true" />
+            <span>Post-production &amp; motion studio</span>
+          </m.div>
 
-            {/* Left 3-step matte graphite monolith */}
-            <path d="M 0 320 H 200 V 485 H 395 V 645 H 585 V 820 H 0 Z" fill="url(#sz-hero-face-l)" />
-            <path d="M 0 320 H 200 V 485 H 395 V 645 H 585 V 820 H 0 Z" fill="url(#sz-hero-grid)" />
-            <path d="M 0 320 H 200 L 192 330 H 0 Z" fill="url(#sz-hero-bevel-l)" />
-            <path d="M 200 485 H 395 L 387 495 H 192 Z" fill="url(#sz-hero-bevel-l)" />
-            <path d="M 395 645 H 585 L 577 655 H 387 Z" fill="url(#sz-hero-bevel-l)" />
-            <path
-              d="M 0 320 H 200 V 485 H 395 V 645 H 585 V 820"
-              fill="none"
-              stroke="url(#sz-hero-rim-l)"
-              strokeWidth="1.4"
-              vectorEffect="non-scaling-stroke"
-            />
-
-            {/* Right 3-step matte graphite monolith */}
-            <path d="M 1440 320 H 1240 V 485 H 1045 V 645 H 855 V 820 H 1440 Z" fill="url(#sz-hero-face-r)" />
-            <path d="M 1440 320 H 1240 V 485 H 1045 V 645 H 855 V 820 H 1440 Z" fill="url(#sz-hero-grid)" />
-            <path d="M 1440 320 H 1240 L 1248 330 H 1440 Z" fill="url(#sz-hero-bevel-r)" />
-            <path d="M 1240 485 H 1045 L 1053 495 H 1248 Z" fill="url(#sz-hero-bevel-r)" />
-            <path d="M 1045 645 H 855 L 863 655 H 1053 Z" fill="url(#sz-hero-bevel-r)" />
-            <path
-              d="M 1440 320 H 1240 V 485 H 1045 V 645 H 855 V 820"
-              fill="none"
-              stroke="url(#sz-hero-rim-r)"
-              strokeWidth="1.4"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-
-        </div>
-
-        {/* Bottom atmospheric blend into page background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[12] hidden h-44 md:block"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(5,5,6,0) 0%, rgba(5,5,6,0.48) 52%, rgba(5,5,6,0.92) 86%, #050506 100%)",
-          }}
-        />
-
-        {/* Structured obsidian-glass icon tiles aligned cleanly inside the 3-step wings */}
-        <div
-          role="group"
-          aria-label="Workflow tools and publishing platforms"
-          className="pointer-events-none absolute inset-0 z-[15] hidden md:block"
-        >
-          {/* Left Step 1: AI Prep */}
-          <div className="pointer-events-auto absolute left-[6.9%] top-[49.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
-            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
-              AI Assist
-            </span>
-            <div className="flex items-center gap-2">
-              {AI_STEP_1.map((mark) => (
-                <HeroMarkTile key={mark.file} {...mark} />
-              ))}
-            </div>
-          </div>
-
-          {/* Left Step 2: AI Research */}
-          <div className="pointer-events-auto absolute left-[20.6%] top-[69.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
-            <div className="flex items-center gap-2">
-              {AI_STEP_2.map((mark) => (
-                <HeroMarkTile key={mark.file} {...mark} />
-              ))}
-            </div>
-          </div>
-
-          {/* Left Step 3: Delivery Platforms Dock */}
-          <div className="pointer-events-auto absolute left-[19.8%] top-[86.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
-            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
-              Delivery
-            </span>
-            <div className="flex items-center gap-2">
-              {PLATFORM_DOCK.map((mark) => (
-                <HeroMarkTile key={mark.file} {...mark} />
-              ))}
-            </div>
-          </div>
-
-          {/* Right Step 1: Adobe Edit & Motion */}
-          <div className="pointer-events-auto absolute left-[93.1%] top-[49.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
-            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
-              Edit &amp; Motion
-            </span>
-            <div className="flex items-center gap-2">
-              {SUITE_STEP_1.map((mark) => (
-                <HeroMarkTile key={mark.file} {...mark} />
-              ))}
-            </div>
-          </div>
-
-          {/* Right Step 2: DaVinci Resolve & Final Cut Pro */}
-          <div className="pointer-events-auto absolute left-[79.4%] top-[69.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
-            <div className="flex items-center gap-2">
-              {SUITE_STEP_2.map((mark) => (
-                <HeroMarkTile key={mark.file} {...mark} />
-              ))}
-            </div>
-          </div>
-
-          {/* Right Step 3: 3D & Finish */}
-          <div className="pointer-events-auto absolute left-[80.2%] top-[86.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
-            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
-              3D &amp; Master
-            </span>
-            <div className="flex items-center gap-2">
-              {SUITE_STEP_3.map((mark) => (
-                <HeroMarkTile key={mark.file} {...mark} />
-              ))}
-              <span className="inline-flex h-10 items-center rounded-xl border border-white/[0.11] bg-[#0B0E16]/85 px-3 text-[11px] font-semibold tracking-[0.14em] text-white/75 uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-sm lg:h-11">
-                16:9 · 9:16
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* CENTERED HERO COPY & SINGLE DOMINANT WHITE CTA (z-20) */}
-        <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-start px-5 pt-10 pb-8 text-center sm:px-8 sm:pt-14 md:pt-20">
-          <h1 className="font-display text-balance text-[2.15rem] leading-[1.03] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[4.25rem]">
+          <m.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.06, ease: STUDIO_EASE }}
+            className="font-display mt-5 text-balance text-[2.25rem] leading-[1.02] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[4.5rem]"
+          >
             Video editing and motion design.
-          </h1>
+          </m.h1>
 
-          <p className="mt-4 max-w-lg text-balance text-[0.95rem] leading-relaxed text-[#CBD2DE] sm:mt-5 sm:text-lg">
+          <m.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.62, delay: 0.14, ease: STUDIO_EASE }}
+            className="mt-4 max-w-lg text-balance text-[0.95rem] leading-relaxed text-[#D0D6E2] sm:mt-5 sm:text-lg"
+          >
             For creators and brands, from long-form edits to short-form cuts.
-          </p>
+          </m.p>
 
-          <div className="mt-6 sm:mt-8">
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.58, delay: 0.22, ease: STUDIO_EASE }}
+            className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8"
+          >
             {project && hasPlayableCut ? (
               <button
                 ref={watchBtnRef}
                 type="button"
                 onClick={() => setModalOpen(true)}
                 aria-label={`Watch the cut${duration ? ` (${duration})` : ""}: ${project.title}`}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_28px_rgba(255,255,255,0.18)] transition-colors hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_32px_rgba(255,255,255,0.2)] transition-all hover:bg-white active:scale-[0.98]"
               >
                 <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                 <span>Watch the cut</span>
                 {duration && (
-                  <span className="text-xs font-medium text-[#050608]/65">{duration}</span>
+                  <span className="font-mono text-xs font-medium text-[#050608]/65">
+                    {duration}
+                  </span>
                 )}
               </button>
             ) : project ? (
               <Link
                 href={`/portfolio/${project.slug}`}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_28px_rgba(255,255,255,0.18)] transition-colors hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_32px_rgba(255,255,255,0.2)] transition-all hover:bg-white active:scale-[0.98]"
               >
                 <span>Explore selected work</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -464,28 +263,109 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
             ) : (
               <Link
                 href="/services"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_28px_rgba(255,255,255,0.18)] transition-colors hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_32px_rgba(255,255,255,0.2)] transition-all hover:bg-white active:scale-[0.98]"
               >
                 <span>Explore services</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             )}
-          </div>
+
+            <Link
+              href={HEADER_CTA_HREF}
+              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/18 bg-[#080A0F]/65 px-6 py-3.5 text-sm font-semibold text-[#F5F6F8] backdrop-blur-md transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
+            >
+              <Phone className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
+              <span>{HEADER_CTA_LABEL}</span>
+            </Link>
+          </m.div>
         </div>
 
-        <div
-          role="group"
-          aria-label="Workflow tools and publishing platforms"
-          className="relative z-20 mt-auto flex flex-col gap-3 bg-gradient-to-b from-[#050506]/70 via-[#050506]/95 to-[#050506] px-5 py-5 md:hidden"
+        {/* FLOATING NLE TIMELINE HUD BAR (anchored cleanly above the tool marquee) */}
+        <m.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.3, ease: STUDIO_EASE }}
+          className="relative z-20 mx-auto w-full max-w-5xl px-4 pb-7 sm:px-6 sm:pb-10 lg:px-8"
         >
-          {[MOBILE_WORKFLOW_MARKS, PLATFORM_DOCK].map((marks) => (
-            <div key={marks[0].file} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5">
-              {marks.map((mark) => (
-                <HeroMarkMobile key={mark.file} {...mark} />
-              ))}
+          <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.10] bg-[#080A10]/72 px-4 py-3 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-5">
+            {/* Left: Timecode & Active Sequence */}
+            <div className="flex items-center justify-between gap-3 sm:justify-start">
+              <div className="flex items-center gap-2.5">
+                <span className="rounded bg-[var(--brand-yellow)]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--brand-yellow)]">
+                  00:00:12:04
+                </span>
+                <span className="truncate text-xs font-medium text-white/75">
+                  {project?.title ?? "Nocturne Optics: Master Cut"}
+                </span>
+              </div>
+              <span className="font-mono text-[10px] tracking-[0.14em] text-white/40 uppercase sm:hidden">
+                16:9 · 9:16
+              </span>
             </div>
-          ))}
-        </div>
+
+            {/* Center: Visual NLE Multi-Track Timeline Strip (Desktop/Tablet) */}
+            <div
+              aria-hidden="true"
+              className="relative hidden h-9 flex-1 items-center overflow-hidden rounded-lg border border-white/[0.06] bg-[#050609]/85 px-2.5 md:flex"
+            >
+              <div className="flex w-full flex-col gap-1">
+                {/* V2 Motion / Titles Track */}
+                <div className="flex items-center gap-1.5">
+                  <span className="w-5 font-mono text-[9px] text-white/35">V2</span>
+                  <div className="flex flex-1 items-center gap-1">
+                    <span className="h-1.5 w-[18%] rounded-sm bg-[var(--brand-yellow)]/70" />
+                    <span className="h-1.5 w-[12%] rounded-sm bg-transparent" />
+                    <span className="h-1.5 w-[28%] rounded-sm bg-[var(--brand-yellow)]/55" />
+                    <span className="h-1.5 w-[22%] rounded-sm bg-[var(--brand-yellow)]/35" />
+                  </div>
+                </div>
+                {/* V1 Graded Footage Track */}
+                <div className="flex items-center gap-1.5">
+                  <span className="w-5 font-mono text-[9px] text-white/35">V1</span>
+                  <div className="flex flex-1 items-center gap-1">
+                    <span className="h-1.5 w-[32%] rounded-sm bg-white/30" />
+                    <span className="h-1.5 w-[24%] rounded-sm bg-white/22" />
+                    <span className="h-1.5 w-[38%] rounded-sm bg-white/28" />
+                  </div>
+                </div>
+                {/* A1 Audio Mix Track */}
+                <div className="flex items-center gap-1.5">
+                  <span className="w-5 font-mono text-[9px] text-white/35">A1</span>
+                  <div className="flex flex-1 items-center gap-1">
+                    <span className="h-1 w-full rounded-sm bg-emerald-400/35" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Subtle animated #FFF33E Playhead */}
+              <m.div
+                initial={{ left: "16%" }}
+                animate={{ left: ["16%", "84%", "16%"] }}
+                transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+                className="pointer-events-none absolute inset-y-0 w-px bg-[var(--brand-yellow)] shadow-[0_0_8px_rgba(255,243,62,0.85)]"
+              >
+                <span className="absolute top-0 -left-[3px] h-1.5 w-[7px] rounded-b-sm bg-[var(--brand-yellow)]" />
+              </m.div>
+            </div>
+
+            {/* Right: Format Specs + Quick Play */}
+            <div className="hidden items-center gap-3 sm:flex">
+              <span className="font-mono text-[10px] tracking-[0.14em] text-white/45 uppercase">
+                16:9 · 9:16
+              </span>
+              {project && hasPlayableCut && (
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)]"
+                >
+                  <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                  <span>Play reel</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </m.div>
       </section>
 
       {modalOpen && project && (
