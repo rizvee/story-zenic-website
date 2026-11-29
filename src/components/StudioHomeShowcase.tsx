@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight, MessageSquare } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProjectCard } from "@/components/ProjectCard";
+import { BeforeAfterScrubber } from "@/components/BeforeAfterScrubber";
+import { HomeFormatShowcase } from "@/components/HomeFormatShowcase";
+import { HomeObjectionFaq } from "@/components/HomeObjectionFaq";
 import { BRAND_FACEBOOK_URL } from "@/lib/brand";
 import { buildResponsiveImageUrl } from "@/sanity/lib/image";
 import {
@@ -17,10 +19,43 @@ interface StudioHomeShowcaseProps {
 }
 
 const PROCESS_STEPS = [
-  { num: "01", title: "Scope & references", detail: "Align on format, pacing and schedule." },
-  { num: "02", title: "First cut", detail: "Validate story flow and rhythm early." },
-  { num: "03", title: "Polish & motion", detail: "Refine notes, graphics, mix and grade." },
-  { num: "04", title: "Final delivery", detail: "Mastered exports in agreed ratios." },
+  {
+    num: "01",
+    title: "Scope & references",
+    provide: "Footage links & references",
+    receive: "Confirmed scope & cut date",
+  },
+  {
+    num: "02",
+    title: "First cut",
+    provide: "Brand assets & key notes",
+    receive: "Full story assembly",
+  },
+  {
+    num: "03",
+    title: "Polish & motion",
+    provide: "Timestamped feedback",
+    receive: "Motion, mix & studio grade",
+  },
+  {
+    num: "04",
+    title: "Final delivery",
+    provide: "Final sign-off",
+    receive: "16:9 & 9:16 master exports",
+  },
+];
+
+const CRAFT_TOOLS = [
+  { name: "Premiere Pro", file: "premiere", role: "Timeline pacing & audio mix" },
+  { name: "After Effects", file: "aftereffects", role: "Kinetic titles & compositing" },
+  { name: "Blender", file: "blender", role: "3D motion accents & lighting" },
+];
+
+const AI_TOOLS = [
+  { name: "Claude", file: "claude", role: "Script structure & opening hooks" },
+  { name: "ChatGPT", file: "chatgpt", role: "Concept iteration & copy checks" },
+  { name: "Gemini", file: "gemini", role: "Research & visual storyboard prep" },
+  { name: "Grok", file: "grok", role: "Real-time trend & social angle checks" },
 ];
 
 export function StudioHomeShowcase({
@@ -47,7 +82,7 @@ export function StudioHomeShowcase({
       formats: "YouTube · Podcasts · Documentaries",
       title: "Long-form Editing",
       summary:
-        "Narrative arc, rhythmic pacing, clean audio balance and cohesive visual continuity.",
+        "Clear story structure, tight pacing, clean audio mix and steady visual flow built to keep viewers watching.",
       linkedProject:
         serviceLinks?.longFormProject ??
         (flagshipProject
@@ -56,10 +91,10 @@ export function StudioHomeShowcase({
     },
     {
       index: "02",
-      formats: "Reels · Shorts",
+      formats: "Reels · Shorts · Vertical",
       title: "Short-form Editing",
       summary:
-        "Vertical framing with frame-one hooks, tight beat cuts and mobile safe-zone titles.",
+        "Vertical framing with frame-one hooks, tight beat cuts and mobile safe-zone kinetic captions.",
       linkedProject: serviceLinks?.shortFormProject ?? null,
     },
     {
@@ -67,21 +102,21 @@ export function StudioHomeShowcase({
       formats: "Titles · Motion Systems · Thumbnails",
       title: "Motion Graphics & Thumbnails",
       summary:
-        "Modular title packages, architectural lower-thirds and thumbnails built with the edit.",
+        "Modular title packages, architectural lower-thirds and thumbnails engineered alongside the cut.",
       linkedProject: serviceLinks?.motionThumbnailsProject ?? null,
     },
   ];
 
   return (
     <>
-      {/* 1. FLAGSHIP EDITORIAL FEATURE — distinct split architectural scale */}
+      {/* 1. FLAGSHIP EDITORIAL FEATURE — full-scale split showcase */}
       {flagshipProject && (
         <section
           id="selected-work"
           aria-labelledby="selected-work-heading"
           className="scroll-mt-16 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
         >
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-22 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
@@ -89,7 +124,7 @@ export function StudioHomeShowcase({
                 </p>
                 <h2
                   id="selected-work-heading"
-                  className="font-display mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl"
+                  className="font-display mt-2 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]"
                 >
                   Featured study
                 </h2>
@@ -114,11 +149,11 @@ export function StudioHomeShowcase({
                     alt={flagshipProject.coverImage?.alt || flagshipProject.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
                   />
                 )}
                 {flagshipProject.editorialLabel && (
-                  <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-[#040507]/85 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.08em] text-[var(--text-primary)] uppercase backdrop-blur-sm">
+                  <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-[#040507]/85 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] text-[var(--text-primary)] uppercase backdrop-blur-sm">
                     {flagshipProject.editorialLabel}
                   </span>
                 )}
@@ -131,7 +166,7 @@ export function StudioHomeShowcase({
 
               <div className="lg:col-span-5">
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--brand-yellow)] uppercase">
-                  {CATEGORY_LABELS[flagshipProject.category] ?? flagshipProject.category}
+                  {CATEGORY_LABELS[flagshipProject.category] ?? flagshipProject.category} · 16:9 + 9:16
                 </p>
                 <h3 className="font-display mt-2 text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
                   <Link
@@ -152,7 +187,7 @@ export function StudioHomeShowcase({
                 <div className="mt-6">
                   <Link
                     href={`/portfolio/${flagshipProject.slug}`}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#050608] transition-colors hover:bg-white"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#050608] transition-all hover:bg-white active:scale-[0.98]"
                   >
                     Open case study
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -161,35 +196,123 @@ export function StudioHomeShowcase({
               </div>
             </article>
 
-            {/* 2. CONTRASTING SUPPORTING WORK — asymmetric scale spread */}
+            {/* 2. INTERACTIVE FORMAT TABS + LIVE HOVER-PLAY MOTION CARDS */}
             {supporting.length > 0 && (
-              <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 border-t border-[var(--border-subtle)] pt-12 md:grid-cols-12">
-                {supporting.map((project, idx) => (
-                  <div
-                    key={project._id}
-                    className={
-                      idx === 0
-                        ? "md:col-span-5"
-                        : idx === 1
-                          ? "md:col-span-7"
-                          : "md:col-span-12"
-                    }
-                  >
-                    <ProjectCard project={project} />
+              <div className="mt-14 border-t border-[var(--border-subtle)] pt-12">
+                <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                      Explore by format · Hover to preview cut
+                    </p>
+                    <h3 className="font-display mt-1 text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+                      Multi-format studio reel
+                    </h3>
                   </div>
-                ))}
+                </div>
+                <HomeFormatShowcase projects={supporting} />
               </div>
             )}
           </div>
         </section>
       )}
 
-      {/* 3. STUDIO CAPABILITIES LEDGER */}
+      {/* 3. INTERACTIVE BEFORE / AFTER EDIT SCRUBBER */}
+      <BeforeAfterScrubber />
+
+      {/* 4. HUMAN CRAFT + AI PIPELINE (Radiology Advanced + beCreatives authority) */}
+      <section
+        aria-labelledby="pipeline-heading"
+        className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+      >
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-6 bg-[var(--brand-yellow)]" aria-hidden="true" />
+              <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
+                Human craft + modern tools
+              </p>
+            </div>
+            <h2
+              id="pipeline-heading"
+              className="font-display mt-4 text-balance text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]"
+            >
+              Human editorial judgment, accelerated by a modern workflow
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              Every cut is directed and finished by human editors in industry-standard suites, paired with AI tooling for faster ideation, hook testing and prep.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {/* Left: Creative Post-Production Suite */}
+            <div className="sz-panel rounded-xl p-6 sm:p-8">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--brand-yellow)] uppercase">
+                01 · Editing, Motion & 3D Suite
+              </p>
+              <ul className="mt-5 divide-y divide-[var(--border-subtle)]">
+                {CRAFT_TOOLS.map((tool) => (
+                  <li key={tool.name} className="flex items-center gap-4 py-3.5 first:pt-0 last:pb-0">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#05070B]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/marks/${tool.file}.svg`}
+                        alt={tool.name}
+                        width={22}
+                        height={22}
+                        loading="lazy"
+                        className="size-5 object-contain opacity-85 invert"
+                      />
+                    </span>
+                    <div>
+                      <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                        {tool.name}
+                      </p>
+                      <p className="text-xs text-[var(--text-secondary)]">{tool.role}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right: AI Ideation & Prep Tools */}
+            <div className="sz-panel rounded-xl p-6 sm:p-8">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                02 · AI Research, Hooks & Workflow Assist
+              </p>
+              <ul className="mt-5 divide-y divide-[var(--border-subtle)]">
+                {AI_TOOLS.map((tool) => (
+                  <li key={tool.name} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#05070B]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/marks/${tool.file}.svg`}
+                        alt={tool.name}
+                        width={20}
+                        height={20}
+                        loading="lazy"
+                        className="size-[18px] object-contain opacity-80 invert"
+                      />
+                    </span>
+                    <div>
+                      <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                        {tool.name}
+                      </p>
+                      <p className="text-xs text-[var(--text-secondary)]">{tool.role}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. STUDIO CAPABILITIES LEDGER */}
       <section
         aria-labelledby="services-overview-heading"
         className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]"
       >
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-22 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <div className="flex items-center gap-3">
@@ -244,12 +367,12 @@ export function StudioHomeShowcase({
         </div>
       </section>
 
-      {/* 4. FOUR-PHASE WORKFLOW CADENCE */}
+      {/* 6. FOUR-PHASE WORKFLOW CADENCE */}
       <section
         aria-labelledby="process-overview-heading"
         className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
       >
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-22 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
@@ -273,25 +396,37 @@ export function StudioHomeShowcase({
 
           <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step) => (
-              <li key={step.num} className="sz-panel rounded-xl p-5">
-                <span className="text-xs font-semibold tracking-[0.18em] text-[var(--brand-yellow)]">
-                  {step.num}
-                </span>
-                <h3 className="font-display mt-3 text-base font-semibold text-[var(--text-primary)]">
-                  {step.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {step.detail}
-                </p>
+              <li key={step.num} className="sz-panel flex flex-col justify-between rounded-xl p-5">
+                <div>
+                  <span className="text-xs font-semibold tracking-[0.18em] text-[var(--brand-yellow)]">
+                    {step.num}
+                  </span>
+                  <h3 className="font-display mt-3 text-base font-semibold text-[var(--text-primary)]">
+                    {step.title}
+                  </h3>
+                </div>
+                <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
+                  <p className="text-[var(--text-muted)]">
+                    <span className="font-semibold text-[var(--text-secondary)]">In:</span>{" "}
+                    {step.provide}
+                  </p>
+                  <p className="text-[var(--text-primary)]">
+                    <span className="font-semibold text-[var(--brand-yellow)]">Out:</span>{" "}
+                    {step.receive}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 5. DIRECT INQUIRY CLOSING INVITATION */}
+      {/* 7. OBJECTION-HANDLING FAQ */}
+      <HomeObjectionFaq />
+
+      {/* 8. DIRECT INQUIRY CLOSING INVITATION */}
       <section aria-labelledby="inquiry-closing-heading" className="bg-[var(--bg-surface)]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
           <div className="sz-panel rounded-xl p-6 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
             <div className="max-w-xl">
               <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
@@ -301,10 +436,10 @@ export function StudioHomeShowcase({
                 id="inquiry-closing-heading"
                 className="font-display mt-3 text-balance text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl"
               >
-                Ready to elevate your next cut?
+                Ready to start your next edit?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Message Story Zenic directly on Facebook or prepare your project scope on the Contact page.
+                Message Story Zenic directly on Facebook for active inquiries, or prepare your brief on the Contact page.
               </p>
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0">
@@ -312,7 +447,7 @@ export function StudioHomeShowcase({
                 href={BRAND_FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#040507] transition-colors hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5F6F8] px-6 py-3 text-sm font-semibold text-[#040507] transition-all hover:bg-white active:scale-[0.98]"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 <span>Message on Facebook</span>

@@ -36,7 +36,7 @@ export function buildRouteMetadata(options: {
   const fullTitle =
     normalizedPath === "/" ? options.title : `${options.title} | ${BRAND_NAME}`;
   const ogImage = options.imageUrl || BRAND_OG_IMAGE_URL;
-  const ogAlt = options.imageAlt || `${BRAND_NAME} — ${BRAND_TAGLINE}`;
+  const ogAlt = options.imageAlt || `${BRAND_NAME} | ${BRAND_TAGLINE}`;
 
   return {
     title: normalizedPath === "/" ? { absolute: options.title } : options.title,

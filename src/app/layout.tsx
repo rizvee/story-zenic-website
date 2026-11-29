@@ -28,7 +28,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: METADATA_BASE,
   title: {
-    default: `${BRAND_NAME} — Video Editing & Motion Design`,
+    default: `${BRAND_NAME} | Video Editing & Motion Design`,
     template: `%s | ${BRAND_NAME}`,
   },
   description:
@@ -43,20 +43,20 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: BRAND_NAME,
-    title: `${BRAND_NAME} — Video Editing & Motion Design`,
+    title: `${BRAND_NAME} | Video Editing & Motion Design`,
     description: BRAND_TAGLINE,
     images: [
       {
         url: BRAND_OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
+        alt: `${BRAND_NAME} | ${BRAND_TAGLINE}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND_NAME} — Video Editing & Motion Design`,
+    title: `${BRAND_NAME} | Video Editing & Motion Design`,
     description: BRAND_TAGLINE,
     images: [BRAND_OG_IMAGE_URL],
   },

@@ -257,7 +257,7 @@ export function FormatComparisonPlayer({ project }: FormatComparisonPlayerProps)
                     <button
                       type="button"
                       onClick={handlePlay}
-                      aria-label={`Watch edit${active.duration ? ` (${active.duration})` : ""} — ${active.label} cut`}
+                      aria-label={`Watch edit${active.duration ? ` (${active.duration})` : ""}: ${active.label} cut`}
                       className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--brand-yellow)] px-5 py-3 text-xs font-semibold text-[var(--brand-ink)] shadow-lg transition-transform hover:scale-[1.03] sm:min-h-14 sm:px-6 sm:text-sm"
                     >
                       <Play className="h-4 w-4 fill-current" aria-hidden="true" />

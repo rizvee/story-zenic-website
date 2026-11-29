@@ -21,6 +21,9 @@
   --brand-yellow-soft: rgb(var(--brand-yellow-rgb) / 0.14);
   --brand-yellow-glow: rgb(var(--brand-yellow-rgb) / 0.28);
   --brand-ink: #040507;
+
+  /* Tactile motion curves (Emil Kowalski / ease-out-quint discipline) */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
