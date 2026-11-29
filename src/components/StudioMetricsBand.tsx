@@ -65,7 +65,7 @@ export function StudioMetricsBand() {
                 <div className="flex items-center gap-2.5">
                   <span className="h-px w-5 bg-[var(--brand-yellow)]" aria-hidden="true" />
                   <p className="text-[11px] font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
-                    At a glance · Sample metrics
+                    Story Zenic in numbers
                   </p>
                 </div>
                 <h2

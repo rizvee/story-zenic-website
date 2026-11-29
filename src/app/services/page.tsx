@@ -12,7 +12,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/MotionReveal";
 import { buildRouteMetadata } from "@/lib/seo";
-import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
 import { getServiceLinks } from "@/sanity/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -60,8 +59,7 @@ export default async function ServicesPage() {
       badge: "16:9 Master",
       title: "Long-form Editing",
       formats: "YouTube · Podcasts · Documentaries",
-      image:
-        "https://cdn.sanity.io/images/qr19d67t/review/05d833955250cea43520331cb5f13c55be3dc01b-1280x720.jpg?w=960&h=540&fit=crop&auto=format&q=80",
+      image: "https://i.ytimg.com/vi/LqAcQyoyAYE/hqdefault.jpg",
       Icon: Film,
       description:
         "Built around clear story structure, tight pacing, clean audio balance and steady visual flow from opening frame to final export.",
@@ -80,7 +78,7 @@ export default async function ServicesPage() {
       badge: "9:16 Vertical",
       title: "Short-form Editing",
       formats: "Reels · Shorts · Vertical Cuts",
-      image: `${SHOWCASE_CONCEPT.social.posterUrl}?w=960&h=540&fit=crop&auto=format&q=80`,
+      image: "https://i.ytimg.com/vi/45_d2EMLq7c/hqdefault.jpg",
       Icon: Smartphone,
       description:
         "Reframed for vertical attention: frame-one visual hooks, tight beat cuts, subject-centered framing and mobile safe-zone typography.",
@@ -96,8 +94,7 @@ export default async function ServicesPage() {
       badge: "4K Motion & 3D",
       title: "Motion Graphics & Thumbnails",
       formats: "Titles · Visual Systems · Thumbnails",
-      image:
-        "https://cdn.sanity.io/images/qr19d67t/review/f91d761f6bb453b068ece52b06dd2e168b22a043-1280x720.png?w=960&h=540&fit=crop&auto=format&q=80",
+      image: "https://i.ytimg.com/vi/TxiP5B4TzTU/hqdefault.jpg",
       Icon: Layers,
       description:
         "Modular title packages, lower-thirds, 3D/2D visual callouts and cover frames designed to match the color grade of your cut.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ScrollReveal } from "@/components/MotionReveal";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
-import { FALLBACK_REEL_CARDS } from "@/components/StudioHomeShowcase";
+import { RealWorkGrid } from "@/components/RealWorkGrid";
 import { buildRouteMetadata } from "@/lib/seo";
 import { getAllProjects } from "@/sanity/lib/data";
 
@@ -10,13 +10,15 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = buildRouteMetadata({
   title: "Selected work",
   description:
-    "Watch selected video editing and motion design projects, including the brief, what we worked on, and the finished edit.",
+    "Watch selected video editing and motion design projects across YouTube long-form, short-form clips, and AI-assisted editing workflows.",
   path: "/portfolio",
 });
 
 export default async function PortfolioPage() {
   const cmsProjects = await getAllProjects();
-  const projects = cmsProjects.length >= 2 ? cmsProjects : FALLBACK_REEL_CARDS;
+  const hasRealCmsProjects =
+    cmsProjects.length >= 2 &&
+    cmsProjects.some((p) => !/studio concept/i.test(p.editorialLabel ?? ""));
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -32,14 +34,14 @@ export default async function PortfolioPage() {
             Selected work
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-            Each project has its own page with the brief, what we worked on and the finished edit.
+            Play real edits across top creator channels, from long-form retention cuts to viral short-form clips.
           </p>
         </header>
       </ScrollReveal>
 
       <ScrollReveal delay={0.08}>
         <section aria-label="Published projects">
-          <PortfolioGrid projects={projects} />
+          {hasRealCmsProjects ? <PortfolioGrid projects={cmsProjects} /> : <RealWorkGrid />}
         </section>
       </ScrollReveal>
     </main>

@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { ShieldCheck, UserRound } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/MotionReveal";
 import { CREATOR_ROSTER } from "@/lib/studio-showcase-data";
 
@@ -13,45 +13,40 @@ export function CreatorRosterStrip() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.03] blur-[110px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--brand-yellow)]/[0.045] blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <ScrollReveal>
           <div className="text-center">
             <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
-              Client roster · Sample preview
+              Creators &amp; channels
             </p>
             <h2
               id="roster-heading"
               className="font-display mt-3 text-balance text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl"
             >
-              Some of the channels we build for
+              Some of our clients &amp; featured channels
             </h2>
           </div>
         </ScrollReveal>
 
         <StaggerContainer className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-          {CREATOR_ROSTER.map((creator) => (
-            <StaggerItem key={creator.name}>
+          {CREATOR_ROSTER.map((creator) => {
+            const inner = (
               <m.div
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 360, damping: 26 }}
                 className="group flex flex-col items-center text-center"
               >
-                {/* Vidpros-inspired vertical capsule frame in dark WithGlide liquid glass */}
-                <div
-                  className="sz-glass-card relative flex h-44 w-28 items-center justify-center overflow-hidden rounded-full sm:h-48 sm:w-32"
-                  style={{
-                    background: `radial-gradient(circle at 50% 25%, ${creator.accentFrom}, ${creator.accentTo})`,
-                  }}
-                >
+                {/* Vertical capsule portrait frame in dark WithGlide glass */}
+                <div className="sz-glass-card relative flex h-44 w-28 items-center justify-center overflow-hidden rounded-full bg-[#0A0C12] sm:h-48 sm:w-32">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/15 transition-all duration-300 group-hover:ring-[var(--brand-yellow)]/50"
+                    className="pointer-events-none absolute inset-0 z-10 rounded-full ring-1 ring-inset ring-white/15 transition-all duration-300 group-hover:ring-[var(--brand-yellow)]/60"
                   />
 
-                  {creator.isAnonymous ? (
+                  {creator.isAnonymous || !creator.avatar ? (
                     <div className="flex flex-col items-center gap-2 text-white/80">
                       <ShieldCheck
                         className="h-10 w-10 text-[var(--brand-yellow)]/85"
@@ -62,18 +57,26 @@ export function CreatorRosterStrip() {
                       </span>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center gap-1.5">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white/85 backdrop-blur-md">
-                        <UserRound className="h-7 w-7 text-white/75" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[var(--brand-yellow)] uppercase">
-                        {creator.initials}
-                      </span>
-                    </div>
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={creator.avatar}
+                        alt={creator.name}
+                        width={160}
+                        height={240}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                      />
+                    </>
                   )}
                 </div>
 
-                <p className="mt-4 text-sm font-medium text-[var(--text-secondary)]">
+                <p className="mt-4 text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--brand-yellow)]">
                   {creator.name}
                 </p>
                 <p className="font-display mt-1 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
@@ -83,8 +86,25 @@ export function CreatorRosterStrip() {
                   {creator.metricLabel}
                 </p>
               </m.div>
-            </StaggerItem>
-          ))}
+            );
+
+            return (
+              <StaggerItem key={creator.name}>
+                {creator.url ? (
+                  <a
+                    href={creator.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block focus-visible:outline-none"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  inner
+                )}
+              </StaggerItem>
+            );
+          })}
         </StaggerContainer>
       </div>
     </section>

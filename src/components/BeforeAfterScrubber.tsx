@@ -37,7 +37,7 @@ export function BeforeAfterScrubber() {
             <div className="flex items-center gap-3">
               <span className="h-px w-6 bg-[var(--brand-yellow)]" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
-                Before &amp; After · Studio Concept
+                Before &amp; After · Color &amp; Motion
               </p>
             </div>
             <h2
@@ -48,7 +48,7 @@ export function BeforeAfterScrubber() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:col-span-5">
-            Drag the divider across our Nocturne Optics studio concept to compare flat camera footage with the graded, titled final cut.
+            Drag the divider to compare flat camera footage with the graded, titled final cut.
           </p>
         </div>
 

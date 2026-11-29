@@ -1,15 +1,9 @@
 "use client";
 
-import { m } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import {
-  getBackgroundPaused,
-  getInitialBackgroundPaused,
-  subscribeToBackgroundMotion,
-} from "@/lib/background-motion-preference";
-import { buildBackdropPosterUrl, HERO_BACKDROP } from "@/lib/hero-backdrop";
+import { useRef } from "react";
 import type { ProjectSummary } from "@/sanity/lib/types";
 
 const STUDIO_EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,181 +15,151 @@ interface StudioAnnotatedHeroProps {
 export function StudioAnnotatedHero({ project: _project }: StudioAnnotatedHeroProps) {
   void _project;
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const [loopSrc, setLoopSrc] = useState<string | null>(null);
-  const [videoReady, setVideoReady] = useState(false);
-  const userPaused = useSyncExternalStore(
-    subscribeToBackgroundMotion,
-    getBackgroundPaused,
-    getInitialBackgroundPaused
-  );
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
 
-  // Mount ONE active responsive background loop strictly AFTER first paint
-  // Respects prefers-reduced-motion and Save-Data automatically
-  useEffect(() => {
-    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } })
-      .connection;
-    if (reducedMq.matches || navConn?.saveData) {
-      return;
-    }
-
-    const selectSource = () =>
-      window.matchMedia("(min-width: 768px)").matches
-        ? HERO_BACKDROP.desktopLoopUrl
-        : HERO_BACKDROP.mobileLoopUrl;
-
-    const timer = window.setTimeout(() => {
-      setLoopSrc(selectSource());
-    }, 180);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  // Pause background loop when offscreen, document hidden, or user paused
-  useEffect(() => {
-    const video = videoRef.current;
-    const section = sectionRef.current;
-    if (!video || !section || !loopSrc) return;
-
-    let inView = true;
-
-    const syncPlayback = () => {
-      if (userPaused || document.hidden || !inView) {
-        video.pause();
-        return;
-      }
-      void video.play().catch(() => {
-        // Autoplay is optional. The initial poster remains available.
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        inView = entries[0]?.isIntersecting ?? true;
-        syncPlayback();
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(section);
-
-    const onVisibility = () => syncPlayback();
-    document.addEventListener("visibilitychange", onVisibility);
-
-    syncPlayback();
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [loopSrc, userPaused]);
+  // MachinaFusion converging motion: left human hand & right AI/Claude hand move closer on scroll
+  const leftHandX = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const rightHandX = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const sparkOpacity = useTransform(scrollYProgress, [0, 0.45, 1], [0.42, 0.85, 0.2]);
+  const sparkScale = useTransform(scrollYProgress, [0, 0.5], [0.92, 1.18]);
 
   return (
     <section
       ref={sectionRef}
       aria-label="Story Zenic"
-      className="relative isolate flex min-h-[600px] flex-col justify-between overflow-hidden bg-[#050506] pt-16 sm:min-h-[680px] lg:min-h-[760px]"
+      className="relative isolate flex min-h-[640px] flex-col justify-between overflow-hidden bg-[#050506] pt-16 sm:min-h-[720px] lg:min-h-[820px]"
     >
-      {/* 100% FULL-BLEED CINEMA BACKDROP (unobstructed edge-to-edge) */}
+      {/* AMBIENT STUDIO LIGHT + CONVERGING HUMAN & CLAUDE AI HANDS */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#050506]"
       >
-        <picture>
-          <source
-            media="(min-width: 768px)"
-            srcSet={`${buildBackdropPosterUrl(HERO_BACKDROP.desktopPosterBase, 960, 540)} 960w, ${buildBackdropPosterUrl(HERO_BACKDROP.desktopPosterBase, 1280, 720)} 1280w`}
-            sizes="100vw"
-          />
+        {/* Central warm-yellow Claude spark glow where human & AI meet */}
+        <m.div
+          style={{ opacity: sparkOpacity, scale: sparkScale }}
+          className="absolute top-[52%] left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,243,62,0.22)_0%,rgba(255,243,62,0.06)_42%,transparent_72%)] blur-2xl sm:h-80 sm:w-80"
+        />
+
+        {/* Left: Photorealistic Human Editor Hand entering from far left */}
+        <m.div
+          initial={{ x: -80, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.95, delay: 0.12, ease: STUDIO_EASE }}
+          style={{ x: leftHandX }}
+          className="absolute top-[56%] left-0 w-[62%] -translate-y-1/2 sm:top-[54%] sm:w-[54%] lg:top-[52%] lg:w-[50%]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={buildBackdropPosterUrl(HERO_BACKDROP.mobilePosterBase, 640, 720)}
-            srcSet={`${buildBackdropPosterUrl(HERO_BACKDROP.mobilePosterBase, 440, 495)} 440w, ${buildBackdropPosterUrl(HERO_BACKDROP.mobilePosterBase, 640, 720)} 640w`}
-            sizes="100vw"
-            alt={HERO_BACKDROP.posterAlt}
+            src="/hero/human-hand.jpg"
+            alt=""
             width={1280}
             height={720}
             fetchPriority="high"
             loading="eager"
             decoding="async"
-            className="h-full w-full object-cover object-center"
+            className="h-auto w-full select-none object-contain opacity-90 mix-blend-lighten"
+            style={{
+              maskImage:
+                "linear-gradient(to right, #000 0%, #000 78%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to right, #000 0%, #000 78%, transparent 100%)",
+            }}
           />
-        </picture>
+        </m.div>
 
-        {loopSrc && (
-          <video
-            ref={videoRef}
-            src={loopSrc}
-            muted
-            loop
-            playsInline
-            preload="none"
-            onCanPlay={() => setVideoReady(true)}
-            onError={() => setVideoReady(false)}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-              videoReady ? "opacity-100" : "opacity-0"
-            }`}
+        {/* Right: Sculpted Obsidian Robotic / Claude AI Hand entering from far right */}
+        <m.div
+          initial={{ x: 80, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.95, delay: 0.12, ease: STUDIO_EASE }}
+          style={{ x: rightHandX }}
+          className="absolute top-[56%] right-0 w-[62%] -translate-y-1/2 sm:top-[54%] sm:w-[54%] lg:top-[52%] lg:w-[50%]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero/ai-hand.jpg"
+            alt=""
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="h-auto w-full select-none object-contain opacity-95 mix-blend-lighten"
+            style={{
+              maskImage:
+                "linear-gradient(to left, #000 0%, #000 78%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to left, #000 0%, #000 78%, transparent 100%)",
+            }}
           />
-        )}
+        </m.div>
 
-        {/* Balanced dark cinema vignette + smooth bottom dissolve into page canvas */}
+        {/* Subtle legibility scrim behind headline & smooth bottom dissolve */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(5,5,6,0.82) 0%, rgba(5,5,6,0.44) 30%, rgba(5,5,6,0.28) 58%, rgba(5,5,6,0.82) 88%, #050506 100%)",
+              "radial-gradient(ellipse 56% 40% at 50% 42%, rgba(5,5,6,0.68) 0%, rgba(5,5,6,0.18) 68%, transparent 100%)",
           }}
         />
         <div
-          className="absolute inset-0"
+          className="absolute inset-x-0 bottom-0 h-40"
           style={{
             background:
-              "radial-gradient(ellipse 68% 48% at 50% 42%, rgba(5,5,6,0.58) 0%, rgba(5,5,6,0.14) 70%, rgba(5,5,6,0.52) 100%)",
+              "linear-gradient(180deg, rgba(5,5,6,0) 0%, rgba(5,5,6,0.75) 65%, #050506 100%)",
           }}
         />
       </div>
 
-      {/* SUBTLE CAMERA VIEWFINDER FRAME (corner crop marks + studio readout) */}
+      {/* SUBTLE CAMERA VIEWFINDER CORNER BRACKETS */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-4 top-20 bottom-6 z-10 mx-auto hidden max-w-6xl sm:inset-x-6 md:block lg:inset-x-8"
       >
-        <span className="absolute top-0 left-0 h-5 w-5 border-t border-l border-white/25" />
-        <span className="absolute top-0 right-0 h-5 w-5 border-t border-r border-white/25" />
-        <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-white/20" />
-        <span className="absolute right-0 bottom-0 h-5 w-5 border-r border-b border-white/20" />
+        <span className="absolute top-0 left-0 h-5 w-5 border-t border-l border-white/20" />
+        <span className="absolute top-0 right-0 h-5 w-5 border-t border-r border-white/20" />
+        <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-white/15" />
+        <span className="absolute right-0 bottom-0 h-5 w-5 border-r border-b border-white/15" />
 
-        <div className="absolute top-2.5 left-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">
+        <div className="absolute top-2.5 left-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-white/45 uppercase">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-yellow)] shadow-[0_0_8px_rgba(255,243,62,0.85)]" />
-          <span>REC</span>
-          <span className="text-white/25">·</span>
-          <span>4K 24FPS</span>
+          <span>HUMAN TASTE</span>
         </div>
 
         <div className="absolute top-2.5 right-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-white/45 uppercase">
-          <span>16:9 / 9:16</span>
-          <span className="text-white/25">·</span>
-          <span>RAW TO MASTER</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/marks/claude.svg"
+            alt=""
+            width={12}
+            height={12}
+            className="size-3 object-contain opacity-75 invert"
+          />
+          <span>CLAUDE AI WORKFLOW</span>
         </div>
       </div>
 
       {/* CENTERED HERO COPY & SINGLE DOMINANT CTA (z-20) */}
-      <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 pt-14 pb-8 text-center sm:px-8 sm:pt-20">
+      <div className="relative z-20 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 pt-12 pb-8 text-center sm:px-8 sm:pt-16">
         <m.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: STUDIO_EASE }}
-          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#080A0F]/65 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[var(--brand-yellow)] uppercase backdrop-blur-md"
+          className="sz-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[var(--brand-yellow)] uppercase"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-yellow)]" aria-hidden="true" />
-          <span>Post-production &amp; motion studio</span>
+          <span>Human craft × AI workflow</span>
         </m.div>
 
         <m.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.06, ease: STUDIO_EASE }}
-          className="font-display mt-5 text-balance text-[2.25rem] leading-[1.02] font-semibold tracking-[-0.04em] text-[#F5F6F8] sm:text-5xl lg:text-[4.5rem]"
+          className="font-display mt-5 text-balance text-[2.25rem] leading-[1.02] font-semibold tracking-[-0.04em] text-[#F5F6F8] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-[4.5rem]"
         >
           Video editing and motion design.
         </m.h1>
@@ -204,9 +168,9 @@ export function StudioAnnotatedHero({ project: _project }: StudioAnnotatedHeroPr
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.62, delay: 0.14, ease: STUDIO_EASE }}
-          className="mt-4 max-w-lg text-balance text-[0.95rem] leading-relaxed text-[#D0D6E2] sm:mt-5 sm:text-lg"
+          className="mt-4 max-w-lg text-balance text-[0.95rem] leading-relaxed text-[#D8DEE9] drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:mt-5 sm:text-lg"
         >
-          For creators and brands, from long-form edits to short-form cuts.
+          Bridging human editorial judgment with AI speed for creators, SaaS teams, and brands.
         </m.p>
 
         <m.div
@@ -217,7 +181,7 @@ export function StudioAnnotatedHero({ project: _project }: StudioAnnotatedHeroPr
         >
           <Link
             href="/contact"
-            className="inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#F5F6F8] px-8 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_32px_rgba(255,255,255,0.2)] transition-all hover:bg-white active:scale-[0.98]"
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-[#F5F6F8] px-8 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_36px_rgba(255,255,255,0.22)] transition-all hover:bg-white active:scale-[0.98]"
           >
             <span>Discuss the project</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -225,7 +189,7 @@ export function StudioAnnotatedHero({ project: _project }: StudioAnnotatedHeroPr
         </m.div>
       </div>
 
-      {/* Minimal scroll cue anchored cleanly above the tool marquee */}
+      {/* MINIMAL SCROLL CUE */}
       <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -234,7 +198,7 @@ export function StudioAnnotatedHero({ project: _project }: StudioAnnotatedHeroPr
       >
         <a
           href="#selected-work"
-          className="group inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-[var(--brand-yellow)]"
+          className="group inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-white/50 uppercase transition-colors hover:text-[var(--brand-yellow)]"
         >
           <span>Scroll to explore</span>
           <ArrowDown

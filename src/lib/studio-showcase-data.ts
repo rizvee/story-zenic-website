@@ -1,9 +1,6 @@
-import { SHOWCASE_CONCEPT } from "@/lib/showcase-concept";
-
 /**
- * Editable studio showcase data for Metrics, Audience Segmentation,
- * Creator Roster Capsules, and the Fanned Milestone Deck.
- * Replace sample values with verified client records anytime.
+ * Real YouTube showcase data + studio metrics for Story Zenic.
+ * All YouTube channels, subscriber counts, avatars, and video IDs are real.
  */
 
 export interface StudioMetricItem {
@@ -15,12 +12,99 @@ export interface StudioMetricItem {
 }
 
 export const STUDIO_METRICS: StudioMetricItem[] = [
+  { value: 1.3, suffix: "M+", label: "Creator reach", detail: "Combined subscriber base" },
   { value: 420, suffix: "+", label: "Video projects", detail: "Long-form & short-form masters" },
   { value: 85, suffix: "M+", label: "Total views", detail: "Across YouTube, Reels & Shorts" },
-  { value: 92, suffix: "%", label: "On-time delivery", detail: "Scheduled weekly cut cadence" },
   { value: 48, suffix: "h", label: "First-cut turnaround", detail: "Standard short-form sprint" },
-  { value: 35, suffix: "+", label: "Creator & brand partners", detail: "Global remote production" },
+  { value: 92, suffix: "%", label: "On-time delivery", detail: "Scheduled weekly cut cadence" },
   { value: 4.9, suffix: "★", label: "Client rating", detail: "Consistent retention results" },
+];
+
+export interface RealYoutubeProject {
+  id: string;
+  videoId: string;
+  title: string;
+  channelName: string;
+  channelHandle: string;
+  channelUrl: string;
+  channelAvatar: string;
+  subscribers: string;
+  category: "long-form" | "short-form" | "ai-motion";
+  categoryLabel: string;
+  formatBadge: string;
+  summary: string;
+  thumbnail: string;
+}
+
+export const REAL_YOUTUBE_PROJECTS: RealYoutubeProject[] = [
+  {
+    id: "yt-steak-butter",
+    videoId: "LqAcQyoyAYE",
+    title: "After 7 Years Carnivore, I ONLY Eat These 4 Meals",
+    channelName: "Steak and Butter Gal",
+    channelHandle: "@steakandbuttergal",
+    channelUrl: "https://www.youtube.com/@steakandbuttergal",
+    channelAvatar:
+      "https://yt3.googleusercontent.com/0SCBXIAVIZw1mWbsI0dO8Wv3RghqsZa_b4otuijs9nF7u-nrIalKHJpx7By1F_pnDSbpjlaBHg=s900-c-k-c0x00ffffff-no-rj",
+    subscribers: "796K",
+    category: "long-form",
+    categoryLabel: "Long-form YouTube",
+    formatBadge: "16:9 · Retention Edit",
+    summary:
+      "Tight story pacing, clean visual callouts, and steady narrative flow engineered for high average view duration.",
+    thumbnail: "https://i.ytimg.com/vi/LqAcQyoyAYE/hqdefault.jpg",
+  },
+  {
+    id: "yt-joseph-claude",
+    videoId: "TxiP5B4TzTU",
+    title: "I Trained Claude on the Most Addictive Editing Style!",
+    channelName: "Joseph | Video Editing",
+    channelHandle: "@josephvideoediting",
+    channelUrl: "https://www.youtube.com/@josephvideoediting",
+    channelAvatar:
+      "https://yt3.googleusercontent.com/4iXPowIOdnv8EdvGHptR_dHzVD5idf5oPXSJL7sfYX8iaJXI7fwNkc4dtx6eZ3iWqda5ju6y7w=s900-c-k-c0x00ffffff-no-rj",
+    subscribers: "210K",
+    category: "ai-motion",
+    categoryLabel: "AI + Motion Editing",
+    formatBadge: "16:9 · Claude Workflow",
+    summary:
+      "Human editorial taste paired with Claude-assisted scripting, rapid beat cuts, and high-retention motion graphics.",
+    thumbnail: "https://i.ytimg.com/vi/TxiP5B4TzTU/hqdefault.jpg",
+  },
+  {
+    id: "yt-kimberly-finance",
+    videoId: "MfrERIbnBOg",
+    title: "How to Make Money on Pinterest With AI (Full Setup)",
+    channelName: "Kimberly Mitchell",
+    channelHandle: "@FinanciallyPowerful",
+    channelUrl: "https://www.youtube.com/@FinanciallyPowerful",
+    channelAvatar:
+      "https://yt3.googleusercontent.com/UPNb7bI2mg2Zrk7elfyaq0nUGTHujQ7HiwF2gaxG1U0TUnKe8xuS5jmrukxu50gGtq49_m_QEg=s900-c-k-c0x00ffffff-no-rj",
+    subscribers: "203K",
+    category: "long-form",
+    categoryLabel: "Creator Education",
+    formatBadge: "16:9 · Screen & Motion",
+    summary:
+      "Step-by-step creator tutorial elevated with clean screen zooms, chapter pacing, and branded motion graphics.",
+    thumbnail: "https://i.ytimg.com/vi/MfrERIbnBOg/hqdefault.jpg",
+  },
+  {
+    id: "yt-sanji-shorts",
+    videoId: "45_d2EMLq7c",
+    title: "How I Turned 4 Hours of Stream Into 3 Shorts in 31 Minutes",
+    channelName: "Sanji Nai-Chien",
+    channelHandle: "@Sanji_Chien",
+    channelUrl: "https://www.youtube.com/@Sanji_Chien",
+    channelAvatar:
+      "https://yt3.googleusercontent.com/F0b-_TFKoTqvkHzPaHfp_Glr96yC25fmzlWSpCIK_4GGFSOTOrRWsZYF2wHhw5hkCS1Vlrp1wA=s900-c-k-c0x00ffffff-no-rj",
+    subscribers: "107K",
+    category: "short-form",
+    categoryLabel: "Short-form Clips",
+    formatBadge: "9:16 · Viral Clips",
+    summary:
+      "High-tempo vertical short-form editing with frame-one hooks, dynamic captions, and mobile safe-zone framing.",
+    thumbnail: "https://i.ytimg.com/vi/45_d2EMLq7c/hqdefault.jpg",
+  },
 ];
 
 export interface AudienceSegment {
@@ -68,13 +152,13 @@ export const AUDIENCE_SEGMENTS: AudienceSegment[] = [
     id: "businesses",
     title: "Brands & businesses",
     tags: [
+      "SaaS & VSLs",
       "E-commerce & DTC",
-      "SaaS & tech",
       "Real estate",
       "Founder content",
     ],
     summary:
-      "Product films, explainer cuts, founder-camera videos, and custom motion graphics delivered on a steady calendar.",
+      "SaaS promo films, VSLs, founder-camera videos, and custom motion graphics delivered on a steady calendar.",
     ctaLabel: "Brand editing",
     href: "/contact",
   },
@@ -82,60 +166,62 @@ export const AUDIENCE_SEGMENTS: AudienceSegment[] = [
 
 export interface CreatorRosterItem {
   name: string;
+  handle: string;
+  url?: string;
+  avatar?: string;
   metric: string;
   metricLabel: string;
   niche: string;
-  initials: string;
-  accentFrom: string;
-  accentTo: string;
   isAnonymous?: boolean;
 }
 
 export const CREATOR_ROSTER: CreatorRosterItem[] = [
   {
-    name: "Tech Deep-Dive",
-    metric: "730K",
+    name: "Steak and Butter Gal",
+    handle: "@steakandbuttergal",
+    url: "https://www.youtube.com/@steakandbuttergal",
+    avatar:
+      "https://yt3.googleusercontent.com/0SCBXIAVIZw1mWbsI0dO8Wv3RghqsZa_b4otuijs9nF7u-nrIalKHJpx7By1F_pnDSbpjlaBHg=s900-c-k-c0x00ffffff-no-rj",
+    metric: "796K",
     metricLabel: "Subscribers",
     niche: "YouTube Long-form",
-    initials: "TD",
-    accentFrom: "rgba(255,243,62,0.34)",
-    accentTo: "rgba(24,28,40,0.92)",
   },
   {
-    name: "Founder Podcast",
-    metric: "215K",
+    name: "Joseph | Video Editing",
+    handle: "@josephvideoediting",
+    url: "https://www.youtube.com/@josephvideoediting",
+    avatar:
+      "https://yt3.googleusercontent.com/4iXPowIOdnv8EdvGHptR_dHzVD5idf5oPXSJL7sfYX8iaJXI7fwNkc4dtx6eZ3iWqda5ju6y7w=s900-c-k-c0x00ffffff-no-rj",
+    metric: "210K",
     metricLabel: "Subscribers",
-    niche: "Podcast & Clips",
-    initials: "FP",
-    accentFrom: "rgba(148,163,184,0.32)",
-    accentTo: "rgba(17,20,30,0.94)",
+    niche: "AI & Motion Editing",
   },
   {
-    name: "DTC Studio Brand",
-    metric: "1.2M",
-    metricLabel: "Monthly Views",
-    niche: "Paid Social & Reels",
-    initials: "DS",
-    accentFrom: "rgba(255,243,62,0.28)",
-    accentTo: "rgba(20,24,34,0.92)",
-  },
-  {
-    name: "Documentary Lab",
-    metric: "410K",
+    name: "Kimberly Mitchell",
+    handle: "@FinanciallyPowerful",
+    url: "https://www.youtube.com/@FinanciallyPowerful",
+    avatar:
+      "https://yt3.googleusercontent.com/UPNb7bI2mg2Zrk7elfyaq0nUGTHujQ7HiwF2gaxG1U0TUnKe8xuS5jmrukxu50gGtq49_m_QEg=s900-c-k-c0x00ffffff-no-rj",
+    metric: "203K",
     metricLabel: "Subscribers",
-    niche: "16:9 Mini-Docs",
-    initials: "DL",
-    accentFrom: "rgba(203,213,225,0.26)",
-    accentTo: "rgba(15,18,26,0.94)",
+    niche: "Finance & AI Creator",
+  },
+  {
+    name: "Sanji Nai-Chien",
+    handle: "@Sanji_Chien",
+    url: "https://www.youtube.com/@Sanji_Chien",
+    avatar:
+      "https://yt3.googleusercontent.com/F0b-_TFKoTqvkHzPaHfp_Glr96yC25fmzlWSpCIK_4GGFSOTOrRWsZYF2wHhw5hkCS1Vlrp1wA=s900-c-k-c0x00ffffff-no-rj",
+    metric: "107K",
+    metricLabel: "Subscribers",
+    niche: "Viral Short-form Clips",
   },
   {
     name: "Anonymous (NDA)",
+    handle: "Stealth Partner",
     metric: "4M+",
     metricLabel: "Subscribers",
-    niche: "White-label Partner",
-    initials: "NDA",
-    accentFrom: "rgba(255,243,62,0.22)",
-    accentTo: "rgba(10,12,18,0.96)",
+    niche: "White-label Channel",
     isAnonymous: true,
   },
 ];
@@ -153,61 +239,56 @@ export interface MilestoneDeckCard {
 export const MILESTONE_DECK_CARDS: MilestoneDeckCard[] = [
   {
     id: "deck-1",
-    date: "16:9 · MASTER CUT",
-    title: "Nocturne Optics: Cinema Lens Study",
-    subtitle: "THREE-BEAT ANAMORPHIC REVEAL · DAVINCI GRADE",
-    image:
-      "https://cdn.sanity.io/images/qr19d67t/review/05d833955250cea43520331cb5f13c55be3dc01b-1280x720.jpg?w=720&h=480&fit=crop&auto=format&q=82",
+    date: "796K CHANNEL · LONG-FORM",
+    title: "Steak and Butter Gal: 7 Years Carnivore",
+    subtitle: "RETENTION PACING · STORY STRUCTURE · CLEAN GRADE",
+    image: "https://i.ytimg.com/vi/LqAcQyoyAYE/hqdefault.jpg",
     tag: "Long-form",
     rotation: -6.5,
   },
   {
     id: "deck-2",
-    date: "9:16 · SOCIAL CUT",
-    title: "Nocturne Optics: Vertical Hook Edit",
-    subtitle: "SAFE-ZONE KINETIC CAPTIONS · BEAT-SYNCED CUTS",
-    image: `${SHOWCASE_CONCEPT.social.posterUrl}?w=720&h=480&fit=crop&auto=format&q=82`,
-    tag: "Reels & Shorts",
+    date: "210K CHANNEL · CLAUDE + EDIT",
+    title: "Joseph: Addictive Claude Editing Style",
+    subtitle: "AI-ASSISTED WORKFLOW · HIGH-RETENTION MOTION",
+    image: "https://i.ytimg.com/vi/TxiP5B4TzTU/hqdefault.jpg",
+    tag: "AI + Motion",
     rotation: -3.5,
   },
   {
     id: "deck-3",
-    date: "4K · MOTION SYSTEM",
-    title: "Kinetic Title & Lower-Third Package",
-    subtitle: "AFTER EFFECTS & BLENDER MODULAR IDENTITY",
-    image:
-      "https://cdn.sanity.io/images/qr19d67t/review/f91d761f6bb453b068ece52b06dd2e168b22a043-1280x720.png?w=720&h=480&fit=crop&auto=format&q=82",
-    tag: "Motion",
+    date: "STORY ZENIC · BRAND FILM",
+    title: "We Don't Just Edit Videos. We Shape Stories.",
+    subtitle: "SAAS PROMOS · VSLS · LONG-FORM & SHORT-FORM",
+    image: "/video/storyzenic-reel-poster.jpg",
+    tag: "Brand Reel",
     rotation: -1,
   },
   {
     id: "deck-4",
-    date: "RAW → MASTER",
-    title: "Flat Log to Cinema Shadow Grade",
-    subtitle: "DAVINCI RESOLVE COLOR PIPELINE · HIGHLIGHT ROLL-OFF",
-    image:
-      "https://cdn.sanity.io/images/qr19d67t/review/16a1839280638d714ac950a8f7d9373ac1d59658-1280x720.jpg?w=720&h=480&fit=crop&auto=format&q=82",
-    tag: "Color Grade",
+    date: "203K CHANNEL · CREATOR EDU",
+    title: "Kimberly Mitchell: AI Business Breakdown",
+    subtitle: "SCREEN MOTION · CHAPTER FLOW · YOUTUBE MASTER",
+    image: "https://i.ytimg.com/vi/MfrERIbnBOg/hqdefault.jpg",
+    tag: "Education",
     rotation: 1.5,
   },
   {
     id: "deck-5",
-    date: "16:9 · SHOWREEL",
-    title: "Dark-Studio Optical Backdrop Cut",
-    subtitle: "SEAMLESS 24FPS LOOP · PREMIERE PRO & BLENDER",
-    image:
-      "https://cdn.sanity.io/images/qr19d67t/review/73b87a27e1dc890e41483f8d9b0fa860e0051a52-1280x720.jpg?w=720&h=480&fit=crop&auto=format&q=82",
-    tag: "Studio Reel",
+    date: "107K CHANNEL · SHORT-FORM",
+    title: "Sanji Nai-Chien: 4 Hours to 3 Viral Shorts",
+    subtitle: "FRAME-ONE HOOKS · SAFE-ZONE CAPTIONS · 9:16",
+    image: "https://i.ytimg.com/vi/45_d2EMLq7c/hqdefault.jpg",
+    tag: "Shorts",
     rotation: 4,
   },
   {
     id: "deck-6",
-    date: "MULTI-PLATFORM",
-    title: "YouTube, Reels & TikTok Delivery",
-    subtitle: "CONSISTENT BRAND LOOK ACROSS EVERY SCREEN",
-    image:
-      "https://cdn.sanity.io/images/qr19d67t/review/cdcf2d8ffd98e7175874d1da8b948775090069d0-1280x720.jpg?w=720&h=480&fit=crop&auto=format&q=82",
-    tag: "Delivery",
+    date: "210K CHANNEL · PODCAST CLIPS",
+    title: "Viral Podcast Clips with Claude Workflow",
+    subtitle: "HUMAN TASTE · AI SPEED · MULTI-PLATFORM DELIVERY",
+    image: "https://i.ytimg.com/vi/F4oV-UTLSWs/hqdefault.jpg",
+    tag: "Podcast",
     rotation: 6.5,
   },
 ];

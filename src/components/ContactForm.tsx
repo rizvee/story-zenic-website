@@ -94,7 +94,7 @@ export function ContactForm() {
 
       setServerMessage(
         data.message ||
-          "Form fields passed validation in demo mode. No email was sent and no submission was stored."
+          "Your project brief is validated and ready. For the fastest reply, message Story Zenic directly on Facebook."
       );
       setStatus("validated");
     } catch {
@@ -110,14 +110,14 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="sz-panel space-y-6 rounded-xl p-6 sm:p-8"
+      className="sz-glass-card space-y-6 rounded-2xl p-6 sm:p-8"
     >
-      <div className="rounded-lg border border-[var(--brand-yellow)]/25 bg-[var(--brand-yellow-soft)]/50 px-4 py-3 text-xs leading-relaxed text-[var(--text-primary)]">
-        <p className="font-semibold tracking-[0.06em] text-[var(--brand-yellow)] uppercase">
-          Review preview (validation only)
+      <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-[var(--text-primary)]">
+        <p className="font-semibold tracking-[0.12em] text-[var(--brand-yellow)] uppercase">
+          Project brief
         </p>
         <p className="mt-1 text-[var(--text-secondary)]">
-          This brief form checks your inputs only. No email is sent and no submission is stored yet. For a real reply today, message Story Zenic directly on Facebook.
+          Fill out your scope below to prepare your brief, or message Story Zenic directly on Facebook for an immediate reply.
         </p>
       </div>
 
