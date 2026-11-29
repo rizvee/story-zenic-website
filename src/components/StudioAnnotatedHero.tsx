@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
@@ -18,7 +18,8 @@ interface StudioAnnotatedHeroProps {
   project: ProjectSummary | null;
 }
 
-export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
+export function StudioAnnotatedHero({ project: _project }: StudioAnnotatedHeroProps) {
+  void _project;
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -94,7 +95,7 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
     <section
       ref={sectionRef}
       aria-label="Story Zenic"
-      className="relative isolate flex min-h-[620px] flex-col justify-between overflow-hidden bg-[#050506] pt-16 sm:min-h-[700px] lg:min-h-[820px]"
+      className="relative isolate flex min-h-[600px] flex-col justify-between overflow-hidden bg-[#050506] pt-16 sm:min-h-[680px] lg:min-h-[760px]"
     >
       {/* 100% FULL-BLEED CINEMA BACKDROP (unobstructed edge-to-edge) */}
       <div
@@ -224,77 +225,23 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
         </m.div>
       </div>
 
-      {/* FLOATING NLE TIMELINE HUD BAR (visual studio strip above tool marquee) */}
+      {/* Minimal scroll cue anchored cleanly above the tool marquee */}
       <m.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.3, ease: STUDIO_EASE }}
-        className="relative z-20 mx-auto w-full max-w-5xl px-4 pb-7 sm:px-6 sm:pb-10 lg:px-8"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.35, ease: STUDIO_EASE }}
+        className="relative z-20 mx-auto flex items-center justify-center pb-8"
       >
-        <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.10] bg-[#080A10]/72 px-4 py-3 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-5">
-          {/* Left: Timecode & Active Sequence */}
-          <div className="flex items-center justify-between gap-3 sm:justify-start">
-            <div className="flex items-center gap-2.5">
-              <span className="rounded bg-[var(--brand-yellow)]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--brand-yellow)]">
-                00:00:12:04
-              </span>
-              <span className="truncate text-xs font-medium text-white/75">
-                {project?.title ?? "Nocturne Optics: Master Cut"}
-              </span>
-            </div>
-            <span className="font-mono text-[10px] tracking-[0.14em] text-white/40 uppercase sm:hidden">
-              16:9 · 9:16
-            </span>
-          </div>
-
-          {/* Center: Visual NLE Multi-Track Timeline Strip (Desktop/Tablet) */}
-          <div
+        <a
+          href="#selected-work"
+          className="group inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-[var(--brand-yellow)]"
+        >
+          <span>Scroll to explore</span>
+          <ArrowDown
+            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
             aria-hidden="true"
-            className="relative hidden h-9 flex-1 items-center overflow-hidden rounded-lg border border-white/[0.06] bg-[#050609]/85 px-2.5 md:flex"
-          >
-            <div className="flex w-full flex-col gap-1">
-              <div className="flex items-center gap-1.5">
-                <span className="w-5 font-mono text-[9px] text-white/35">V2</span>
-                <div className="flex flex-1 items-center gap-1">
-                  <span className="h-1.5 w-[18%] rounded-sm bg-[var(--brand-yellow)]/70" />
-                  <span className="h-1.5 w-[12%] rounded-sm bg-transparent" />
-                  <span className="h-1.5 w-[28%] rounded-sm bg-[var(--brand-yellow)]/55" />
-                  <span className="h-1.5 w-[22%] rounded-sm bg-[var(--brand-yellow)]/35" />
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-5 font-mono text-[9px] text-white/35">V1</span>
-                <div className="flex flex-1 items-center gap-1">
-                  <span className="h-1.5 w-[32%] rounded-sm bg-white/30" />
-                  <span className="h-1.5 w-[24%] rounded-sm bg-white/22" />
-                  <span className="h-1.5 w-[38%] rounded-sm bg-white/28" />
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-5 font-mono text-[9px] text-white/35">A1</span>
-                <div className="flex flex-1 items-center gap-1">
-                  <span className="h-1 w-full rounded-sm bg-emerald-400/35" />
-                </div>
-              </div>
-            </div>
-
-            <m.div
-              initial={{ left: "16%" }}
-              animate={{ left: ["16%", "84%", "16%"] }}
-              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-              className="pointer-events-none absolute inset-y-0 w-px bg-[var(--brand-yellow)] shadow-[0_0_8px_rgba(255,243,62,0.85)]"
-            >
-              <span className="absolute top-0 -left-[3px] h-1.5 w-[7px] rounded-b-sm bg-[var(--brand-yellow)]" />
-            </m.div>
-          </div>
-
-          {/* Right: Format Specs */}
-          <div className="hidden items-center gap-2 sm:flex">
-            <span className="font-mono text-[10px] tracking-[0.14em] text-white/50 uppercase">
-              16:9 · 9:16 · 4K
-            </span>
-          </div>
-        </div>
+          />
+        </a>
       </m.div>
     </section>
   );
