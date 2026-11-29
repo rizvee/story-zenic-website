@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, MessageSquare, Phone, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -114,7 +114,7 @@ export function SiteHeader() {
               href={HEADER_CTA_HREF}
               className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-3 py-2 text-[11px] font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:border-[var(--brand-yellow)] hover:text-[var(--brand-yellow)] sm:px-4 sm:text-xs"
             >
-              <MessageSquare className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[var(--brand-yellow)]" aria-hidden="true" />
               <span>{HEADER_CTA_LABEL}</span>
             </Link>
           )}

@@ -83,3 +83,28 @@ h3,
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes sz-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sz-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sz-marquee 34s linear infinite;
+}
+
+.sz-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sz-marquee-track {
+    animation: none;
+  }
+}

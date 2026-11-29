@@ -17,4 +17,4 @@ export const CALL_NOW_HREF = BRAND_PHONE_E164
   ? `tel:${BRAND_PHONE_E164}`
   : "/contact";
 export const HEADER_CTA_HREF = CALL_NOW_HREF;
-export const HEADER_CTA_LABEL = BRAND_PHONE_E164 ? "Call now" : "Contact";
+export const HEADER_CTA_LABEL = "Get a call";

@@ -20,11 +20,10 @@ import type {
 } from "./types";
 
 /**
- * Review-only fallback is strictly disabled in Vercel Production so demo content
- * can never be silently injected into an approved production deployment.
+ * Enables labeled Studio Concept showcase fallback until real client projects
+ * are published in Sanity. Set NEXT_PUBLIC_DISABLE_REVIEW_FALLBACK=true to disable.
  */
 export const ALLOW_REVIEW_SHOWCASE_FALLBACK =
-  process.env.VERCEL_ENV !== "production" &&
   process.env.NEXT_PUBLIC_DISABLE_REVIEW_FALLBACK !== "true";
 
 async function fetchFresh<T>(
