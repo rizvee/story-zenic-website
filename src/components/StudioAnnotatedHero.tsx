@@ -25,38 +25,83 @@ interface StudioAnnotatedHeroProps {
   project: ProjectSummary | null;
 }
 
-const WORKFLOW_MARKS = [
-  { name: "Claude", file: "claude", position: "left-[7%] top-[46%]" },
-  { name: "ChatGPT", file: "chatgpt", position: "left-[18%] top-[65%]" },
-  { name: "Gemini", file: "gemini", position: "left-[22%] top-[65%]" },
-  { name: "Grok", file: "grok", position: "left-[33%] top-[83%]" },
-  { name: "Adobe Premiere Pro", file: "premiere", position: "left-[93%] top-[46%]" },
-  { name: "Adobe After Effects", file: "aftereffects", position: "left-[80%] top-[65%]" },
-  { name: "Blender", file: "blender", position: "left-[67%] top-[83%]" },
-] as const;
+interface HeroMarkItem {
+  name: string;
+  file: string;
+}
 
-const PLATFORM_MARKS = [
-  { name: "Facebook", file: "facebook", position: "left-[5.5%] top-[74%]" },
-  { name: "Instagram", file: "instagram", position: "left-[12%] top-[83%]" },
-  { name: "YouTube", file: "youtube", position: "left-[88%] top-[83%]" },
-  { name: "TikTok", file: "tiktok", position: "left-[94.5%] top-[74%]" },
-] as const;
+const AI_STEP_1: HeroMarkItem[] = [
+  { name: "Claude", file: "claude" },
+  { name: "ChatGPT", file: "chatgpt" },
+];
 
-const HERO_MARKS = [...WORKFLOW_MARKS, ...PLATFORM_MARKS];
+const AI_STEP_2: HeroMarkItem[] = [
+  { name: "Gemini", file: "gemini" },
+  { name: "Grok", file: "grok" },
+];
 
-function HeroMark({ name, file }: (typeof HERO_MARKS)[number]) {
+const PLATFORM_DOCK: HeroMarkItem[] = [
+  { name: "YouTube", file: "youtube" },
+  { name: "Instagram", file: "instagram" },
+  { name: "TikTok", file: "tiktok" },
+  { name: "Facebook", file: "facebook" },
+];
+
+const SUITE_STEP_1: HeroMarkItem[] = [
+  { name: "Adobe Premiere Pro", file: "premiere" },
+  { name: "Adobe After Effects", file: "aftereffects" },
+];
+
+const SUITE_STEP_2: HeroMarkItem[] = [
+  { name: "DaVinci Resolve", file: "davinci" },
+  { name: "Final Cut Pro", file: "finalcut" },
+];
+
+const SUITE_STEP_3: HeroMarkItem[] = [
+  { name: "Blender", file: "blender" },
+];
+
+const MOBILE_WORKFLOW_MARKS: HeroMarkItem[] = [
+  ...SUITE_STEP_1,
+  ...SUITE_STEP_2,
+  ...SUITE_STEP_3,
+  ...AI_STEP_1,
+  ...AI_STEP_2,
+];
+
+function HeroMarkTile({ name, file }: HeroMarkItem) {
   return (
-    // Tiny original vector marks do not need runtime image optimization.
+    <span
+      title={name}
+      className="group inline-flex size-10 items-center justify-center rounded-xl border border-white/[0.11] bg-[#0B0E16]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_28px_rgba(0,0,0,0.55)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFF33E]/45 hover:bg-[#121622] lg:size-11"
+    >
+      {/* Tiny original vector marks do not need runtime image optimization. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/marks/${file}.svg`}
+        alt={name}
+        width={22}
+        height={22}
+        decoding="async"
+        draggable={false}
+        className="size-[19px] shrink-0 object-contain opacity-80 invert transition-opacity duration-200 group-hover:opacity-100 lg:size-[21px]"
+      />
+    </span>
+  );
+}
+
+function HeroMarkMobile({ name, file }: HeroMarkItem) {
+  return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`/marks/${file}.svg`}
       alt={name}
       title={name}
-      width={32}
-      height={32}
+      width={20}
+      height={20}
       decoding="async"
       draggable={false}
-      className="size-[18px] shrink-0 object-contain opacity-70 invert md:size-7 lg:size-8"
+      className="size-[18px] shrink-0 object-contain opacity-75 invert"
     />
   );
 }
@@ -227,63 +272,70 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
             className="h-full w-full"
           >
             <defs>
-              <linearGradient id="sz-hero-face-l" x1="1" y1="1" x2="0" y2="0">
-                <stop offset="0%" stopColor="#1A1E28" />
-                <stop offset="42%" stopColor="#10131A" />
-                <stop offset="85%" stopColor="#080A0E" />
+              <linearGradient id="sz-hero-face-l" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1B202C" />
+                <stop offset="45%" stopColor="#11151E" />
+                <stop offset="82%" stopColor="#090B10" />
                 <stop offset="100%" stopColor="#050506" />
               </linearGradient>
-              <linearGradient id="sz-hero-face-r" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stopColor="#1A1E28" />
-                <stop offset="42%" stopColor="#10131A" />
-                <stop offset="85%" stopColor="#080A0E" />
+              <linearGradient id="sz-hero-face-r" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#1B202C" />
+                <stop offset="45%" stopColor="#11151E" />
+                <stop offset="82%" stopColor="#090B10" />
                 <stop offset="100%" stopColor="#050506" />
               </linearGradient>
               <linearGradient id="sz-hero-bevel-l" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0%" stopColor="#2B313E" />
-                <stop offset="100%" stopColor="#12161E" />
+                <stop offset="0%" stopColor="#353D4F" />
+                <stop offset="60%" stopColor="#1C222E" />
+                <stop offset="100%" stopColor="#0F131B" />
               </linearGradient>
               <linearGradient id="sz-hero-bevel-r" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#2B313E" />
-                <stop offset="100%" stopColor="#12161E" />
+                <stop offset="0%" stopColor="#353D4F" />
+                <stop offset="60%" stopColor="#1C222E" />
+                <stop offset="100%" stopColor="#0F131B" />
               </linearGradient>
               <linearGradient id="sz-hero-rim-l" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
-                <stop offset="56%" stopColor="rgba(255,255,255,0.28)" />
-                <stop offset="80%" stopColor="rgba(255,243,62,0.52)" />
+                <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
+                <stop offset="52%" stopColor="rgba(255,255,255,0.30)" />
+                <stop offset="78%" stopColor="rgba(255,243,62,0.58)" />
                 <stop offset="100%" stopColor="rgba(255,243,62,0)" />
               </linearGradient>
               <linearGradient id="sz-hero-rim-r" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
-                <stop offset="56%" stopColor="rgba(255,255,255,0.28)" />
-                <stop offset="80%" stopColor="rgba(255,243,62,0.52)" />
+                <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
+                <stop offset="52%" stopColor="rgba(255,255,255,0.30)" />
+                <stop offset="78%" stopColor="rgba(255,243,62,0.58)" />
                 <stop offset="100%" stopColor="rgba(255,243,62,0)" />
               </linearGradient>
+              <pattern id="sz-hero-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.035)" strokeWidth="1" />
+              </pattern>
             </defs>
 
             {/* Left 3-step matte graphite monolith */}
             <path d="M 0 320 H 200 V 485 H 395 V 645 H 585 V 820 H 0 Z" fill="url(#sz-hero-face-l)" />
-            <path d="M 0 320 H 200 L 192 331 H 0 Z" fill="url(#sz-hero-bevel-l)" />
-            <path d="M 200 485 H 395 L 387 496 H 192 Z" fill="url(#sz-hero-bevel-l)" />
-            <path d="M 395 645 H 585 L 577 656 H 387 Z" fill="url(#sz-hero-bevel-l)" />
+            <path d="M 0 320 H 200 V 485 H 395 V 645 H 585 V 820 H 0 Z" fill="url(#sz-hero-grid)" />
+            <path d="M 0 320 H 200 L 192 330 H 0 Z" fill="url(#sz-hero-bevel-l)" />
+            <path d="M 200 485 H 395 L 387 495 H 192 Z" fill="url(#sz-hero-bevel-l)" />
+            <path d="M 395 645 H 585 L 577 655 H 387 Z" fill="url(#sz-hero-bevel-l)" />
             <path
               d="M 0 320 H 200 V 485 H 395 V 645 H 585 V 820"
               fill="none"
               stroke="url(#sz-hero-rim-l)"
-              strokeWidth="1.35"
+              strokeWidth="1.4"
               vectorEffect="non-scaling-stroke"
             />
 
             {/* Right 3-step matte graphite monolith */}
             <path d="M 1440 320 H 1240 V 485 H 1045 V 645 H 855 V 820 H 1440 Z" fill="url(#sz-hero-face-r)" />
-            <path d="M 1440 320 H 1240 L 1248 331 H 1440 Z" fill="url(#sz-hero-bevel-r)" />
-            <path d="M 1240 485 H 1045 L 1053 496 H 1248 Z" fill="url(#sz-hero-bevel-r)" />
-            <path d="M 1045 645 H 855 L 863 656 H 1053 Z" fill="url(#sz-hero-bevel-r)" />
+            <path d="M 1440 320 H 1240 V 485 H 1045 V 645 H 855 V 820 H 1440 Z" fill="url(#sz-hero-grid)" />
+            <path d="M 1440 320 H 1240 L 1248 330 H 1440 Z" fill="url(#sz-hero-bevel-r)" />
+            <path d="M 1240 485 H 1045 L 1053 495 H 1248 Z" fill="url(#sz-hero-bevel-r)" />
+            <path d="M 1045 645 H 855 L 863 655 H 1053 Z" fill="url(#sz-hero-bevel-r)" />
             <path
               d="M 1440 320 H 1240 V 485 H 1045 V 645 H 855 V 820"
               fill="none"
               stroke="url(#sz-hero-rim-r)"
-              strokeWidth="1.35"
+              strokeWidth="1.4"
               vectorEffect="non-scaling-stroke"
             />
           </svg>
@@ -300,19 +352,80 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
           }}
         />
 
+        {/* Structured obsidian-glass icon tiles aligned cleanly inside the 3-step wings */}
         <div
           role="group"
           aria-label="Workflow tools and publishing platforms"
           className="pointer-events-none absolute inset-0 z-[15] hidden md:block"
         >
-          {HERO_MARKS.map((mark) => (
-            <span
-              key={mark.file}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 ${mark.position}`}
-            >
-              <HeroMark {...mark} />
+          {/* Left Step 1: AI Prep */}
+          <div className="pointer-events-auto absolute left-[6.9%] top-[49.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
+              AI Assist
             </span>
-          ))}
+            <div className="flex items-center gap-2">
+              {AI_STEP_1.map((mark) => (
+                <HeroMarkTile key={mark.file} {...mark} />
+              ))}
+            </div>
+          </div>
+
+          {/* Left Step 2: AI Research */}
+          <div className="pointer-events-auto absolute left-[20.6%] top-[69.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+            <div className="flex items-center gap-2">
+              {AI_STEP_2.map((mark) => (
+                <HeroMarkTile key={mark.file} {...mark} />
+              ))}
+            </div>
+          </div>
+
+          {/* Left Step 3: Delivery Platforms Dock */}
+          <div className="pointer-events-auto absolute left-[19.8%] top-[86.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
+              Delivery
+            </span>
+            <div className="flex items-center gap-2">
+              {PLATFORM_DOCK.map((mark) => (
+                <HeroMarkTile key={mark.file} {...mark} />
+              ))}
+            </div>
+          </div>
+
+          {/* Right Step 1: Adobe Edit & Motion */}
+          <div className="pointer-events-auto absolute left-[93.1%] top-[49.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
+              Edit &amp; Motion
+            </span>
+            <div className="flex items-center gap-2">
+              {SUITE_STEP_1.map((mark) => (
+                <HeroMarkTile key={mark.file} {...mark} />
+              ))}
+            </div>
+          </div>
+
+          {/* Right Step 2: DaVinci Resolve & Final Cut Pro */}
+          <div className="pointer-events-auto absolute left-[79.4%] top-[69.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+            <div className="flex items-center gap-2">
+              {SUITE_STEP_2.map((mark) => (
+                <HeroMarkTile key={mark.file} {...mark} />
+              ))}
+            </div>
+          </div>
+
+          {/* Right Step 3: 3D & Finish */}
+          <div className="pointer-events-auto absolute left-[80.2%] top-[86.5%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2">
+            <span className="text-[9px] font-semibold tracking-[0.22em] text-white/38 uppercase">
+              3D &amp; Master
+            </span>
+            <div className="flex items-center gap-2">
+              {SUITE_STEP_3.map((mark) => (
+                <HeroMarkTile key={mark.file} {...mark} />
+              ))}
+              <span className="inline-flex h-10 items-center rounded-xl border border-white/[0.11] bg-[#0B0E16]/85 px-3 text-[11px] font-semibold tracking-[0.14em] text-white/75 uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-sm lg:h-11">
+                16:9 · 9:16
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* CENTERED HERO COPY & SINGLE DOMINANT WHITE CTA (z-20) */}
@@ -365,9 +478,11 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
           aria-label="Workflow tools and publishing platforms"
           className="relative z-20 mt-auto flex flex-col gap-3 bg-gradient-to-b from-[#050506]/70 via-[#050506]/95 to-[#050506] px-5 py-5 md:hidden"
         >
-          {[WORKFLOW_MARKS, PLATFORM_MARKS].map((marks) => (
-            <div key={marks[0].file} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-              {marks.map((mark) => <HeroMark key={mark.file} {...mark} />)}
+          {[MOBILE_WORKFLOW_MARKS, PLATFORM_DOCK].map((marks) => (
+            <div key={marks[0].file} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5">
+              {marks.map((mark) => (
+                <HeroMarkMobile key={mark.file} {...mark} />
+              ))}
             </div>
           ))}
         </div>

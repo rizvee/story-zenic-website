@@ -47,7 +47,9 @@ const PROCESS_STEPS = [
 
 const CRAFT_TOOLS = [
   { name: "Premiere Pro", file: "premiere", role: "Timeline pacing & audio mix" },
-  { name: "After Effects", file: "aftereffects", role: "Kinetic titles & compositing" },
+  { name: "After Effects", file: "aftereffects", role: "Motion titles & compositing" },
+  { name: "DaVinci Resolve", file: "davinci", role: "Color grading & finishing" },
+  { name: "Final Cut Pro", file: "finalcut", role: "Fast turnaround editorial cuts" },
   { name: "Blender", file: "blender", role: "3D motion accents & lighting" },
 ];
 
