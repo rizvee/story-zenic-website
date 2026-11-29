@@ -114,7 +114,7 @@ export function ContactForm() {
     >
       <div className="rounded-lg border border-[var(--brand-yellow)]/25 bg-[var(--brand-yellow-soft)]/50 px-4 py-3 text-xs leading-relaxed text-[var(--text-primary)]">
         <p className="font-semibold tracking-[0.06em] text-[var(--brand-yellow)] uppercase">
-          Review preview — validation only
+          Review preview (validation only)
         </p>
         <p className="mt-1 text-[var(--text-secondary)]">
           This brief form checks your inputs only. No email is sent and no submission is stored yet. For a real reply today, message Story Zenic directly on Facebook.

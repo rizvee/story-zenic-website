@@ -25,7 +25,7 @@ const PHASES = [
     provide:
       "Any brand assets, fonts or key talking-point notes that should guide story hierarchy.",
     receive:
-      "A structured assembly establishing hook, narrative flow, rhythm and motion direction.",
+      "A structured first assembly setting the opening hook, story flow, rhythm and motion direction.",
   },
   {
     step: "03",

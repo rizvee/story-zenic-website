@@ -29,17 +29,17 @@ const WORKFLOW_MARKS = [
   { name: "Claude", file: "claude", position: "left-[7%] top-[46%]" },
   { name: "ChatGPT", file: "chatgpt", position: "left-[18%] top-[65%]" },
   { name: "Gemini", file: "gemini", position: "left-[22%] top-[65%]" },
-  { name: "Grok", file: "grok", position: "left-[33%] top-[84%]" },
+  { name: "Grok", file: "grok", position: "left-[33%] top-[83%]" },
   { name: "Adobe Premiere Pro", file: "premiere", position: "left-[93%] top-[46%]" },
   { name: "Adobe After Effects", file: "aftereffects", position: "left-[80%] top-[65%]" },
-  { name: "Blender", file: "blender", position: "left-[67%] top-[84%]" },
+  { name: "Blender", file: "blender", position: "left-[67%] top-[83%]" },
 ] as const;
 
 const PLATFORM_MARKS = [
-  { name: "Facebook", file: "facebook", position: "left-[5.5%] top-[75%]" },
-  { name: "Instagram", file: "instagram", position: "left-[12%] top-[84%]" },
-  { name: "YouTube", file: "youtube", position: "left-[88%] top-[84%]" },
-  { name: "TikTok", file: "tiktok", position: "left-[94.5%] top-[75%]" },
+  { name: "Facebook", file: "facebook", position: "left-[5.5%] top-[74%]" },
+  { name: "Instagram", file: "instagram", position: "left-[12%] top-[83%]" },
+  { name: "YouTube", file: "youtube", position: "left-[88%] top-[83%]" },
+  { name: "TikTok", file: "tiktok", position: "left-[94.5%] top-[74%]" },
 ] as const;
 
 const HERO_MARKS = [...WORKFLOW_MARKS, ...PLATFORM_MARKS];
@@ -148,12 +148,12 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
       <section
         ref={sectionRef}
         aria-label="Story Zenic"
-        className="relative isolate flex min-h-[640px] flex-col justify-between overflow-hidden border-b border-[var(--border-subtle)] bg-[#020305] pt-16 sm:min-h-[680px] md:min-h-[760px] lg:min-h-[820px]"
+        className="relative isolate flex min-h-[640px] flex-col justify-between overflow-hidden bg-[#050506] pt-16 sm:min-h-[680px] md:min-h-[760px] lg:min-h-[820px]"
       >
-        {/* SHARED FULL-BLEED CINEMATIC BACKDROP (flows seamlessly behind homepage header & stepped V) */}
+        {/* Full-bleed backdrop behind header and stepped frame */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#020305]"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#050506]"
         >
           {/* Poster-first responsive still: server-rendered at first paint */}
           <picture>
@@ -193,27 +193,33 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
             />
           )}
 
-          {/* Concentrated charcoal scrim behind header & centered copy for crisp legibility */}
+          {/* Subtle dark scrim for text contrast and bottom dissolve */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(2,3,5,0.82) 0%, rgba(2,3,5,0.58) 28%, rgba(2,3,5,0.22) 60%, rgba(2,3,5,0.68) 100%)",
+                "linear-gradient(180deg, rgba(5,5,6,0.84) 0%, rgba(5,5,6,0.56) 28%, rgba(5,5,6,0.22) 58%, rgba(5,5,6,0.78) 88%, #050506 100%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 68% 46% at 50% 34%, rgba(2,3,5,0.66) 0%, rgba(2,3,5,0.12) 72%, transparent 100%)",
+                "radial-gradient(ellipse 68% 46% at 50% 34%, rgba(5,5,6,0.66) 0%, rgba(5,5,6,0.12) 72%, transparent 100%)",
             }}
           />
         </div>
 
-        {/* DESKTOP SCULPTED MATTE-GRAPHITE STEPPED V SOLIDS + 6 ETCHED WORKFLOW TOOL FACES (z-10 ABOVE VIDEO) */}
+        {/* Desktop stepped graphite geometry with soft bottom fade into page canvas */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden md:block"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.55) 84%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.55) 84%, transparent 100%)",
+          }}
         >
           <svg
             viewBox="0 0 1440 820"
@@ -225,13 +231,13 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
                 <stop offset="0%" stopColor="#1A1E28" />
                 <stop offset="42%" stopColor="#10131A" />
                 <stop offset="85%" stopColor="#080A0E" />
-                <stop offset="100%" stopColor="#040507" />
+                <stop offset="100%" stopColor="#050506" />
               </linearGradient>
               <linearGradient id="sz-hero-face-r" x1="0" y1="1" x2="1" y2="0">
                 <stop offset="0%" stopColor="#1A1E28" />
                 <stop offset="42%" stopColor="#10131A" />
                 <stop offset="85%" stopColor="#080A0E" />
-                <stop offset="100%" stopColor="#040507" />
+                <stop offset="100%" stopColor="#050506" />
               </linearGradient>
               <linearGradient id="sz-hero-bevel-l" x1="1" y1="0" x2="0" y2="0">
                 <stop offset="0%" stopColor="#2B313E" />
@@ -244,14 +250,14 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
               <linearGradient id="sz-hero-rim-l" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
                 <stop offset="56%" stopColor="rgba(255,255,255,0.28)" />
-                <stop offset="84%" stopColor="rgba(255,243,62,0.62)" />
-                <stop offset="100%" stopColor="rgba(255,243,62,0.18)" />
+                <stop offset="80%" stopColor="rgba(255,243,62,0.52)" />
+                <stop offset="100%" stopColor="rgba(255,243,62,0)" />
               </linearGradient>
               <linearGradient id="sz-hero-rim-r" x1="1" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
                 <stop offset="56%" stopColor="rgba(255,255,255,0.28)" />
-                <stop offset="84%" stopColor="rgba(255,243,62,0.62)" />
-                <stop offset="100%" stopColor="rgba(255,243,62,0.18)" />
+                <stop offset="80%" stopColor="rgba(255,243,62,0.52)" />
+                <stop offset="100%" stopColor="rgba(255,243,62,0)" />
               </linearGradient>
             </defs>
 
@@ -284,10 +290,20 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
 
         </div>
 
+        {/* Bottom atmospheric blend into page background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[12] hidden h-44 md:block"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(5,5,6,0) 0%, rgba(5,5,6,0.48) 52%, rgba(5,5,6,0.92) 86%, #050506 100%)",
+          }}
+        />
+
         <div
           role="group"
           aria-label="Workflow tools and publishing platforms"
-          className="pointer-events-none absolute inset-0 z-10 hidden md:block"
+          className="pointer-events-none absolute inset-0 z-[15] hidden md:block"
         >
           {HERO_MARKS.map((mark) => (
             <span
@@ -315,7 +331,7 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
                 ref={watchBtnRef}
                 type="button"
                 onClick={() => setModalOpen(true)}
-                aria-label={`Watch the cut${duration ? ` (${duration})` : ""} — ${project.title}`}
+                aria-label={`Watch the cut${duration ? ` (${duration})` : ""}: ${project.title}`}
                 className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#F5F6F8] px-7 py-3.5 text-sm font-semibold text-[#050608] shadow-[0_0_28px_rgba(255,255,255,0.18)] transition-colors hover:bg-white"
               >
                 <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
@@ -347,7 +363,7 @@ export function StudioAnnotatedHero({ project }: StudioAnnotatedHeroProps) {
         <div
           role="group"
           aria-label="Workflow tools and publishing platforms"
-          className="relative z-20 mt-auto flex flex-col gap-3 border-t border-white/10 bg-[#080A0F]/90 px-5 py-4 md:hidden"
+          className="relative z-20 mt-auto flex flex-col gap-3 bg-gradient-to-b from-[#050506]/70 via-[#050506]/95 to-[#050506] px-5 py-5 md:hidden"
         >
           {[WORKFLOW_MARKS, PLATFORM_MARKS].map((marks) => (
             <div key={marks[0].file} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

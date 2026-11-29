@@ -15,15 +15,15 @@ const FAQS = [
   },
   {
     q: "How should we send raw footage and brand assets?",
-    a: "Share Google Drive, Frame.io, Dropbox or WeTransfer links along with any brand fonts, logos and 1–2 reference edits you like. We organize project folders before cutting begins.",
+    a: "Share Google Drive, Frame.io, Dropbox or WeTransfer links along with any brand fonts, logos and 1 to 2 reference edits you like. We organize project folders before cutting begins.",
   },
   {
     q: "Can you deliver both 16:9 YouTube masters and 9:16 Reels/Shorts from the same shoot?",
-    a: "Yes — we don't just auto-crop widescreen footage. As shown in our Nocturne Optics study, we re-order hooks, re-frame subjects and place kinetic captions strictly inside vertical mobile safe zones.",
+    a: "Yes. We never just auto-crop widescreen footage. As shown in our Nocturne Optics study, we re-order hooks, re-frame subjects and place animated captions strictly inside vertical mobile safe zones.",
   },
   {
     q: "How is project pricing structured?",
-    a: "Every project or monthly cadence is scoped around actual deliverables — video count, runtime, motion graphics depth and thumbnail needs. Message us on Facebook or prepare a brief on the Contact page for a tailored scope.",
+    a: "Every project or monthly schedule is scoped around actual deliverables: video count, runtime, motion graphics depth and thumbnail needs. Message us on Facebook or send a brief on the Contact page for a quote.",
   },
 ];
 

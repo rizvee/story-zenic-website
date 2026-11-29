@@ -11,15 +11,15 @@ const AFTER_URL =
 const BREAKDOWN_PILLARS = [
   {
     label: "Color & Contrast",
-    detail: "Flat log camera footage sculpted into deep pitch-black shadows with controlled highlights.",
+    detail: "Flat log camera footage graded into deep black shadows with clean highlight roll-off.",
   },
   {
     label: "Typography & HUD",
-    detail: "Brand-matched lower-thirds and chapter cues locked cleanly inside mobile & desktop safe zones.",
+    detail: "Brand-matched lower-thirds and chapter cues placed inside mobile and desktop safe zones.",
   },
   {
     label: "Pacing & Retention",
-    detail: "Dead air removed, shot order tightened, and visual rhythm engineered for completion rate.",
+    detail: "Dead air cut out, shot order tightened, and timing paced to keep viewers watching.",
   },
 ];
 
@@ -37,7 +37,7 @@ export function BeforeAfterScrubber() {
             <div className="flex items-center gap-3">
               <span className="h-px w-6 bg-[var(--brand-yellow)]" aria-hidden="true" />
               <p className="text-xs font-semibold tracking-[0.2em] text-[var(--brand-yellow)] uppercase">
-                The craft difference · Studio Concept
+                Before &amp; After · Studio Concept
               </p>
             </div>
             <h2
@@ -48,7 +48,7 @@ export function BeforeAfterScrubber() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:col-span-5">
-            Drag the divider across our Nocturne Optics studio concept to inspect how color grade, framing discipline and kinetic typography elevate raw footage.
+            Drag the divider across our Nocturne Optics studio concept to compare flat camera footage with the graded, titled final cut.
           </p>
         </div>
 

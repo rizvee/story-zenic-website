@@ -22,14 +22,14 @@ export default async function ServicesPage() {
       title: "Long-form Editing",
       formats: "YouTube · Podcasts · Documentaries",
       description:
-        "Structured around narrative arc, intentional pacing, clean audio balance and cohesive visual flow from opening frame to final export.",
+        "Built around clear story structure, tight pacing, clean audio balance and steady visual flow from opening frame to final export.",
       deliverables: [
         "16:9 widescreen master cut",
         "Chapter structure, lower-thirds & audio polish",
         "Review cuts with consolidated feedback rounds",
       ],
       linkedProject: links?.longFormProject ?? {
-        title: "Nocturne Optics — Cinema Lens Study",
+        title: "Nocturne Optics: Cinema Lens Study",
         slug: "nocturne-optics",
       },
     },
@@ -74,7 +74,7 @@ export default async function ServicesPage() {
           Video editing, motion graphics and thumbnails
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-          Dedicated post-production for creators and brands — structured around editorial pacing, clear deliverables and consistent visual craft.
+          Dedicated post-production for creators and brands, built around tight pacing, clear deliverables and consistent visual quality.
         </p>
       </header>
 

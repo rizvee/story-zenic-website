@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: project.summary,
     path: `/portfolio/${project.slug}`,
     imageUrl: ogImageUrl,
-    imageAlt: ogSource?.alt || `${project.title} — Story Zenic`,
+    imageAlt: ogSource?.alt || `${project.title} | Story Zenic`,
   });
 }
 

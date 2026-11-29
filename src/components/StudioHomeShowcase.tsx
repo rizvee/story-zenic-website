@@ -29,7 +29,7 @@ const PROCESS_STEPS = [
     num: "02",
     title: "First cut",
     provide: "Brand assets & key notes",
-    receive: "Full narrative assembly",
+    receive: "Full story assembly",
   },
   {
     num: "03",
@@ -52,7 +52,7 @@ const CRAFT_TOOLS = [
 ];
 
 const AI_TOOLS = [
-  { name: "Claude", file: "claude", role: "Script structure & narrative hooks" },
+  { name: "Claude", file: "claude", role: "Script structure & opening hooks" },
   { name: "ChatGPT", file: "chatgpt", role: "Concept iteration & copy checks" },
   { name: "Gemini", file: "gemini", role: "Research & visual storyboard prep" },
   { name: "Grok", file: "grok", role: "Real-time trend & social angle checks" },
@@ -82,7 +82,7 @@ export function StudioHomeShowcase({
       formats: "YouTube · Podcasts · Documentaries",
       title: "Long-form Editing",
       summary:
-        "Narrative arc, rhythmic pacing, clean audio balance and cohesive visual continuity built for high average view duration.",
+        "Clear story structure, tight pacing, clean audio mix and steady visual flow built to keep viewers watching.",
       linkedProject:
         serviceLinks?.longFormProject ??
         (flagshipProject
@@ -436,7 +436,7 @@ export function StudioHomeShowcase({
                 id="inquiry-closing-heading"
                 className="font-display mt-3 text-balance text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl"
               >
-                Ready to elevate your next cut?
+                Ready to start your next edit?
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 Message Story Zenic directly on Facebook for active inquiries, or prepare your brief on the Contact page.

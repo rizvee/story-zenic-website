@@ -28,7 +28,7 @@ const SOCIAL_POSTER_BASE =
  */
 export const SHOWCASE_CONCEPT = {
   slug: "nocturne-optics",
-  title: "Nocturne Optics — Cinema Lens Study",
+  title: "Nocturne Optics: Cinema Lens Study",
   classification: "Studio Concept",
   editorial: {
     id: "editorial" as const,
@@ -40,7 +40,7 @@ export const SHOWCASE_CONCEPT = {
     posterUrl: EDITORIAL_POSTER_BASE,
     posterUrlDirect: `${EDITORIAL_POSTER_BASE}?w=960&h=540&fit=crop&auto=format&q=80`,
     posterAlt:
-      "Nocturne Optics Studio Concept — matte-graphite anamorphic cinema lens on a dark basalt plinth with warm-yellow rim catchlight",
+      "Nocturne Optics Studio Concept, matte-graphite anamorphic cinema lens on a dark basalt plinth with warm-yellow rim catchlight",
     videoUrl:
       "https://cdn.sanity.io/files/qr19d67t/review/54f3b454333567cd5df43fa812b6556f19e59b9c.mp4",
     editingDecision:
@@ -57,7 +57,7 @@ export const SHOWCASE_CONCEPT = {
     posterUrl: SOCIAL_POSTER_BASE,
     posterUrlDirect: `${SOCIAL_POSTER_BASE}?w=480&h=854&fit=crop&auto=format&q=80`,
     posterAlt:
-      "Nocturne Optics 9:16 Social Cut — tight vertical crop of knurled cinema lens focus rings with safe-zone kinetic caption",
+      "Nocturne Optics 9:16 Social Cut, tight vertical crop of knurled cinema lens focus rings with safe-zone kinetic caption",
     videoUrl:
       "https://cdn.sanity.io/files/qr19d67t/review/810a025251ade19a69efab09d9adf741ff086a7a.mp4",
     editingDecision:
@@ -105,7 +105,7 @@ export const NOCTURNE_OPTICS_SUMMARY: ProjectSummary = {
   category: "long-form",
   editorialLabel: SHOWCASE_CONCEPT.classification,
   summary:
-    "One original dark-studio cinema lens sequence cut two ways — a deliberate 16:9 shot-order reveal and a flipped 9:16 high-tempo social cut.",
+    "One original dark-studio cinema lens sequence cut two ways: a steady 16:9 shot-order reveal and a faster 9:16 vertical social cut.",
   coverImage: NOCTURNE_COVER_ASSET,
   cardImage: NOCTURNE_COVER_ASSET,
   videoDuration: SHOWCASE_CONCEPT.editorial.duration,
@@ -167,7 +167,7 @@ export const NOCTURNE_OPTICS_DETAIL: ProjectDetail = {
           _type: "span",
           _key: "nocturne-work-1a",
           marks: [],
-          text: "Cut the 16:9 Editorial version (00:12) as a deliberate three-beat reveal — silhouette, macro focus gears, then full plinth hero — paired with slow push-in pacing and restrained chapter lower-thirds.",
+          text: "Cut the 16:9 Editorial version (00:12) as a three-beat reveal (silhouette, macro focus gears, then full plinth hero), paired with slow push-in pacing and clean chapter lower-thirds.",
         },
       ],
     },

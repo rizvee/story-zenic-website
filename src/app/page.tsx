@@ -18,11 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
     buildResponsiveImageUrl(ogSource, 1200, 630, 82) ?? BRAND_OG_IMAGE_URL;
 
   return buildRouteMetadata({
-    title: `${BRAND_NAME} — Video Editing & Motion Design`,
+    title: `${BRAND_NAME} | Video Editing & Motion Design`,
     description: `${BRAND_TAGLINE} Watch selected work, see what goes into each project, and start a conversation.`,
     path: "/",
     imageUrl: ogUrl,
-    imageAlt: ogSource?.alt || `${BRAND_NAME} — ${BRAND_TAGLINE}`,
+    imageAlt: ogSource?.alt || `${BRAND_NAME} | ${BRAND_TAGLINE}`,
   });
 }
 
